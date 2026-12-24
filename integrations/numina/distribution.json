@@ -710,7 +710,7 @@
     "verifier": {
       "browser": "/treasury-proof.js",
       "integration": "src/treasury-proof.js",
-      "sha256": "6cea3628671a8ed8aa00a82537cbe6bb165b0bff765e0f10ad3f1dcf36fcb1e6"
+      "sha256": "031f61a64793966460782e4b27e5347bfa76707c4b651d78a289919a3f76c166"
     },
     "checks": [
       "canonical_journal_record",

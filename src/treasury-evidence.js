@@ -40,21 +40,21 @@ export async function treasuryEvidencePayload({treasury,frontier,providerObserva
   const source=structuredClone({nativeTreasury:treasury,canonicalTreasury:canonicalTreasuryReference(treasury),ownerDeclaration:frontier.fundingDeclaration??null,
     fundingPlan:frontier.fundingPlan??null,accountReferences:frontier.accounts??[],providerObservation,supportingDocuments});
   const records={schema:'numina.treasury.record-sources.v1',identity:'NUMINA',treasuryIdentity:'NUMINA',sourceOfRecord:NUMINA_NATIVE_TREASURY_SYNC.sourceOfRecord,singular:NUMINA_NATIVE_TREASURY_SYNC.singular,treasuryCount:NUMINA_NATIVE_TREASURY_SYNC.treasuryCount,componentCount:NUMINA_NATIVE_TREASURY_SYNC.componentCount,componentsAreSeparateTreasuries:false,
-      nativeTreasury:{source:'/source/nativeTreasury',issuer:'NUMINA',verification:{status:source.nativeTreasury.status==='READY'&&source.nativeTreasury.projection?.verification==='VERIFIED'?'VERIFIED':'NOT_VERIFIED',scope:'Numina-native model and journal integrity'}},
+      nativeTreasury:{source:'/source/nativeTreasury',issuer:'NUMINA',verification:{status:source.nativeTreasury.status==='MODELED_ONLY'&&source.nativeTreasury.projection?.verification==='VERIFIED'?'JOURNAL_VERIFIED_MODELED_ONLY':'NOT_VERIFIED',scope:'Internal model and journal integrity only; no external settlement, reserve, provider, or on-chain verification'}},
       providerBalances:treasuryProviderRecords(source.providerObservation),
       bankFunding:{source:'/fundingVerification/bankConfirmation',issuer:null,verification:{status:'BANK_PROVIDER_NOT_CONNECTED',scope:'Bank-issued funding confirmation'}},
       reserveAllocation:{source:null,issuer:null,verification:{status:'NOT_VERIFIED',scope:'Reserve ownership and allocation to this treasury'}},
       redemption:{source:null,issuer:null,verification:{status:'NOT_VERIFIED',scope:'Executable redemption rights and confirmed redemption evidence'}},
       supportingDocuments:{source:'/source/supportingDocuments',issuer:null,verification:{status:source.supportingDocuments?.status==='OBSERVED'?'OWNER_UPLOADED_UNVERIFIED':'UNAVAILABLE',scope:'Stored document metadata; issuer and contents are not verified'}}};
   const canonical=source.canonicalTreasury,native=source.nativeTreasury;
-  const canonicalReady=records.nativeTreasury.verification.status==='VERIFIED'&&canonical!==null
+  const canonicalReady=records.nativeTreasury.verification.status==='JOURNAL_VERIFIED_MODELED_ONLY'&&canonical!==null
     &&typeof native.root==='string'&&native.root.length>0
     &&Number.isSafeInteger(canonical.revision)&&canonical.revision>=0&&typeof canonical.head==='string'&&/^[a-f0-9]{64}$/.test(canonical.head);
   const treasuryRef=canonicalReady?{id:canonical.id,source:'/source/canonicalTreasury',nativeUnit:canonical.native.unit,amountSource:'/source/canonicalTreasury/native/amount'}:null;
   // Reconciliation references this captured snapshot; it cannot create an allocation or submit funds.
   const reconciliation={schema:'numina.treasury.reconciliation.v1',status:'NOT_RECONCILED',capturedAt,
     canonicalTreasury:{source:'/source/canonicalTreasury',id:canonicalReady?canonical.id:null,route:'/api/control/v1/treasury',
-      revision:native.revision??null,head:native.head??null,status:native.status==='NOT_INITIALIZED'?'NOT_INITIALIZED':canonicalReady?'VERIFIED':'NOT_VERIFIED'},
+      revision:native.revision??null,head:native.head??null,status:native.status==='NOT_INITIALIZED'?'NOT_INITIALIZED':canonicalReady?'JOURNAL_VERIFIED_MODELED_ONLY':'NOT_VERIFIED'},
     records:{nativeTreasury:{source:'/records/nativeTreasury',status:records.nativeTreasury.verification.status,treasuryRef:structuredClone(treasuryRef)},
       stripe:{source:'/records/providerBalances',status:records.providerBalances.verification.status,currencies:structuredClone(records.providerBalances.currencies),treasuryRef:structuredClone(treasuryRef)},
       bank:{source:'/records/bankFunding',status:records.bankFunding.verification.status,treasuryRef:structuredClone(treasuryRef)},

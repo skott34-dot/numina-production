@@ -94,7 +94,7 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": ".github/workflows/numina.yml",
       "role": "ci-build",
-      "sha256": "a12c81a69ee89d16b434f96c1d3aaa6b87a723f06fe6755677a226f49b8e0e41"
+      "sha256": "cf219dc82bc488510fd831f76b5ac9fc44db87a2e5d9faeb6999e2e8ac2c28f5"
     },
     {
       "path": ".github/workflows/deploy-cloudflare.yml",
@@ -104,7 +104,7 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": ".github/workflows/verify-root-numina.yml",
       "role": "ci-build",
-      "sha256": "65ea921352c80f85bda31331e58b298af96b92d354516223dbd7118464771d31"
+      "sha256": "d0aa21307df2c677e090d08776ee63b14c1c70c785f7de78e5bd3ea0431eee74"
     }
   ]
 }

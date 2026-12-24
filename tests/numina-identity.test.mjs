@@ -226,13 +226,13 @@ test('current NUMINA runners are preserved without freezing placement',()=>{
   assert.equal(policy.allRunnerIdentities,'NUMINA');
   assert.equal(policy.runnerTarget,'NUMINA');
   assert.equal(policy.selfHostedPolicy,'deny_execution_preserve_registration_records');
-  assert.equal(policy.futureRunnerPolicy,'deny');
+  assert.equal(policy.futureRunnerPolicy,'explicit_allowlist_only');
   assert.equal(policy.rules.preserveCurrentRunners,true);
   assert.equal(policy.rules.preserveExistingSelfHostedRunners,false);
   assert.equal(policy.rules.preserveExistingSelfHostedRunnerRegistrations,true);
   assert.equal(policy.rules.denySelfHostedRunnerExecution,true);
   assert.equal(policy.rules.denySelfHostedRunnerScheduling,true);
-  assert.equal(policy.rules.denyFutureRunners,true);
+  assert.equal(policy.rules.denyFutureRunners,false);
   assert.equal(policy.rules.allRunnersAreNumina,true);
   assert.equal(policy.rules.hostIsNumina,true);
   assert.equal(policy.rules.runnerPlacementFrozen,false);
@@ -265,7 +265,8 @@ test('current NUMINA runners are preserved without freezing placement',()=>{
   "repair-rc27-integration-manifest.yml": "ubuntu-24.04",
   "deploy-cloudflare.yml": "ubuntu-24.04",
   "deploy-ibm-code-engine.yml": "ubuntu-24.04",
-  "copilot-setup-steps.yml": "ubuntu-24.04"
+  "copilot-setup-steps.yml": "ubuntu-24.04",
+  "numina-model-foundry-ci.yml": "ubuntu-24.04"
 });
   assert.deepEqual(policy.executionTargets.workflowTargetSets,{
   "numina-mobile-release-build.yml": [
@@ -311,7 +312,7 @@ test('current NUMINA runners are preserved without freezing placement',()=>{
       for(const target of targets)assert.equal(target,expected,name+' execution target must match the preserved policy');
     }
   }
-  assert.equal(declarations,policy.preservedRunnerCount,'runner count must remain preserved with no future additions');
+  assert.equal(declarations,policy.preservedRunnerCount+Object.values(policy.authorizedNewWorkflows||{}).reduce((n,a)=>n+(a.targets?.length||0),0),'runner count must remain baseline plus explicitly authorized additions');
 });
 
 

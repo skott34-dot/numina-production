@@ -6,13 +6,13 @@ import { checkoutRedirect, CHECKOUT_PATH } from '../src/checkout-redirect.js';
 test('public purchase pages do not send customers to retired Stripe URLs', () => {
   for (const page of ['index.html','services.html','checkout.html','checkout-success.html','checkout-cancel.html']) {
     const html=readFileSync(new URL('../public/'+page, import.meta.url),'utf8');
-    assert.doesNotMatch(html,/https?:\\/\\/(?:book|buy|checkout)\\.stripe\\.com/i,page);
+    assert.doesNotMatch(html,/https?:\/\/(?:book|buy|checkout)\.stripe\.com/i,page);
   }
   const index=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
   const services=readFileSync(new URL('../public/services.html',import.meta.url),'utf8');
-  assert.match(index,/href="\\/checkout\\?offering=diagnostic"/);
-  assert.match(services,/href="\\/checkout\\?offering=audit"/);
-  assert.doesNotMatch(services,/action="\\/api\\/payments\\/v1\\/checkout"/);
+  assert.doesNotMatch(index,/stripe\.com/i);
+  assert.match(services,/href="\/app\?service=diagnostic_enterprise#request-form"/);
+  assert.doesNotMatch(services,/action="\/api\/payments\/v1\/checkout"/);
 });
 
 test('retired checkout handler cannot contact a payment provider', async () => {

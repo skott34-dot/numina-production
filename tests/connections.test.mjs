@@ -55,7 +55,7 @@ test('a responding financial status never implies activation and native records 
   const native=await checkConnection('android',{origin,fetchImpl:async()=>json({schema:'numina.native-package.v1',proposedPackageIdentity:'xyz.numinalabs.app'})});assert.equal(native.label,'Package record available');assert.match(native.message,/installation/);
 });
 test('observation reports omit private payloads and credential fields',async()=>{
-  const result=await checkConnection('treasury',{origin,fetchImpl:async()=>json({schema:'numina.treasury.v1',status:'READY',projection:{balance:'PRIVATE_BALANCE'},email:'PRIVATE_EMAIL',token:'PRIVATE_TOKEN'})});
+  const result=await checkConnection('treasury',{origin,fetchImpl:async()=>json({schema:'numina.treasury.v1',status:'MODELED_ONLY',projection:{balance:'PRIVATE_BALANCE'},email:'PRIVATE_EMAIL',token:'PRIVATE_TOKEN'})});
   const report=connectionReport([{...result,responseBody:'PRIVATE_BODY',account:'PRIVATE_ACCOUNT',token:'PRIVATE_TOKEN'}],origin);
   assert.equal(result.state,'available');assert.doesNotMatch(JSON.stringify(report),/PRIVATE_/);assert.equal(report.financialOperationsPerformed,false);
 });

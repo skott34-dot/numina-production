@@ -10,7 +10,7 @@ class Element{
   set textContent(value){this._text=String(value);this.children=[];}
   get textContent(){return this._text+this.children.map(n=>n.textContent).join('');}
 }
-const t={root:'owner',status:'READY',revision:138,head:'a'.repeat(64),verification_scope:'native model',projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'}};
+const t={root:'owner',status:'MODELED_ONLY',revision:138,head:'a'.repeat(64),verification_scope:'native model',projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'}};
 const frontier={accounts:[],fundingPlan:{id:'plan',eventId:'plan-event',status:'UNFUNDED_PLAN'},fundingDeclaration:{FUNDED_PLAN:true,eventId:'owner-event'}};
 async function fixture(){return {view:alignTreasuryAccounts(t,frontier),receipt:{payload:await treasuryEvidencePayload({treasury:t,frontier,providerObservation:{status:'UNAVAILABLE',record:null},supportingDocuments:null,capturedAt:'2026-09-15T00:00:00Z'})}};}
 async function dom(run){const previous=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};try{return await run();}finally{globalThis.document=previous;}}
