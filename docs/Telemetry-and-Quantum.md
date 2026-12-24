@@ -1,4 +1,4 @@
-# Numina 4.0 telemetry and quantum adapter
+# Numina 5.0 telemetry and quantum adapter
 
 Numina emits one structured HTTP completion event for each instrumented request. The Sites Worker, Vercel Node gateway and rc27 ASGI deployment wrapper use the same field names and bounded route groups. Native apps and plugins using the canonical APIs appear in those server measurements; this does not install agents on devices.
 
