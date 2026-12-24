@@ -22,9 +22,9 @@ test('every attempted call is in the hash-chained, Ed25519-signed audit log, all
     const s=await exercise(t);
     const entries=readAudit(t.config.audit.path,{limit:1000});
     const calls=entries.filter(e=>e.event.type==='tool_call');
-    assert.deepEqual(calls.map(e=>e.event.status),['ok','pending_stripe_approval','blocked','blocked','blocked']);
+    assert.deepEqual(calls.map(e=>e.event.status),['ok','pending_approval','blocked','blocked','blocked']);
     assert.deepEqual(calls.slice(2).map(e=>e.event.reason),['APPROVAL_BYPASS_REJECTED','INVALID_INPUT','UNKNOWN_TOOL']);
-    assert.ok(calls.every(e=>e.event.stripeApproval==='required'));
+    assert.ok(calls.every(e=>e.event.approval==='required'));
     assert.equal(calls[1].event.args.amounts.amount,'125.50');assert.equal(calls[1].event.movesMoney,true);
     assert.ok(entries.some(e=>e.event.type==='discovery'));
     assert.ok(entries.every(e=>e.sig&&e.keyId));
@@ -76,7 +76,7 @@ test('compliance screening is informational: recorded in the audit log, never bl
     const failing=createComplianceAdapter({module:{screen:async c=>{seen.push(c.tool);return {pass:false,score:0.97,reasons:['mock sanctions hit']};}}});
     const s=createTreasuryService({config:t.config,env:t.env,fetchImpl:fetch,compliance:failing});
     const r=await s.call('send_money',SAMPLE_ARGS.send_money,{profile:'sandbox'});
-    assert.equal(r.status,'pending_stripe_approval');assert.deepEqual(seen,['send_money']);
+    assert.equal(r.status,'pending_approval');assert.deepEqual(seen,['send_money']);
     const e=readAudit(t.config.audit.path).filter(x=>x.event.type==='tool_call').at(-1);
     assert.deepEqual(e.event.compliance,{status:'screened',blocking:false,result:{pass:false,score:0.97,reasons:['mock sanctions hit']}});
     const throwing=createComplianceAdapter({module:{screen:async()=>{throw new Error('screen down');}}});

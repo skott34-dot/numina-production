@@ -18,7 +18,7 @@ Fill `recipient-evidence.template.json` with the explicit checksummed recipient.
 
 For providers that require an Authorization header, configure `NUMINA_RPC_AUTHORIZATION` privately in the environment. It is sent only to the configured HTTPS endpoint and is omitted from evidence and failure results; redirects are rejected.
 
-A chain observation or matching signature does not establish token receipt capability, a completed mint, a reserve allocation, or acceptance by Stripe or a bank. Keep those claims and their actual supporting records in the same evidence bundle with separate source references. A completed mint needs the actual confirmed transaction and matching token issuance event.
+A chain observation or matching signature does not establish token receipt capability, a completed mint, a reserve allocation, or acceptance by a payment provider or a bank. Keep those claims and their actual supporting records in the same evidence bundle with separate source references. A completed mint needs the actual confirmed transaction and matching token issuance event.
 
 ## One native treasury, asset-specific destinations
 
@@ -26,6 +26,6 @@ Use the [provider confirmation request](/downloads/Provider-Confirmation-Request
 
 The account references remain at `/api/control/v2/treasury/accounts`, and the native journal uses only `/api/control/v1/treasury`. `PREPARE_MINT` records a `PREPARED` request and leaves the native NUSD projection unchanged. Its journal proof confirms that internal record; it is not an on-chain mint receipt.
 
-The existing NUSD native projection, Stripe USDC destination and Bank of America USD account retain their own units and destination references. The declared 1:1 policy does not change a provider balance or make a bank account an EVM address. This release performs no treasury write, token issuance, conversion or external deposit.
+The existing NUSD native projection, Provider USDC component (disabled; no payment provider currently configured) and Bank of America USD account retain their own units and destination references. The declared 1:1 policy does not change a provider balance or make a bank account an EVM address. This release performs no treasury write, token issuance, conversion or external deposit.
 
 Current implementation metadata is available at `/api/nusd/v1/mint-workflow`, in `/api/nusd/v1/status`, and in the current application release manifest. The application reports implemented minting separately from confirmed execution.

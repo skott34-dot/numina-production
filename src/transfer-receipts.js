@@ -11,7 +11,7 @@ export const TRANSFER_RECEIPTS_ROUTE='/api/financial/v1/receipts';
 const transferReceiptHash=/^[a-f0-9]{64}$/;
 const transferReceiptAddress=/^0x[0-9a-fA-F]{40}$/;
 function transferReceiptAssert(ok){if(!ok)controlError('INVALID_TRANSFER_RECEIPT',400);}
-export function validateTransferReceipt(input){
+export function validateTransferReceipt(input,{allowLegacyProvider=false}={}){
   transferReceiptAssert(input&&typeof input==='object'&&!Array.isArray(input));
   const ach=input.rail==='ACH',usdc=input.rail==='USDC';
   transferReceiptAssert(ach||usdc);
@@ -26,9 +26,12 @@ export function validateTransferReceipt(input){
       if(Object.hasOwn(input,'providerReference')){transferReceiptAssert(typeof input.providerReference==='string'&&/^[A-Za-z0-9._-]{1,128}$/.test(input.providerReference));evidence.providerReference=input.providerReference;}
       return evidence;
     }
-    transferReceiptAssert(input.provider==='stripe'&&typeof input.providerReference==='string'&&/^ob[tp]_[A-Za-z0-9]{8,128}$/.test(input.providerReference));
+    // New imports are provider-neutral. The legacy label is read-only
+    // compatibility for already-stored historical receipt imports.
+    const legacy=allowLegacyProvider&&input.provider==='stripe';
+    transferReceiptAssert((input.provider==='provider'||legacy)&&typeof input.providerReference==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{7,199}$/.test(input.providerReference));
     transferReceiptAssert(typeof input.destinationReference==='string'&&/^[A-Za-z][A-Za-z0-9_]{7,199}$/.test(input.destinationReference));
-    Object.assign(evidence,{provider:'stripe',providerReference:input.providerReference,destinationReference:input.destinationReference});
+    Object.assign(evidence,{provider:legacy?'stripe':'provider',providerReference:input.providerReference,destinationReference:input.destinationReference});
     if(Object.hasOwn(input,'documentId')){transferReceiptAssert(typeof input.documentId==='string'&&transferReceiptHash.test(input.documentId));evidence.documentId=input.documentId;}
   }else{
     transferReceiptAssert(input.network==='base'&&typeof input.transactionHash==='string'&&/^0x[0-9a-fA-F]{64}$/.test(input.transactionHash)&&!/^0x0+$/.test(input.transactionHash));
@@ -49,7 +52,7 @@ async function transferReceiptStoredJson(bucket,key){
 async function transferReceiptReadImport(bucket,key,prefix){
   const record=await transferReceiptStoredJson(bucket,key);
   try{
-    const evidence=validateTransferReceipt(record.evidence),id=await controlHash(evidence);
+    const evidence=validateTransferReceipt(record.evidence,{allowLegacyProvider:true}),id=await controlHash(evidence);
     const payload={schema:record.schema,id:record.id,receivedAt:record.receivedAt,classification:record.classification,evidence};
     if(Object.keys(record).sort().join(',')!=='classification,evidence,id,integrityHash,receivedAt,schema'||record.schema!=='numina.transfer-receipt-import.v1'||record.classification!=='owner_submitted_unverified'||!Number.isFinite(Date.parse(record.receivedAt))||record.id!==id||key!==prefix+id||stable(record.evidence)!==stable(evidence)||record.integrityHash!==await controlHash(payload))throw Error();
     return record;
@@ -122,7 +125,7 @@ export async function transferReceiptsHttp(req,env,{verifyAch=verifyAchReceipt,v
       if(url.search)controlError('UNEXPECTED_PARAMETERS',400);
       const body=await controlBody(req);if(!body||Array.isArray(body)||typeof body!=='object'||Object.keys(body).length)controlError('UNEXPECTED_VERIFICATION_INPUT',400);
       let verification;
-      try{verification=await (receipt.evidence.rail==='ACH'?verifyAch:verifyUsdc)(receipt.evidence,env);}catch{verification={status:'UNAVAILABLE',verified:false,reason:'VERIFIER_UNAVAILABLE',scope:'No external transaction verification completed',observedAt:new Date().toISOString(),source:{provider:receipt.evidence.rail==='ACH'?'stripe':'base_rpc'}};}
+      try{verification=await (receipt.evidence.rail==='ACH'?verifyAch:verifyUsdc)(receipt.evidence,env);}catch{verification={status:'UNAVAILABLE',verified:false,reason:'VERIFIER_UNAVAILABLE',scope:'No external transaction verification completed',observedAt:new Date().toISOString(),source:{provider:receipt.evidence.rail==='ACH'?'provider':'base_rpc'}};}
       if(!transferReceiptVerificationValid(verification,receipt.evidence.rail))controlError('VERIFIER_RESPONSE_INVALID',503);
       const payload={schema:'numina.transfer-receipt-observation.v1',receiptId:receipt.id,observedAt:verification.observedAt,verification,financialExecution:false};
       const id=await controlHash(payload),key=observations+id,saved=await transferReceiptPut(env.BUCKET,key,{...payload,id});

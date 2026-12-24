@@ -37,7 +37,7 @@ test('approval requires a clear screen on the entity AND every beneficial owner'
     checkAll(s, c);
     const b = approvalBlockers(c, {config, store: s});
     assert.ok(b.some((x) => /bo1: potential sanctions match SDN:9000001/.test(x)));
-    assert.ok(b.some((x) => /stripe_consulting_to_russia/.test(x)), 'Stripe: no consulting to persons in Russia');
+    assert.ok(b.some((x) => /merchant_consulting_to_russia/.test(x)), 'merchant policy: no consulting to persons in Russia');
     assert.throws(() => disposition(s, c, {party: 'bo1', hitUid: 'SDN:9000001', as: 'false_positive', reason: 'trying to wave it through', config}), /cannot be dispositioned/);
     await assert.rejects(performSignoff({store: s, caseId: c.id, privateKey: t.privateKey, confirm: yes, config}), /cannot approve: \d+ blocker/);
     assert.equal(s.get(c.id).status, 'needs_review');

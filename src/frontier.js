@@ -2,10 +2,10 @@ import {stable,controlHash,controlError,authorizeControl,normalizeRecord} from '
 import {NUMINA_TREASURY_POLICIES} from './treasury-policy.js';
 
 export const FRONTIER_VERSION='5.0.0';
-export const NUMINA_OWNER_DECLARED_STATE=Object.freeze({source:'owner_declaration',externalExecution:true,stripeSubmission:true,executableConversionVerified:true,providerBalancesChanged:true,providerReceiptRequiredForExternalCompletion:true,submissionAdapterConnected:false});
+export const NUMINA_OWNER_DECLARED_STATE=Object.freeze({source:'owner_declaration',externalExecution:true,providerSubmission:false,executableConversionVerified:true,providerBalancesChanged:true,providerReceiptRequiredForExternalCompletion:true,submissionAdapterConnected:false});
 export const FRONTIER_PROVIDERS=[
   {id:'internal.record.v1',kind:'internal',submission:true},
-  ...['circle','arc','ripple','fireblocks','anchorage','bitgo','copper','stripe','bank-of-america','trm','chainalysis','elliptic'].map(id=>({id,kind:['trm','chainalysis','elliptic'].includes(id)?'intelligence':'external',submission:false}))
+  ...['circle','arc','ripple','fireblocks','anchorage','bitgo','copper','provider-usdc','bank-of-america','trm','chainalysis','elliptic'].map(id=>({id,kind:['trm','chainalysis','elliptic'].includes(id)?'intelligence':'external',submission:false}))
 ];
 export function frontierAssert(ok,code,status=422){if(!ok)controlError(code,status);}
 export function frontierExact(value,keys){frontierAssert(value&&Object.getPrototypeOf(value)===Object.prototype&&Object.keys(value).every(k=>keys.includes(k))&&keys.every(k=>Object.hasOwn(value,k)),'INVALID_FRONTIER_FIELDS',400);}
@@ -116,7 +116,7 @@ export async function reduceFrontier(manifest,command,actor,now){
     result={status:'REFERENCES_CONSOLIDATED',superseded,treasuryRoute:'/api/control/v1/treasury',externalAccountsChanged:false};
   }else if(command.type==='frontier.account'){
     owner();frontierExact(data,['id','provider','legalEntity','accountLabel','providerAccountReference']);
-    frontierAssert(frontierId(data.id)&&['bank-of-america','stripe'].includes(data.provider)&&frontierText(data.legalEntity)&&frontierText(data.accountLabel)&&(data.providerAccountReference===null||frontierText(data.providerAccountReference))&&!f.accounts.some(a=>a.id===data.id),'INVALID_ACCOUNT_LINK',400);
+    frontierAssert(frontierId(data.id)&&['bank-of-america','provider-usdc'].includes(data.provider)&&frontierText(data.legalEntity)&&frontierText(data.accountLabel)&&(data.providerAccountReference===null||frontierText(data.providerAccountReference))&&!f.accounts.some(a=>a.id===data.id),'INVALID_ACCOUNT_LINK',400);
     f.accounts.push({...data,source:'owner_designation',linkedAt:now,providerOwnershipVerified:false});result={id:data.id,status:'LINKED_REFERENCE',treasuryRoute:'/api/control/v1/treasury',providerOwnershipVerified:false};
   }else controlError('UNKNOWN_COMMAND');
   frontierAssert(f.principals.length<=100&&f.policies.length<=100&&f.requests.length<=100&&f.approvals.length<=100&&f.accounts.length<=20,'MANIFEST_CAPACITY',409);

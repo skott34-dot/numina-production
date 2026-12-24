@@ -18,10 +18,10 @@ For **SK Consulting LLC dba Numina Labs**. This module runs **only on Sam's mach
 | Moov Watchman client + fallback | implemented + tested (fake loopback server); real Watchman v1.2.2 run on the build box from a source build | `lib/watchman.mjs`, `watchman/` |
 | KYC intake, validation, state machine, encrypted store, audit log | implemented + tested | `lib/kyc-schema.mjs`, `lib/store.mjs`, `lib/crypto-store.mjs`, `lib/audit.mjs`, `lib/workflow.mjs` |
 | Identity verification | **interface stub only.** Needs a licensed IDV provider. It never returns "verified". | `lib/idv-provider.mjs` |
-| AML monitoring (Stripe CSV) + risk score | implemented + tested | `lib/aml.mjs`, `lib/risk.mjs` |
+| AML monitoring (provider payments CSV) + risk score | implemented + tested | `lib/aml.mjs`, `lib/risk.mjs` |
 | Ed25519 human sign-off + review packet | implemented + tested (throwaway keys) | `lib/signoff-core.mjs`, `lib/signoff.mjs`, `lib/packet.mjs` |
-| Stripe prohibited/restricted merchant rules | implemented + tested | `lib/merchant-rules.mjs` |
-| FFIEC / OFAC / Stripe checklist | implemented + gate-checked | `checklist.json` → `CHECKLIST.md` |
+| Provider-neutral merchant rules (prohibited/restricted) | implemented + tested | `lib/merchant-rules.mjs` |
+| FFIEC / OFAC / merchant-policy checklist | implemented + gate-checked | `checklist.json` → `CHECKLIST.md` |
 | Docassemble intake + packet-PDF interviews | **config only, not run** (no Docker on the build box). The intake mapping was checked with a Python harness. | `docassemble/` |
 | Probo and Comp AI CE GRC workspaces + risk/control/evidence map | **config only, not run**. The mapping is gate-checked. | `grc/` |
 | Gate | implemented | `bin/gate.mjs` |
@@ -57,7 +57,7 @@ npm run compliance:kyc -- screen --case cp_...                                # 
 npm run compliance:kyc -- disposition --case cp_... --party bo0 --hit UID --as false_positive --reason "DOB and country differ from SDN entry"
 npm run compliance:kyc -- manual-check --case cp_... --party entity --result no_match --note "OFAC SLS search 2026-11-09"
 npm run compliance:kyc -- blockers --case cp_...
-npm run compliance:aml -- --input stripe-payments.csv --open-cases            # exit 3 on high/critical alerts
+npm run compliance:aml -- --input payments.csv --open-cases            # exit 3 on high/critical alerts
 npm run compliance:signoff -- --case cp_... --key <path-to-ed25519.pem>       # Sam only
 npm run compliance:packet -- --case cp_... --out review.md [--html] [--redact]
 npm run compliance:verify
@@ -79,7 +79,7 @@ Counterparty approval needs all of the following:
 - a screen no more than 30 days old that covers every party
 - every hit dispositioned with a written reason. A hit at or above 0.97 can't be marked false positive.
 - a manual OFAC Sanctions List Search check recorded as `no_match` for every party
-- no Stripe prohibited-jurisdiction findings
+- no merchant-policy prohibited-jurisdiction findings
 - no critical AML alert on the counterparty
 
 Payment clearance needs a linked KYC case that is approved with a valid sign-off, a review note on every
@@ -117,8 +117,9 @@ It then verifies the signature against `keys/signers.json` and appends the recor
   (a human step, recorded on the case).
 - **Moov Watchman v1.2.2** (Apache-2.0) loads US OFAC SDN, US non-SDN, US CSL, FinCEN 311, UK, EU and UN
   lists, all downloaded from government sources by Watchman itself.
-- **Stripe Prohibited and Restricted Businesses:** https://stripe.com/legal/restricted-businesses (last updated
-  2026-09-22). The gate fails once that date is more than 180 days old.
+- **Numina provider-neutral merchant policy:** internal policy in `lib/merchant-rules.mjs`, adopted
+  2026-12-24 when the payment provider was removed (no provider is currently configured). The gate
+  fails once that date is more than 180 days old.
 - **FFIEC BSA/AML Examination Manual:** https://bsaaml.ffiec.gov/manual. It is cited section by section in
   `CHECKLIST.md`. It is a bank exam manual, used here as the reference standard for good practice.
 - **Not used:** OpenSanctions data and yente (business use needs a paid licence), and any legal LLM.

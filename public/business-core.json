@@ -108,7 +108,7 @@
     "originalPlanPointer": "/fundingPlan",
     "ownerDeclarationPointer": "/fundingDeclaration",
     "scope": "Current native funding view derived from the canonical projection and recorded owner declaration",
-    "providerObservationRoute": "/api/control/v1/stripe-treasury",
+    "providerObservationRoute": "/api/control/v1/provider-treasury",
     "fundingEvidenceRoute": "/api/control/v2/treasury/evidence",
     "changesProviderBalances": false,
     "establishesExternalSettlement": false

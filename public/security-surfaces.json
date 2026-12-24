@@ -123,7 +123,7 @@
     },
     {
       "id": "provider-observations",
-      "entry": "/api/control/v1/stripe-treasury",
+      "entry": "/api/control/v1/provider-treasury",
       "access": "authenticated authority; provider configuration required",
       "security": "/security",
       "connectionVerification": "not_established_by_this_record"

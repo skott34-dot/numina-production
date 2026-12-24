@@ -8,7 +8,7 @@ import {defaultConfig,validateConfig} from '../local/treasury/config.mjs';
 
 const repo=fileURLToPath(new URL('..',import.meta.url));
 
-test('Stripe treasury: no apiKeyAuth export; config oauth-only; agent_api_key rejected',()=>{
+test('Provider treasury (disabled): no apiKeyAuth export; config oauth-only; agent_api_key rejected',()=>{
   assert.equal('apiKeyAuth' in mcpClient,false);
   const c=defaultConfig('/tmp/numina-inv');
   assert.equal(c.profiles.sandbox.auth.method,'oauth');
@@ -18,13 +18,13 @@ test('Stripe treasury: no apiKeyAuth export; config oauth-only; agent_api_key re
   assert.throws(()=>validateConfig(bad,{repo}),/OAuth 2\.1/);
 });
 
-test('inventory doc lists every MCP connection and Stripe as OAuth 2.1 only',()=>{
+test('inventory doc lists every MCP connection and provider treasury as disabled',()=>{
   const doc=readFileSync(path.join(repo,'docs/MCP-AUTH-INVENTORY.md'),'utf8');
-  for(const needle of ['local/treasury','frontier-http','discovery-mcp','sites-mcp-http','mcp-stdio.js','control-mcp-stdio.js','.mcp.json','.github/mcp.json','stdio, spec-exempt','OAuth 2.1 only'])
+  for(const needle of ['local/treasury','frontier-http','discovery-mcp','sites-mcp-http','mcp-stdio.js','control-mcp-stdio.js','.mcp.json','.github/mcp.json','stdio, spec-exempt','Disabled December 24, 2026'])
     assert.ok(doc.includes(needle),needle);
 });
 
-test('repo config surface has no Stripe agent API key option under local/treasury',()=>{
+test('repo config surface has no provider agent API key option under local/treasury',()=>{
   const files=['local/treasury/config.mjs','local/treasury/mcp-client.mjs','local/treasury/service.mjs','local/treasury/routes.mjs','local/treasury/sessions.mjs','docs/LOCAL-TREASURY-MCP.md'];
   for(const f of files){
     const t=readFileSync(path.join(repo,f),'utf8');

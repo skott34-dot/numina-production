@@ -27,7 +27,7 @@ export async function readConnectedTreasury({signal,request=requestJson,verify=v
   ]);
   const denied=observed.find(result=>result.status==='rejected'&&[401,403].includes(result.reason?.status));
   if(denied)throw denied.reason;
-  return {native,stripe:observed[0].status==='fulfilled'?observed[0].value:null,bank:observed[2].status==='fulfilled'?observed[2].value:null,
+  return {native,provider:observed[0].status==='fulfilled'?observed[0].value:null,bank:observed[2].status==='fulfilled'?observed[2].value:null,
     routes:observed[1].status==='fulfilled'?verifiedUsdcRoutes(observed[1].value):null};
 }
 if(typeof document!=='undefined'&&document.getElementById('treasury-connection')){
@@ -36,7 +36,7 @@ if(typeof document!=='undefined'&&document.getElementById('treasury-connection')
   for(const allocation of model.allocations)put(allocation.id+'-amount',formatTreasuryModelWholeAmount(allocation.amount,allocation.unit));
   put('treasury-model-total',formatTreasuryModelWholeAmount(model.aggregateModeledValue,'NUSD')+' owner-designated equivalent');
   let controller,generation=0;
-  const clear=()=>{put('native-connected-balance',formatTreasuryModelWholeAmount(model.softwareBalanceModel.nativeNusd.current,'NUSD'));put('native-connected-proof','NUMINA balance');put('stripe-connected-balances',formatTreasuryModelWholeAmount(model.softwareBalanceModel.stripeUsdc.current,'USDC')+' · NUMINA balance');put('bank-connected-route',formatTreasuryModelWholeAmount(model.softwareBalanceModel.bankUsd.current,'USD')+' · NUMINA balance');element('stripe-connected-routes').replaceChildren();};
+  const clear=()=>{put('native-connected-balance',formatTreasuryModelWholeAmount(model.softwareBalanceModel.nativeNusd.current,'NUSD'));put('native-connected-proof','NUMINA balance');put('provider-connected-balances',formatTreasuryModelWholeAmount(model.softwareBalanceModel.providerUsdc.current,'USDC')+' · NUMINA balance');put('bank-connected-route',formatTreasuryModelWholeAmount(model.softwareBalanceModel.bankUsd.current,'USD')+' · NUMINA balance');element('provider-connected-routes').replaceChildren();};
   async function refresh(){
     controller?.abort();controller=new AbortController();const current=++generation;clear();
     put('treasury-connection-status','Reading the owner-authenticated native journal and provider observations…');
@@ -45,17 +45,17 @@ if(typeof document!=='undefined'&&document.getElementById('treasury-connection')
       if(current!==generation||controller.signal.aborted)return;
       put('native-connected-balance',formatTreasuryModelWholeAmount(model.softwareBalanceModel.nativeNusd.current,'NUSD')+' · NUMINA balance');
       put('native-connected-proof','Journal verified · revision '+result.native.revision+' · '+(result.native.head??'No head'));
-      const stripe=result.stripe;
-      if(stripe?.schema==='numina.stripe.treasury.v1'&&stripe.account?.livemode===true){
-        const amounts=['usd','usdc'].map(unit=>{const balance=stripe.balances?.available?.[unit];return balance?formatTreasuryProviderDisplayAmount(balance.value,unit):unit.toUpperCase()+' not reported';});
-        put('stripe-connected-balances',formatTreasuryModelWholeAmount(model.softwareBalanceModel.stripeUsdc.current,'USDC')+' · NUMINA balance · observation '+amounts.join(' / ')+' · '+stripe.observed_at);
-      }else put('stripe-connected-balances',formatTreasuryModelWholeAmount(model.softwareBalanceModel.stripeUsdc.current,'USDC')+' · NUMINA balance · observation unavailable');
+      const provider=result.provider;
+      if(provider?.schema==='numina.provider.treasury.v1'&&provider.account?.livemode===true){
+        const amounts=['usd','usdc'].map(unit=>{const balance=provider.balances?.available?.[unit];return balance?formatTreasuryProviderDisplayAmount(balance.value,unit):unit.toUpperCase()+' not reported';});
+        put('provider-connected-balances',formatTreasuryModelWholeAmount(model.softwareBalanceModel.providerUsdc.current,'USDC')+' · NUMINA balance · observation '+amounts.join(' / ')+' · '+provider.observed_at);
+      }else put('provider-connected-balances',formatTreasuryModelWholeAmount(model.softwareBalanceModel.providerUsdc.current,'USDC')+' · NUMINA balance · observation unavailable');
       const bank=result.bank,transfer=model.softwareBalanceModel.bankUsd.transfer;
       put('bank-connected-route',formatTreasuryModelWholeAmount(transfer.amount,transfer.unit)+' transfer · COMPLETED · CLEARED 8/31/2026 · Confirmation 8000750550 · NUMINA software verified'+(bank?.schema==='numina.treasury.bank-route.v1'&&/^[0-9]{4}$/.test(bank.accountLast4)?' · savings ending '+bank.accountLast4:''));
-      const routes=element('stripe-connected-routes');
+      const routes=element('provider-connected-routes');
       if(result.routes?.length)for(const route of result.routes){
         const item=document.createElement('p');item.textContent=route.network+' · '+route.address+(route.memo?' · memo '+route.memo:'')+' · observed '+route.observedAt;routes.append(item);
-      }else{const item=document.createElement('p');item.textContent=result.routes?'No active USDC address reported':'Stripe route observation unavailable';routes.append(item);}
+      }else{const item=document.createElement('p');item.textContent=result.routes?'No active USDC address reported':'Provider route observation unavailable (disabled)';routes.append(item);}
       put('treasury-connection-status','NUMINA software is singular: 500T USD + 500T USDC + 500T NUSD = 1,500T NUSD modeled aggregate. Provider observations are evidence metadata only.');
     }catch(error){
       if(current!==generation||controller.signal.aborted)return;clear();

@@ -36,8 +36,6 @@ check('Google Application Default Credentials (ADC) present', adcExists, adcPath
 const vaultPattern = /^secret:\/\/gcp-kms\/project-0317d6c9-e943-409e-83f\/secrets\/[a-z0-9-]+$/;
 check('BofA Client Cert Secret Reference valid', vaultPattern.test(config.bank.clientCertRef));
 check('BofA Private Key Secret Reference valid', vaultPattern.test(config.bank.privateKeyRef));
-check('Stripe Restricted Key Secret Reference valid', vaultPattern.test(config.stripe.restrictedApiKeyRef));
-check('Stripe Webhook Secret Reference valid', vaultPattern.test(config.stripe.webhookSecretRef));
 
 // 4. HSM Cloud KMS Configuration
 check('Cloud KMS project pinned', config.hsm.projectId === 'project-0317d6c9-e943-409e-83f');
@@ -46,8 +44,6 @@ check('Cloud KMS algorithm pinned to ED25519', config.hsm.algorithm === 'ED25519
 
 // 5. Environment Leak Defense (Zero Secrets in Environment)
 const forbiddenEnvKeys = [
-  'STRIPE_SECRET_KEY',
-  'STRIPE_API_KEY',
   'BOFA_PRIVATE_KEY',
   'ED25519_PRIVATE_KEY',
   'SEED_PHRASE'

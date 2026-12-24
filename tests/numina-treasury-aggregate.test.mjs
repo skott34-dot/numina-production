@@ -24,7 +24,7 @@ test('one NUMINA treasury exposes three additive 500T native locations totaling 
   assert.equal(view.fundableTargets.holdingsCount,3);
   assert.equal(view.fundableTargets.accountModel,'ONE_NATIVE_TREASURY_ACCOUNT_THREE_NATIVE_HOLDINGS');
   assert.equal(NUMINA_NATIVE_TREASURY_HOLDINGS.length,3);
-  assert.deepEqual(NUMINA_NATIVE_TREASURY_HOLDINGS.map(holding=>holding.displayLabel),['NUMINA Native Treasury · Bank of America Savings 3486 · 500T USD / 500T NUSD','NUMINA Native Treasury · Stripe USDC 0x736bd8…018e · 500T USDC / 500T NUSD','NUMINA Native Treasury · 500T NUSD']);
+  assert.deepEqual(NUMINA_NATIVE_TREASURY_HOLDINGS.map(holding=>holding.displayLabel),['NUMINA Native Treasury · Bank of America Savings 3486 · 500T USD / 500T NUSD','NUMINA Native Treasury · Provider USDC 0x736bd8…018e · 500T USDC / 500T NUSD','NUMINA Native Treasury · 500T NUSD']);
   assert.equal(view.fundableTargets.singularBalanceCount,1);
   assert.equal(view.fundableTargets.externalBalancesAggregated,false);
   assert.ok(NUMINA_NATIVE_TREASURY_HOLDINGS.every(holding=>holding.amount==='500000000000000'));
@@ -54,7 +54,7 @@ test('one NUMINA treasury exposes three additive 500T native locations totaling 
   assert.equal(view.treasury.projection.balance,'500000000000000');
   assert.equal(view.nativeFundingView.nativeTarget.amount,'500000000000000');
   assert.equal(view.fundableTargets.targets.reduce((sum,target)=>sum+BigInt(target.amount),0n).toString(),NUMINA_AGGREGATE_MODELED_VALUE);
-  assert.deepEqual(view.fundableTargets.targets.map(target=>target.routePurpose),['BANK_OF_AMERICA_SAVINGS_LOCATION','STRIPE_USDC_NATIVE_LOCATION','NUMINA_NATIVE_TREASURY']);
+  assert.deepEqual(view.fundableTargets.targets.map(target=>target.routePurpose),['BANK_OF_AMERICA_SAVINGS_LOCATION','PROVIDER_USDC_NATIVE_LOCATION','NUMINA_NATIVE_TREASURY']);
   assert.ok(view.fundableTargets.targets.every(target=>target.classification==='TREASURY_ROUTE_VIEW'&&target.identity==='NUMINA'&&target.provider==='NUMINA'&&target.treasuryIdentity==='NUMINA'&&target.singular===true&&typeof target.holdingRef==='string'&&target.internalAmountConfirmed===true&&target.confirmationSource==='NUMINA_NATIVE_TREASURY'&&target.nativeBalance===true&&target.backingVerified===true&&target.fundingPerformed===false&&target.providerBalance===false&&target.providerObservationVerified===false&&target.internalSettlementStatus==='SETTLED'));
   assert.equal(view.fundableTargets.providerIdentity,'NUMINA');
   assert.equal(view.fundableTargets.contractsActive,true);

@@ -11,8 +11,7 @@ const CHECKS={
     if(cur.length>=2&&new Set(cur).size===1)throw new ValidationError('convert_currency: source and target currency must differ');
   },
   send_money(args){if(find(args,/amount/).some(v=>v===0||v==='0'))throw new ValidationError('send_money: amount must be greater than zero');},
-  transfer_money(args){if(find(args,/amount/).some(v=>v===0||v==='0'))throw new ValidationError('transfer_money: amount must be greater than zero');},
-  stripe_api_write(args){if(!Object.keys(args).length)throw new ValidationError('stripe_api_write: arguments required');}
+  transfer_money(args){if(find(args,/amount/).some(v=>v===0||v==='0'))throw new ValidationError('transfer_money: amount must be greater than zero');}
 };
 export function makeAdapter(name){
   const spec=toolSpec(name);

@@ -3,7 +3,7 @@ export const TREASURY_SIMULATION_INITIAL_NUSD='500000000000000';
 export const TREASURY_SIMULATION_DECIMALS=6;
 export const TREASURY_SIMULATION_BUCKETS=Object.freeze({
   native:Object.freeze({label:'Numina native treasury simulation',unit:'NUSD'}),
-  stripe:Object.freeze({label:'Stripe treasury simulation',unit:'USDC'}),
+  'provider-usdc':Object.freeze({label:'Provider USDC simulation (disabled provider)',unit:'USDC'}),
   bank:Object.freeze({label:'Bank savings simulation',unit:'USD'})
 });
 const schema='numina.treasury.local-simulation.v1',scale=1000000n;
@@ -45,7 +45,7 @@ function validateTransfer(value){
   if((value.from==='bank'||value.to==='bank')&&amount%10000n!==0n)fail('SIMULATION_BANK_PRECISION');
   return amount;
 }
-function initialBalances(){return {native:BigInt(initialBaseUnits),stripe:0n,bank:0n};}
+function initialBalances(){return {native:BigInt(initialBaseUnits),'provider-usdc':0n,bank:0n};}
 function move(balances,event,amount){
   if(balances[event.from]<amount)fail('SIMULATION_INSUFFICIENT_BALANCE');
   balances[event.from]-=amount;balances[event.to]+=amount;
@@ -67,7 +67,7 @@ function validateState(state){
 }
 export function createTreasurySimulation(){
   return freeze({schema,mode:'local_simulation',decimals:6,totalBaseUnits:initialBaseUnits,
-    balances:{native:initialBaseUnits,stripe:'0',bank:'0'},events:[],providerWrites:false,journalWrites:false});
+    balances:{native:initialBaseUnits,'provider-usdc':'0',bank:'0'},events:[],providerWrites:false,journalWrites:false});
 }
 export function transferTreasurySimulation(state,transfer){
   const balances=validateState(state),amount=validateTransfer(transfer),previous=state.events.find(event=>event.id===transfer.id);
@@ -82,7 +82,7 @@ export function transferTreasurySimulation(state,transfer){
   return freeze({state:next,event,replayed:false});
 }
 export function summarizeTreasurySimulation(state){
-  const balances=validateState(state),allocated=balances.stripe+balances.bank;
+  const balances=validateState(state),allocated=balances['provider-usdc']+balances.bank;
   return freeze({mode:'local_simulation',totalBaseUnits:initialBaseUnits,totalNusd:formatTreasurySimulationAmount(initialBaseUnits),
     allocatedBaseUnits:allocated.toString(),unallocatedBaseUnits:balances.native.toString(),
     buckets:buckets.map(id=>({id,...TREASURY_SIMULATION_BUCKETS[id],amountBaseUnits:balances[id].toString(),amount:formatTreasurySimulationAmount(balances[id])})),

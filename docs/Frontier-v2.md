@@ -19,7 +19,7 @@ Canonical JSON is UTF-8 JSON with object keys sorted recursively, no extra white
 | `approvals` | `requestId`, `decision` (`ALLOW` or `DENY`), `expiresAt` (within one hour), `reason` |
 | `prepare` | `requestId` |
 | `execute` | `requestId` |
-| `treasury/accounts` | `id`, `provider` (`stripe` or `bank-of-america`), `legalEntity`, `accountLabel`, `providerAccountReference` |
+| `treasury/accounts` | `id`, `provider` (`provider` or `bank-of-america`), `legalEntity`, `accountLabel`, `providerAccountReference` |
 
 Intent has exactly `action`, `provider`, `resource`, `amountMinor`, `currency`, `payload`. Internal execution uses `record.write`, provider `internal.record.v1`, a `record:` resource, and amount `"0"`. External providers support prepared handoff records only. No external funds submission is enabled by this release.
 
@@ -35,7 +35,7 @@ A2A: `/.well-known/agent-card.json`, JSON-RPC compatibility version `0.3.0`, `me
 
 ## Treasury and distribution
 
-`GET treasury/accounts` returns the singular native treasury plus owner-designated external account references. References do not establish provider ownership, balances, reserves, or settlement. Stripe live observations remain at `/api/control/v1/stripe-treasury`. Bank of America connectivity requires bank-authorized access.
+`GET treasury/accounts` returns the singular native treasury plus owner-designated external account references. References do not establish provider ownership, balances, reserves, or settlement. Provider USDC is disabled and no payment provider is currently configured; provider observations, if a provider is approved in future, remain at the provider-neutral `/api/control/v1/provider-treasury` route. Bank of America connectivity requires bank-authorized access.
 
 The hosted website and mobile web app share this release. Native store approval and third-party marketplace publication are separate external states. Existing native wrappers point at the hosted application; no store approval is asserted.
 

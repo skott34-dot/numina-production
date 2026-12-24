@@ -119,8 +119,8 @@ test('FX: non-USD payments convert with a rate, otherwise flagged and skipped fo
   assert.throws(() => normalizePayment({id: 'z', amount: 1, timestamp: 'nope'}), /invalid timestamp/);
 });
 
-test('Stripe payments CSV export is parsed, failed payments skipped, refunds/disputes expanded', () => {
-  const recs = paymentsFromCsv(readFileSync(new URL('./fixtures/stripe-payments-synthetic.csv', import.meta.url), 'utf8'));
+test('provider payments CSV export is parsed, failed payments skipped, refunds/disputes expanded', () => {
+  const recs = paymentsFromCsv(readFileSync(new URL('./fixtures/payments-synthetic.csv', import.meta.url), 'utf8'));
   assert.deepEqual(recs.map((r) => `${r.id}:${r.type}`), ['ch_FAKE_0001:payment', 'ch_FAKE_0002:payment', 'ch_FAKE_0003:payment', 'ch_FAKE_0004:payment', 'ch_FAKE_0004:refund:refund', 'ch_FAKE_0004:dispute:chargeback']);
   assert.equal(recs[0].amount, 9500);
   assert.equal(recs[0].counterpartyId, 'cus_FAKE_A');

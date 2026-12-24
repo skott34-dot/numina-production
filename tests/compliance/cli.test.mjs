@@ -74,7 +74,7 @@ test('CLI screen exits 3 on a possible match and 0 when clear; aml exits 3 on hi
     assert.equal(r.json.hits[0].uid, 'SDN:9000001');
     r = cli(t.env, 'screen', '--name', 'Jane Q Example', '--type', 'individual');
     assert.equal(r.code, 0);
-    r = cli(t.env, 'aml', '--input', fileURLToPath(new URL('stripe-payments-synthetic.csv', FIXTURES)), '--open-cases');
+    r = cli(t.env, 'aml', '--input', fileURLToPath(new URL('payments-synthetic.csv', FIXTURES)), '--open-cases');
     assert.equal(r.code, 3, r.err);
     assert.ok(r.json.alerts > 0 && r.json.openedCases.length > 0);
   } finally { t.cleanup(); }
@@ -100,6 +100,6 @@ test('merchant-scan flags prohibited language and passes clean offering text', (
     const bad = join(t.dir, 'bad.html'); writeFileSync(bad, '<p>Invest in our <b>initial coin offering</b></p>');
     const r = cli(t.env, 'merchant-scan', '--path', t.dir);
     assert.equal(r.code, 3);
-    assert.equal(r.json.source.lastUpdated, '2026-09-22');
+    assert.equal(r.json.source.lastUpdated, '2026-12-24');
   } finally { t.cleanup(); }
 });

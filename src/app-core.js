@@ -1,12 +1,12 @@
 export const APP_VERSION='5.0.0';
 export const APP_OFFERS={
- diagnostic_enterprise:{name:'Operational Agent Diagnostic',amount:500000,currency:'usd',paymentLink:'plink_1UFKjOQdJat0efmTjZUbX8v7',url:'https://book.stripe.com/28E6oJgte52Q5YC31HcbC09',description:'60–90 minutes focused on one authorized workflow, an opportunity map, dependencies, risks and a recommended next step.'},
- audit_enterprise:{name:'Agentic Systems & Operations Audit',amount:2500000,currency:'usd',paymentLink:'plink_1UFKjlQdJat0efmTGO6ppg0d',url:'https://book.stripe.com/cNi8wRfpadzm1Im9q5cbC0a',description:'A fixed-scope assessment, prioritized opportunities, control requirements and implementation roadmap.'},
- diagnostic:{retired:true,name:'Operational Agent Diagnostic',amount:150000,currency:'usd',paymentLink:'plink_1UEZzUQdJat0efmTmZFJ5X6b',url:'https://book.stripe.com/fZu8wRb8UfHubiWgSxcbC07',description:'60–90 minutes focused on one authorized workflow, an opportunity map, dependencies, risks and a recommended next step.'},
- audit:{retired:true,name:'Agentic Systems & Operations Audit',amount:750000,currency:'usd',paymentLink:'plink_1UEZzoQdJat0efmTN8cI8Xat',url:'https://book.stripe.com/3cI9AV7WIfHu5YC9q5cbC08',description:'A fixed-scope assessment, prioritized opportunities, control requirements and implementation roadmap.'},
- authorization_check:{name:'Authorization check',amount:null,currency:'nusd',requestOnly:true,description:'Submit the proposed agent action, authorized systems and acceptance criteria for scope review. Intended pricing: NUSD per accepted verification result; price and payment are not activated.'},
- result_access:{name:'Numina Result Access',amount:null,currency:'nusd',requestOnly:true,description:'Describe the API result, its intended use and the access you need. Scope and intended NUSD pricing are reviewed before any paid entitlement. Payment and result unlocking are not activated.'},
- workflow_delivery:{name:'Verified workflow delivery',amount:null,currency:'nusd',requestOnly:true,description:'Define the workflow, measurable outcome and delivery evidence for scope review. Intended pricing: NUSD per accepted outcome; payment and execution are not activated.'}
+ diagnostic_enterprise:{name:'Operational Agent Diagnostic',amount:500000,currency:'usd',paymentLink:null,url:null,description:'60–90 minutes focused on one authorized workflow, an opportunity map, dependencies, risks and a recommended next step.'},
+ audit_enterprise:{name:'Agentic Systems & Operations Audit',amount:2500000,currency:'usd',paymentLink:null,url:null,description:'A fixed-scope assessment, prioritized opportunities, control requirements and implementation roadmap.'},
+ diagnostic:{retired:true,name:'Operational Agent Diagnostic',amount:150000,currency:'usd',paymentLink:null,url:null,description:'60–90 minutes focused on one authorized workflow, an opportunity map, dependencies, risks and a recommended next step.'},
+ audit:{retired:true,name:'Agentic Systems & Operations Audit',amount:750000,currency:'usd',paymentLink:null,url:null,description:'A fixed-scope assessment, prioritized opportunities, control requirements and implementation roadmap.'},
+ authorization_check:{name:'Authorization check',amount:null,currency:'nusd',paymentLink:null,url:null,requestOnly:true,description:'Submit the proposed agent action, authorized systems and acceptance criteria for scope review. Intended pricing: NUSD per accepted verification result; price and payment are not activated.'},
+ result_access:{name:'Numina Result Access',amount:null,currency:'nusd',paymentLink:null,url:null,requestOnly:true,description:'Describe the API result, its intended use and the access you need. Scope and intended NUSD pricing are reviewed before any paid entitlement. Payment and result unlocking are not activated.'},
+ workflow_delivery:{name:'Verified workflow delivery',amount:null,currency:'nusd',paymentLink:null,url:null,requestOnly:true,description:'Define the workflow, measurable outcome and delivery evidence for scope review. Intended pricing: NUSD per accepted outcome; payment and execution are not activated.'}
 };
 export function appFail(code,status=400){throw Object.assign(new Error(code),{code,status});}
 export async function appDigest(value){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))).map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -30,7 +30,7 @@ export function appPaymentSummary(payments,facts){
   // IDs do not order events created in the same second. Ambiguous facts require review.
   if([...disputes.values()].some(d=>[...d.statuses].some(s=>!['won','warning_closed'].includes(s))))disputed=true;
  }
- return {status:disputed?'disputed':paid.length&&refunded>=gross?'refunded':refunded?'partially_refunded':paid.length?'paid':payments.some(p=>p.status==='pending')?'pending':'unconfirmed',gross,refunded,netBeforeFees:gross-refunded,currency:'usd',duplicatePayment:paid.length>1,disputed,confirmedBy:'Stripe-signed events only'};
+ return {status:disputed?'disputed':paid.length&&refunded>=gross?'refunded':refunded?'partially_refunded':paid.length?'paid':payments.some(p=>p.status==='pending')?'pending':'unconfirmed',gross,refunded,netBeforeFees:gross-refunded,currency:'usd',duplicatePayment:paid.length>1,disputed,confirmedBy:'No payment provider connected'};
 }
 export function appTransition(order,input,isOperator,payment){
  if(!input||Object.keys(input).some(k=>!['action','note','revision','idempotencyKey'].includes(k)))appFail('INVALID_INPUT');
@@ -44,16 +44,4 @@ export function appTransition(order,input,isOperator,payment){
  if(action==='start'&&(payment.status!=='paid'||payment.duplicatePayment))appFail('CONFIRMED_PAYMENT_REQUIRED',409);
  if(action==='deliver'&&(payment.status!=='paid'||payment.duplicatePayment))appFail('PAYMENT_REVIEW_REQUIRED',409);
  return {status:pair[1],note,action};
-}
-export async function appVerifyStripe(raw,signature,secret,now=Math.floor(Date.now()/1000)){
- if(!secret)appFail('PAYMENT_CONFIRMATION_UNAVAILABLE',503);
- const parts=(signature||'').split(',').map(x=>x.split('='));const timestamp=parts.find(x=>x[0]==='t')?.[1];
- if(!/^\d+$/.test(timestamp||'')||Math.abs(now-Number(timestamp))>300)appFail('INVALID_SIGNATURE',400);
- const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['verify']);let valid=false;
- for(const [type,value]of parts){if(type==='v1'&&/^[a-f0-9]{64}$/i.test(value)){const bytes=Uint8Array.from(value.match(/../g),x=>parseInt(x,16));valid=(await crypto.subtle.verify('HMAC',key,bytes,new TextEncoder().encode(timestamp+'.'+raw)))||valid;}}
- if(!valid)appFail('INVALID_SIGNATURE',400);
- let event;try{event=JSON.parse(raw);}catch{appFail('INVALID_JSON');}
- if(!event||!/^evt_[A-Za-z0-9]+$/.test(event.id)||event.livemode!==true||!Number.isSafeInteger(event.created)||!event.data?.object)appFail('INVALID_EVENT');
- if(event.account&&event.account!=='acct_1UEEPnQdJat0efmT')appFail('WRONG_STRIPE_ACCOUNT');
- return event;
 }

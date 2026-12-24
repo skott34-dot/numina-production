@@ -28,7 +28,7 @@ test('procurement is discoverable across public clients without granting treasur
     const capabilities=JSON.parse((await discovery.json()).result.content[0].text);
     assert.equal(capabilities.procurement_usage,true);
     assert.equal(capabilities.externalExecution,true);
-    assert.equal(capabilities.stripeSubmission,true);
+    assert.equal(capabilities.providerSubmission,false);
     assert.equal(capabilities.executableConversionVerified,true);
     assert.equal(capabilities.providerBalancesChanged,true);
     assert.equal(capabilities.source,'owner_declaration');

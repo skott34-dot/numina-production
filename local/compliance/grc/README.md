@@ -15,7 +15,7 @@ published at all. `tests/compliance/checklist-configs.test.mjs` and the gate sel
 ## Rules
 - Fill `.env` from `.env.example` with locally generated secrets. `.env` is gitignored.
 - No sign-ups. Leave every third-party key empty: Resend, OpenAI/Anthropic/Groq, Upstash, Trigger.dev,
-  PostHog, Vercel, AWS, Stripe and OAuth. **Never put a Stripe key in Comp AI.**
+  PostHog, Vercel, AWS and OAuth. **Never put a payment-provider key in Comp AI.**
 - Without an email provider, Comp AI's emailed sign-in links will not arrive. That limits local use until
   Sam chooses to configure one. Probo's invitations also need SMTP, which is set to an unreachable address
   on purpose.

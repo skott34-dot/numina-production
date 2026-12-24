@@ -1,10 +1,12 @@
 // Local treasury MCP config: two separately configured profiles (sandbox, live). Holds env var
-// NAMES and file paths only, never secret values. Stripe's live approval is always "required".
+// NAMES and file paths only, never secret values. Provider-neutral and disabled by default: no
+// payment provider is configured, profiles have no server URL and every tool is disabled until a
+// provider is explicitly configured. Live approval is always "required".
 import {readFileSync,writeFileSync,existsSync,mkdirSync,renameSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {REGISTRY} from './registry.mjs';
-import {assertApprovalConfig,STRIPE_APPROVAL_REQUIRED} from './approval-guard.mjs';
+import {assertApprovalConfig,APPROVAL_REQUIRED} from './approval-guard.mjs';
 import {isSecretKeyName,redactString} from './redact.mjs';
 
 export const CONFIG_SCHEMA='numina.local-treasury-mcp.config.v1';
@@ -21,14 +23,14 @@ const profileDefaults=(mode,stateDir)=>({
     tokenKeyEnv:`NUMINA_TREASURY_${mode.toUpperCase()}_TOKEN_KEY`,
     oauthClientName:`Numina local admin (${mode})`
   },
-  stripeAccountHeader:null,
-  tools:Object.fromEntries(REGISTRY.tools.map(t=>[t.name,{enabled:true}]))
+  tools:Object.fromEntries(REGISTRY.tools.map(t=>[t.name,{enabled:false}]))
 });
 export function defaultConfig(stateDir=DEFAULT_STATE_DIR){
   return {
     schema:CONFIG_SCHEMA,
     defaultProfile:'sandbox',
-    stripeLiveApproval:STRIPE_APPROVAL_REQUIRED,
+    provider:null,
+    liveApproval:APPROVAL_REQUIRED,
     profiles:{sandbox:profileDefaults('sandbox',stateDir),live:profileDefaults('live',stateDir)},
     audit:{path:path.join(stateDir,'audit.jsonl'),signingKeyEnv:'NUMINA_TREASURY_AUDIT_SIGNING_KEY'},
     compliance:{mode:'informational'}
@@ -40,7 +42,9 @@ const isLoopbackUrl=u=>['127.0.0.1','localhost','[::1]'].includes(u.hostname);
 export function validateConfig(cfg,{repo}={}){
   if(!cfg||typeof cfg!=='object')throw new ConfigError('config must be an object');
   assertApprovalConfig(cfg);
-  if(cfg.stripeLiveApproval!==STRIPE_APPROVAL_REQUIRED)throw new ConfigError('stripeLiveApproval must be "required"');
+  for(const k of Object.keys(cfg))if(!['schema','defaultProfile','provider','liveApproval','profiles','audit','compliance'].includes(k))throw new ConfigError(`config.${k} is not a recognized setting`);
+  if(cfg.provider!==null&&cfg.provider!==undefined&&(typeof cfg.provider!=='string'||!cfg.provider))throw new ConfigError('provider must be null (none configured) or a provider name');
+  if(cfg.liveApproval!==APPROVAL_REQUIRED)throw new ConfigError('liveApproval must be "required"');
   if(cfg.schema!==CONFIG_SCHEMA)throw new ConfigError(`schema must be ${CONFIG_SCHEMA}`);
   if(!PROFILES.includes(cfg.defaultProfile))throw new ConfigError('defaultProfile must be sandbox or live');
   noSecretValues(cfg,'config');
@@ -50,11 +54,17 @@ export function validateConfig(cfg,{repo}={}){
   for(const name of PROFILES){
     const p=cfg.profiles[name];
     if(p.mode!==name)throw new ConfigError(`profiles.${name}.mode must be "${name}"`);
-    let u;try{u=new URL(p.serverUrl);}catch{throw new ConfigError(`profiles.${name}.serverUrl is not a URL`);}
-    if(u.protocol!=='https:'&&!(u.protocol==='http:'&&isLoopbackUrl(u)))throw new ConfigError(`profiles.${name}.serverUrl must be https (plain http only for a loopback mock)`);
+    for(const k of Object.keys(p))if(!['mode','serverUrl','auth','tools'].includes(k))throw new ConfigError(`profiles.${name}.${k} is not a recognized setting`);
+    if(p.serverUrl!==null&&p.serverUrl!==undefined){
+      let u;try{u=new URL(p.serverUrl);}catch{throw new ConfigError(`profiles.${name}.serverUrl is not a URL`);}
+      if(u.protocol!=='https:'&&!(u.protocol==='http:'&&isLoopbackUrl(u)))throw new ConfigError(`profiles.${name}.serverUrl must be https (plain http only for a loopback mock)`);
+      // The removed provider's hosts can never be reconfigured as a treasury server.
+      if(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com'))throw new ConfigError(`profiles.${name}.serverUrl points at the removed provider; treasury tooling is provider-neutral and disabled until a new provider is configured`);
+    }
     const a=p.auth||{};
-    if(a.method!=='oauth')throw new ConfigError(`profiles.${name}.auth.method must be "oauth" (OAuth 2.1 is required for Stripe MCP; agent API keys are not supported)`);
-    if('apiKeyEnv' in a)throw new ConfigError(`profiles.${name}.auth.apiKeyEnv is not supported; Stripe MCP uses OAuth 2.1 only`);
+    for(const k of Object.keys(a))if(!['method','tokenFile','tokenKeyEnv','oauthClientName'].includes(k))throw new ConfigError(`profiles.${name}.auth.${k} is not a recognized setting`);
+    if(a.method!=='oauth')throw new ConfigError(`profiles.${name}.auth.method must be "oauth" (OAuth 2.1 is required; agent API keys are not supported)`);
+    if('apiKeyEnv' in a)throw new ConfigError(`profiles.${name}.auth.apiKeyEnv is not supported; OAuth 2.1 only`);
     if(!ENV_NAME.test(a.tokenKeyEnv||''))throw new ConfigError(`profiles.${name}.auth.tokenKeyEnv must be an environment variable NAME`);
     if(seen.env.has(a.tokenKeyEnv))throw new ConfigError(`profiles.${name}.auth.tokenKeyEnv: sandbox and live must use different environment variables`);
     seen.env.add(a.tokenKeyEnv);
@@ -62,7 +72,6 @@ export function validateConfig(cfg,{repo}={}){
     if(repo&&!path.relative(path.resolve(repo),path.resolve(a.tokenFile)).startsWith('..'))throw new ConfigError(`profiles.${name}.auth.tokenFile must be outside the repository`);
     if(seen.file.has(a.tokenFile))throw new ConfigError('sandbox and live must use different token files');
     seen.file.add(a.tokenFile);
-    if(p.stripeAccountHeader!=null&&!/^acct_[A-Za-z0-9]{6,}$/.test(p.stripeAccountHeader))throw new ConfigError(`profiles.${name}.stripeAccountHeader must be an acct_ id or null`);
     for(const [tool,t] of Object.entries(p.tools||{})){
       if(!REGISTRY.tools.some(r=>r.name===tool))throw new ConfigError(`profiles.${name}.tools.${tool} is not in the registry`);
       const extra=Object.keys(t).filter(k=>k!=='enabled');
@@ -84,9 +93,26 @@ function noSecretValues(obj,p){
   }
 }
 export function mergeDefaults(cfg,stateDir){
+  // A stored config that tries to weaken approval is rejected, never silently repaired.
+  if(cfg)assertApprovalConfig(cfg);
   const d=defaultConfig(stateDir);
-  const out={...d,...cfg,profiles:{}};
-  for(const n of PROFILES){const p=cfg?.profiles?.[n]||{};out.profiles[n]={...d.profiles[n],...p,auth:{...d.profiles[n].auth,...p.auth},tools:{...d.profiles[n].tools,...p.tools}};}
+  const out={...d,profiles:{}};
+  if(cfg?.schema!==undefined)out.schema=cfg.schema;
+  if(cfg?.defaultProfile!==undefined)out.defaultProfile=cfg.defaultProfile;
+  if(cfg?.provider!==undefined)out.provider=cfg.provider;
+  if(cfg?.liveApproval!==undefined)out.liveApproval=cfg.liveApproval;
+  if(cfg?.compliance!==undefined)out.compliance=cfg.compliance;
+  for(const n of PROFILES){
+    const p=cfg?.profiles?.[n]||{};
+    const tools={...d.profiles[n].tools};
+    for(const [tool,t] of Object.entries(p.tools||{}))if(tool in tools)tools[tool]=t;
+    let serverUrl=p.serverUrl!==undefined?p.serverUrl:d.profiles[n].serverUrl;
+    // Migration: a stored config pointing at the removed provider is disabled, not carried over.
+    try{const u=serverUrl&&new URL(serverUrl);if(u&&(u.hostname==='stripe.com'||u.hostname.endsWith('.stripe.com'))){serverUrl=null;for(const t of Object.values(tools))t.enabled=false;}}catch{}
+    out.profiles[n]={mode:p.mode!==undefined?p.mode:d.profiles[n].mode,serverUrl,
+      auth:{...d.profiles[n].auth,...Object.fromEntries(Object.entries(p.auth||{}).filter(([k])=>['method','tokenFile','tokenKeyEnv','oauthClientName'].includes(k)))},
+      tools};
+  }
   out.audit={...d.audit,...cfg?.audit};
   return out;
 }

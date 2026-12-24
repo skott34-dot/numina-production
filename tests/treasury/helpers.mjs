@@ -25,6 +25,8 @@ export async function setup({sandbox={},live={},signAudit=true,configure,loginPr
   const lv=await startMockServer({oauth:true,...live});
   const config=defaultConfig(path.join(dir,'state'));
   config.profiles.sandbox.serverUrl=sbx.url;config.profiles.live.serverUrl=lv.url;
+  // Defaults are provider-neutral disabled; tests explicitly configure the loopback mock provider.
+  for(const p of ['sandbox','live'])for(const t of Object.values(config.profiles[p].tools))t.enabled=true;
   for(const p of ['sandbox','live'])config.profiles[p].auth.method='oauth';
   configure?.(config);
   const {privateKey,publicKey}=generateKeyPairSync('ed25519');

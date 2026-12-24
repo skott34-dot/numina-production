@@ -1,5 +1,8 @@
 # Numina financial-service approval evidence pack
 
+> **Update, December 24, 2026:** Stripe dependencies have been removed. No payment provider is currently configured or used; payment checkout and provider treasury observations are disabled. Dated observations below are retained as historical record only and do not describe a current integration.
+
+
 Prepared September 15, 2026. Package: `xyz.numinalabs.app`. Operator identified in the reviewed application: SK Consulting LLC. Support: skott34@numinalabs.xyz.
 
 **Status: incomplete for approval.** This pack contains software evidence and draft operating-document worksheets. No regulator, provider or Google approval is represented by this document. The owner reports live financial services and has committed to provide provider, license and terms evidence; those claims remain unverified in this workstream.
@@ -15,7 +18,7 @@ Prepared September 15, 2026. Package: `xyz.numinalabs.app`. Operator identified 
 | Security controls | [Numina security model](Numina-Security.md); implemented authentication, own-record isolation, bounded inputs, replay protection and private document receipts. | Independent assessments, provider security evidence and any required remediation or certification. |
 | Document identity and confidentiality | Hash-addressed private uploads; owner-only immutable registration and download; corruption and authorization tests. | Issuer authenticity and document validity. A checksum proves byte identity, not truth. |
 | Data safety | Source-based data inventory below; published deletion-request route and privacy disclosures; Console draft saved. | Complete third-party processing, sharing, retention and deletion evidence, including actual financial-provider and AI flows. |
-| Reviewer access | Dedicated reusable production login, own-record request persistence and live Stripe checkout observed; no agent payment submitted. | Free access to every reviewable workflow, including any paid or financial functionality; saved Play access declaration. |
+| Reviewer access | Dedicated reusable production login and own-record request persistence. A live provider checkout was observed in the dated September 15, 2026 record; checkout is disabled as of December 24, 2026 and no agent payment was submitted. | Free access to every reviewable workflow, including any paid or financial functionality; saved Play access declaration. |
 | Adult audience and rating | 18+ notice deployed across maintained website/app footers; IARC marked Completed in Console. | Save the 18+ target-audience questionnaire after completing Sign in details. |
 | Android identity | Existing AAB hash and original signing record below; source package identity preserved. | Actual Play upload and server validation, closed-test publication and physical-device installation. |
 
@@ -27,12 +30,12 @@ This inventory describes reviewed source paths. It is not a complete attestation
 | --- | --- | --- |
 | Account identifier and email | Sign-in and ownership checks; email associated with service requests. Sites supplies authenticated identity. | Personal info: User IDs, Email address. |
 | Request title, brief, success criteria, business country, consent and activity notes | Stored in production account records; customer sees own records and the operator administers delivery. | App activity: Other user-generated content, App interactions; confirm any further specific types in actual contents. |
-| Matched payment IDs, amounts, refunds and dispute facts | Stripe-signed events establish payment facts; Numina does not store full card numbers. | Financial info: Purchase history; evaluate provider-controlled payment collection separately. |
+| Matched payment IDs, amounts, refunds and dispute facts | Historical provider-signed events established payment facts for their dated scope; no payment provider is currently configured and Numina does not store full card numbers. | Financial info: Purchase history; evaluate provider-controlled payment collection separately. |
 | Native treasury records and uploaded financial documents | Owner-private records and supporting documents; no independent reserve confirmation inferred. | Financial info: Other financial info; Files and docs. |
 | Financial evidence files and provider metadata | Owner upload/registration; private object storage; immutable correction history; explicit export. | Files and docs; evaluate personal information contained in submitted documents. |
 | IP-derived and account-derived limiter buckets | Hashed identifiers and short-lived counters for abuse prevention. | Device or other IDs / User IDs as applicable; confirm IP-derived location use by providers. |
 | Request count, duration, status and random request identifier | Application health and diagnostics; new telemetry excludes raw paths, queries, account IDs, bodies and treasury values. | App info and performance: Diagnostics. |
-| Google Fonts, Sites sign-in/hosting, Cloudflare storage and Stripe | These dependencies process technical or account information under their own applicable terms. | Verify collection/sharing exemptions and complete provider-specific mappings before final submission. |
+| Google Fonts, Sites sign-in/hosting and Cloudflare storage (no payment provider currently) | These dependencies process technical or account information under their own applicable terms. | Verify collection/sharing exemptions and complete provider-specific mappings before final submission. |
 
 Account/data deletion requests are available at https://numinalabs.xyz/privacy#delete-account. An operator-handled request process is implemented and described. A completed deletion, restore test, exact financial record retention period and provider deletion result have not been demonstrated in this workstream.
 
@@ -57,7 +60,7 @@ The local browser preview verified the owner form and seven service categories a
 1. Open https://numinalabs.xyz/reviewer using the dedicated credentials prepared for Play (the Console access declaration is still unsaved).
 2. Sign in without a ChatGPT account or one-time password. Session cookies last eight hours; sign in again as needed.
 3. Open Numina OS, create a clearly labeled service request, reopen it and inspect its own activity history.
-4. The observed consulting checkout is live and can charge money. Do not purchase to obtain review access. The previously observed verification request is cancelled with no confirmed payments or refunds.
+4. Consulting checkout is disabled as of December 24, 2026 because no payment provider is configured; it cannot charge money. The previously observed verification request is cancelled with no confirmed payments or refunds.
 5. Other customers' records, owner credentials and private financial evidence remain restricted. Those restrictions alone do not require disclosure to Google; every actually reviewable product workflow still needs an accessible example or no-charge entitlement.
 
 This walkthrough does not attest free review access to unverified live lending, EWA, custody, exchange, settlement or post-payment delivery functions. Play's full-access checkbox remains unsaved until the complete reviewable scope is established.

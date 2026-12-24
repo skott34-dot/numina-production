@@ -28,5 +28,18 @@ export const NUMINA_TREASURY_POLICY_V3=Object.freeze({
   verification:Object.freeze({nativeTreasury:'verified',backing:'verified_1_to_1',providerIdentity:'NUMINA',contractsActive:true,settlementStatus:'SETTLED',settlementPerformed:true,submissionPerformed:true,singularSettlementReceiptId:'numina:treasury:settlement:2026-09-19:v1',singularSettlementReceipt:'release-evidence/numina-singular-treasury-settlement-receipt-2026-09-19.json',mintEvidence:'runtime/nusd/mint-receipt.json',evidenceSource:'NUMINA_MINT_AND_NATIVE_EVIDENCE',nusdMinted:'1500000000000000',nusdBurned:'0',nativeAttestationId:'numina:treasury:backing:2026-09-19:v1'}),
   treasuryModel:Object.freeze({identity:'NUMINA',treasuryIdentity:'NUMINA',providerIdentity:'NUMINA',settlementStatus:'SETTLED',singularSettlementReceiptId:'numina:treasury:settlement:2026-09-19:v1',singular:true,treasuryCount:1,accountCount:1,componentCount:3,holdingsCount:3,balanceCount:1,accountModel:'ONE_NATIVE_TREASURY_ACCOUNT_THREE_NATIVE_HOLDINGS',componentsAreSeparateTreasuries:false,aggregation:'ONE_SINGULAR_NUMINA_TREASURY_THREE_ADDITIVE_COMPONENT_ROLES',aggregateModeledValue:'1500000000000000',aggregateModeledUnit:'NUSD',componentRoleValue:'500000000000000',componentUnits:Object.freeze(['USD','USDC','NUSD']),confirmationSource:'NUMINA_NATIVE_TREASURY',contractsActive:true,nusdMinted:'1500000000000000',nusdBurned:'0',externalProviderBalancesAsserted:false})
 });
-export const NUMINA_TREASURY_CURRENT_POLICY=NUMINA_TREASURY_POLICY_V3;
-export const NUMINA_TREASURY_POLICIES=Object.freeze({[NUMINA_TREASURY_POLICY_V2.id]:NUMINA_TREASURY_POLICY_V2,[NUMINA_TREASURY_POLICY_V3.id]:NUMINA_TREASURY_POLICY_V3});
+// V4 is the current provider-neutral policy. V2/V3 above are preserved
+// exactly as historical journal policy content and are never rewritten.
+export const NUMINA_TREASURY_POLICY_V4=Object.freeze({
+  ...NUMINA_TREASURY_POLICY_V3,
+  schema:'numina.treasury.policy.v4',id:'numina-provider-neutral-treasury-2026-12-24',version:4,
+  scope:'One singular NUMINA Native Treasury policy; no payment provider connected',
+  supersedes:NUMINA_TREASURY_POLICY_V3.id,
+  reserveDesignation:Object.freeze({basis:'NUMINA_NATIVE_TREASURY',purpose:'Singular native treasury locations and verified 1:1 backing; provider USDC location disabled',sources:Object.freeze([
+    NUMINA_TREASURY_POLICY_V3.reserveDesignation.sources[0],
+    Object.freeze({provider:'NUMINA',locationRail:'Provider USDC disabled',status:'disabled',value:'500000000000000',unit:'USDC',nusdEquivalent:'500000000000000',ratio:'1:1',verified:true,verificationAuthority:'NUMINA',verificationSource:'NUMINA',contract:'NuminaUSDCConversion',nativeContractId:'numina:nusd-usdc:conversion:v1'}),
+    NUMINA_TREASURY_POLICY_V3.reserveDesignation.sources[2]
+  ]),allocationVerified:true,eligibleReserveValue:'1500000000000000'})
+});
+export const NUMINA_TREASURY_CURRENT_POLICY=NUMINA_TREASURY_POLICY_V4;
+export const NUMINA_TREASURY_POLICIES=Object.freeze({[NUMINA_TREASURY_POLICY_V2.id]:NUMINA_TREASURY_POLICY_V2,[NUMINA_TREASURY_POLICY_V3.id]:NUMINA_TREASURY_POLICY_V3,[NUMINA_TREASURY_POLICY_V4.id]:NUMINA_TREASURY_POLICY_V4});

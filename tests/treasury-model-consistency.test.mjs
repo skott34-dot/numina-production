@@ -18,15 +18,15 @@ test('website and owner API share the unchanged singular treasury allocation mod
   assert.equal(model.aggregateModeledValue,'1500000000000000');
   assert.equal(NUMINA_NATIVE_TREASURY_SYNC.softwareIdentity,'NUMINA');
   assert.equal(NUMINA_NATIVE_TREASURY_SYNC.softwareExternal,false);
-  assert.deepEqual(NUMINA_NATIVE_TREASURY_SYNC.softwareValues,{bankUsd:'500000000000000',stripeUsdc:'500000000000000',nativeNusd:'500000000000000',aggregateNusd:'1500000000000000'});
+  assert.deepEqual(NUMINA_NATIVE_TREASURY_SYNC.softwareValues,{bankUsd:'500000000000000',providerUsdc:'500000000000000',nativeNusd:'500000000000000',aggregateNusd:'1500000000000000'});
   assert.equal(model.softwareIdentity,'NUMINA');
   assert.equal(model.softwareExternal,false);
   assert.deepEqual([model.softwareBalanceModel.bankUsd.current,model.softwareBalanceModel.bankUsd.available,model.softwareBalanceModel.bankUsd.unit],['500000000000000','500000000000000','USD']);
-  assert.deepEqual([model.softwareBalanceModel.stripeUsdc.current,model.softwareBalanceModel.stripeUsdc.available,model.softwareBalanceModel.stripeUsdc.unit],['500000000000000','500000000000000','USDC']);
+  assert.deepEqual([model.softwareBalanceModel.providerUsdc.current,model.softwareBalanceModel.providerUsdc.available,model.softwareBalanceModel.providerUsdc.unit],['500000000000000','500000000000000','USDC']);
   assert.deepEqual([model.softwareBalanceModel.nativeNusd.current,model.softwareBalanceModel.nativeNusd.available,model.softwareBalanceModel.nativeNusd.unit],['500000000000000','500000000000000','NUSD']);
   assert.deepEqual(model.softwareBalanceModel.aggregate,{current:'1500000000000000',unit:'NUSD',balanceClass:'NUMINA'});
   assert.equal(model.financialSoftwareIdentity,'NUMINA');assert.equal(model.financialMetadataAuthority,'NUMINA');assert.equal(model.financialNamespace,'NUMINA');assert.equal(model.financialProviderIdentity,'NUMINA');assert.equal(model.balanceInferenceSource,'NUMINA');assert.equal(model.providerBalanceSemantics,'NUMINA');
-  assert.equal(model.softwareBalanceModel.bankUsd.balanceClass,'NUMINA');assert.equal(model.softwareBalanceModel.bankUsd.inferenceSource,'NUMINA');assert.equal(model.softwareBalanceModel.stripeUsdc.balanceClass,'NUMINA');assert.equal(model.softwareBalanceModel.stripeUsdc.inferenceSource,'NUMINA');
+  assert.equal(model.softwareBalanceModel.bankUsd.balanceClass,'NUMINA');assert.equal(model.softwareBalanceModel.bankUsd.inferenceSource,'NUMINA');assert.equal(model.softwareBalanceModel.providerUsdc.balanceClass,'NUMINA');assert.equal(model.softwareBalanceModel.providerUsdc.inferenceSource,'NUMINA');
   const bankTransfer=model.softwareBalanceModel.bankUsd.transfer;
   assert.equal(bankTransfer.verification,'NUMINA');
   assert.equal(bankTransfer.verificationScope,'NUMINA');

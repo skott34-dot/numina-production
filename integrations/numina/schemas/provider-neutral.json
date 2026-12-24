@@ -1,7 +1,7 @@
 [
   {
     "name": "numina_provider_routes",
-    "description": "Read owner-authenticated provider route observations from /api/control/v2/treasury/provider-routes. Preserve each provider currency, network, destination and incomplete-observation status. Results are server-reported; this tool does not independently verify provider acceptance, NUSD identity, funding or transfer readiness, and cannot submit deposits or change balances.",
+    "description": "Read the owner-authenticated disabled provider-route status from /api/control/v2/treasury/provider-routes. No payment provider is connected; routes are unavailable. Results are server-reported; this tool does not verify provider acceptance, NUSD identity, funding or transfer readiness, and cannot submit deposits or change balances.",
     "inputSchema": {
       "type": "object",
       "properties": {},

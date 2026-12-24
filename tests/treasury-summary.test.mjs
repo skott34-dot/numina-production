@@ -20,7 +20,7 @@ async function render(response,balance='500000000000000'){
     globalThis.fetch=async(path,options)=>{calls.push({path,method:options?.method??'GET'});return response();};
     await renderTreasuryBalances(target,view);
     assert.equal(JSON.stringify(view),before);
-    assert.deepEqual(calls,[{path:'/api/control/v1/stripe-treasury',method:'GET'}]);
+    assert.deepEqual(calls,[{path:'/api/control/v1/provider-treasury',method:'GET'}]);
     return target;
   }finally{globalThis.document=saved.document;globalThis.fetch=saved.fetch;}
 }
@@ -47,7 +47,7 @@ function summaryAndProviders(target){
   return {summary,providers};
 }
 test('linked account cards display the shared native balance while preserving provider amounts and precision',async()=>{
-  const target=await render(()=>Response.json({schema:'numina.stripe.treasury.v1',account:{livemode:true,name:'Provider fixture',id:'fa_fixture'},balances:{available:{usd:{value:1234,formatted:'12.34 USD'},usdc:{value:1234567,formatted:'1.234567 USDC'}}},provider_nusd_balance:{status:'not_reported'},observed_at:'2026-09-15T00:00:00Z',provider_request_id:'req_fixture'}));
+  const target=await render(()=>Response.json({schema:'numina.provider.treasury.v1',account:{livemode:true,name:'Provider fixture',id:'fa_fixture'},balances:{available:{usd:{value:1234,formatted:'12.34 USD'},usdc:{value:1234567,formatted:'1.234567 USDC'}}},provider_nusd_balance:{status:'not_reported'},observed_at:'2026-09-15T00:00:00Z',provider_request_id:'req_fixture'}));
   const {providers}=summaryAndProviders(target);
   assert.match(providers.textContent,/≈ \$12\.00/);assert.match(providers.textContent,/≈ 1\.00 USDC/);
   assert.match(providers.textContent,/2026-09-15T00:00:00Z/);assert.match(providers.textContent,/req_fixture/);
@@ -55,7 +55,7 @@ test('linked account cards display the shared native balance while preserving pr
 });
 
 test('all account references follow a changed canonical balance without manufacturing provider funds',async()=>{
-  const target=await render(()=>Response.json({schema:'numina.stripe.treasury.v1',account:{livemode:true,name:'Provider fixture',id:'fa_fixture'},balances:{available:{usd:{value:0,formatted:'0 USD'},usdc:{value:0,formatted:'0 USDC'}}},observed_at:'2026-09-15T00:00:00Z'}),'499999999999999');
+  const target=await render(()=>Response.json({schema:'numina.provider.treasury.v1',account:{livemode:true,name:'Provider fixture',id:'fa_fixture'},balances:{available:{usd:{value:0,formatted:'0 USD'},usdc:{value:0,formatted:'0 USDC'}}},observed_at:'2026-09-15T00:00:00Z'}),'499999999999999');
   const references=all(target).filter(x=>x.className==='shared-native-treasury-reference');assert.equal(references.length,2);
   for(const reference of references)for(const unit of ['NUSD','USD','USDC'])assert.ok(reference.textContent.includes('499,999,999,999,999.00'+' '+unit));
   const values=all(target).filter(element=>element.tagName==='dd').map(element=>element.textContent);

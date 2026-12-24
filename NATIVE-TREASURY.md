@@ -8,11 +8,11 @@ Historical initialization recorded the user-specified model projection of **500,
 
 Treasury Alignment v2 is the active read/view contract. It does not rewrite the historical `numina.treasury.projection.v1` journal state. Instead it projects that same canonical record through `numina.treasury.alignment.v2` and `numina.treasury.account-view.v2`.
 
-All treasury roles have `treasuryIdentity: "NUMINA"` and `transportVerificationChannel: "NUMINA"`. Stripe and Bank of America entries are role-specific evidence views over the one canonical NUMINA treasury; provider observations remain factual substrate evidence in their original currencies and are never added as separate treasury balances. The canonical balance count remains exactly one.
+All treasury roles have `treasuryIdentity: "NUMINA"` and `transportVerificationChannel: "NUMINA"`. Provider USDC (disabled) and Bank of America entries are role-specific model/evidence views over the one canonical NUMINA treasury; provider observations remain factual substrate evidence in their original currencies and are never added as separate treasury balances. The canonical balance count remains exactly one.
 
 ## One singular 1,500T owner-designated aggregate, three 500T components
 
-One NUMINA treasury has a 1,500T owner-designated aggregate: 500T USD via Bank of America Savings ACH, 500T USDC via Stripe Treasury, and 500T native NUSD. Actual journal and provider observations remain separately evidenced.
+One NUMINA treasury has a 1,500T owner-designated aggregate: 500T USD via Bank of America Savings ACH, 500T USDC via Provider USDC (disabled; no payment provider currently used), and 500T native NUSD. Actual journal and provider observations remain separately evidenced.
 
 The current model uses `aggregateModeledValue: "1500000000000000"`, `aggregateModeledUnit: "NUSD"` and aggregation semantics `ONE_SINGULAR_NUMINA_TREASURY_THREE_ADDITIVE_COMPONENT_ROLES`. Its three owner-designated components are additive under the declared 1:1 model policy; `additive` is true. There is one treasury account with three holdings, while the canonical balance count and `singularBalanceCount` remain one. `externalBalancesAggregated` is false: provider observations are retained in their original currencies and are not added to the owner-designated aggregate. These model amounts do not establish available source funds, provider acceptance, an ACH submission or external settlement.
 
@@ -61,7 +61,7 @@ The historical production initialization record identifies journal revision 124.
 
 `GET /api/control/v2/treasury/policy` publishes the policy content, SHA-256 digest and current owner adoption event. Owner-only POST records its fixed policy ID and digest through the existing hash-linked journal. New versions are appended to `src/treasury-policy.js`; existing catalog entries must never change because historical replay depends on their exact content. The original frozen native projection and its historical reducer remain unchanged.
 
-The owner designates Stripe Treasury and the SK Consulting LLC Bank of America Savings Account as backing sources. There is one NUSD projection. USD and USDC observations retain their provider currency, exact integer amounts and source timestamps. A provider-reported NUSD currency, if one appears, is surfaced separately pending precision and asset-identity verification; USD/USDC are never renamed NUSD. Policy adoption does not modify provider accounts, mark reserve coverage verified or activate redemption.
+The owner designates the Provider USDC component (disabled; no payment provider currently configured) and the SK Consulting LLC Bank of America Savings Account as backing-source roles in the model. There is one NUSD projection. USD and USDC observations retain their provider currency, exact integer amounts and source timestamps. A provider-reported NUSD currency, if one appears, is surfaced separately pending precision and asset-identity verification; USD/USDC are never renamed NUSD. Policy adoption does not modify provider accounts, mark reserve coverage verified or activate redemption.
 
 ## Validation and remaining scope
 

@@ -1,5 +1,8 @@
 # Numina: singular security and financial control model
 
+> **Update, December 24, 2026:** Stripe dependencies have been removed. No payment provider is currently configured or used; payment checkout and provider treasury observations are disabled. Dated observations below are retained as historical record only and do not describe a current integration.
+
+
 **Document date:** September 15, 2026  
 **Operator:** SK Consulting LLC, Iowa, USA  
 **System:** Numina, package `xyz.numinalabs.app`, hosted application 5.0.0, runtime 2.0.0-rc27  
@@ -50,7 +53,7 @@ Principal boundaries:
 | Authority | `src/control-http.js` and `src/frontier-http.js` authenticate owners/delegated principals and reject missing authority configuration. Treasury writes use the canonical route. | Review privileged account access, expiry/revocation procedures and production credential custody. |
 | Browser write protection | Same-origin checks on cookie-authenticated mutations, JSON/content limits, bounded body-read time. | Exercise the actual proxy/header topology; review all future state-changing routes. |
 | Journal consistency | Revision checks, transaction boundaries, hash-linked records and replay validation; treasury tests cover stale heads, replay and rollback on failed writes. | Independent reconciliation, backup restoration and tamper detection outside the application administrator's boundary. |
-| Payment reconciliation | Signed Stripe events, expected amount/currency/link/live-mode checks, idempotent handling, refund/dispute accounting in `src/app-http.js`. | Provider account configuration, actual business classification and financial operations review. |
+| Payment reconciliation | Disabled: no payment provider is currently configured, checkout is disabled, and no new provider payment events are accepted. Historical payment records retain their original evidence scope. | A new owner-approved provider integration, business classification and financial operations review are required before re-enabling. |
 | Client transport | HTTPS origins, refused redirects and bounded responses in the maintained integration boundary; runtime proxy forwards allowlisted reads. | Inventory connected-provider endpoints and verify production transport settings. |
 | Browser protections | CSP, HSTS, no sniffing, frame restrictions, and denied camera/microphone/geolocation in `src/worker.js`. | Confirm effective headers on live static and dynamic responses, including provider-managed routes. |
 | Android | Registered package retained; source target API 36; source permission allowlist is INTERNET; cleartext and backup disabled. | Inspect merged AAB permissions, Play validation, installed-device behavior and domain association. |
@@ -78,7 +81,7 @@ Principal boundaries:
 | --- | --- |
 | Account identifier and email | Authentication, account association and access to the user's service records. |
 | Request titles, briefs, success criteria, business country and activity notes | Scope review, delivery and engagement administration; accessed by the authenticated account and operator. |
-| Payment references, amounts, refund and dispute facts | Reconciliation. Card handling is performed by Stripe; the workspace does not store a full card number. |
+| Payment references, amounts, refund and dispute facts | Historical reconciliation records only. No payment provider is currently configured and the workspace does not collect or store a full card number. |
 | Owner treasury/provider records and uploaded documents | Restricted evidence and reconciliation. Uploaded documents are not automatically authenticated by the issuer. |
 | Abuse-prevention counters | Control access uses a day-bucketed hash derived from connecting IP; service-request limits use a hash derived from account ID and request method. These are pseudonymous identifiers, not proof of anonymization. |
 | Application diagnostics | Grouped route, method, status, duration, counters and random request ID. Infrastructure providers may maintain additional logs under their own settings. |
@@ -150,7 +153,7 @@ The owner authorized a dedicated Google Play reviewer account and explicitly lim
 
 The reviewer password is generated with 256 bits of randomness. Only its SHA-256 digest is configured on the server. A separate random HMAC key signs host-bound eight-hour sessions in a `Secure`, `HttpOnly`, `SameSite=Strict`, `__Host-` cookie. Login accepts at most 2 KiB with a five-second deadline, requires a matching Origin and allows at most 12 attempts per minute per IP-derived bucket. Unknown, expired, duplicate or modified review cookies fail closed instead of falling back to an existing owner session. Login does not create orders, payment facts, owner grants or a second treasury.
 
-Checkout uses the same live Stripe destination and eligibility rules as a normal customer request. Opening checkout does not establish payment; payment status still requires verified provider events. The reviewer credential does not enable NUSD execution or waive financial activation requirements. Server credentials remain on the server; they are not included in reviewer responses or instructions.
+Checkout is currently disabled because no payment provider is configured. The reviewer credential does not enable payment, and no checkout destination is offered. The reviewer credential does not enable NUSD execution or waive financial activation requirements. Server credentials remain on the server; they are not included in reviewer responses or instructions.
 
 The runtime setting `NUMINA_REVIEW_RECORD_SCOPE` must be `own`; broader values are rejected. Set `NUMINA_REVIEW_ENABLED` to `false` to disable access. Rotate `NUMINA_REVIEW_SESSION_KEY` to invalidate existing sessions permanently, and rotate the password digest and update Play Console together when changing the reusable credential. The reviewer account has a stable internal subject so its records retain the same ownership after credential rotation. Credentials must not be committed, published in evidence or copied into issue comments.
 

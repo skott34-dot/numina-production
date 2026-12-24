@@ -17,7 +17,7 @@ test('MCP client: initialize, initialized notification, paginated SSE tools/list
   try{
     const store=createTokenStore({file:t.config.profiles.sandbox.auth.tokenFile,keyEnv:t.config.profiles.sandbox.auth.tokenKeyEnv,env:t.env,profile:'sandbox'});
     const c=createMcpClient({serverUrl:t.sbx.url,auth:oauthAuth({store,refresh:async()=>false}),fetchImpl:fetch});
-    const init=await c.initialize();assert.equal(init.serverInfo.name,'mock-stripe-mcp');
+    const init=await c.initialize();assert.equal(init.serverInfo.name,'mock-treasury-mcp');
     const tools=await c.listTools();
     assert.equal(tools.length,REGISTRY.tools.length);
     const methods=t.sbx.requests.map(r=>r.body?.method);
@@ -31,14 +31,14 @@ test('MCP client: initialize, initialized notification, paginated SSE tools/list
 });
 
 test('discovery reports registry tools missing from the server and unregistered server tools',async()=>{
-  const t=await setup({sandbox:{omitTools:['stripe_reports'],extraTools:[{name:'brand_new_tool',inputSchema:{type:'object'}}]}});
+  const t=await setup({sandbox:{omitTools:['get_balance_summary'],extraTools:[{name:'brand_new_tool',inputSchema:{type:'object'}}]}});
   try{
     const s=createTreasuryService({config:t.config,env:t.env,fetchImpl:fetch});
     const d=await s.discover('sandbox');
-    assert.deepEqual(d.missingFromServer,['stripe_reports']);
+    assert.deepEqual(d.missingFromServer,['get_balance_summary']);
     assert.deepEqual(d.unregistered,['brand_new_tool']);
     assert.equal(d.available.length,REGISTRY.tools.length-1);
-    const r=await s.call('stripe_reports',{query:'x'},{profile:'sandbox'});
+    const r=await s.call('get_balance_summary',{},{profile:'sandbox'});
     assert.equal(r.status,'blocked');assert.equal(r.reason,'TOOL_NOT_ON_SERVER');
     assert.equal(t.sbx.calls().length,0);
   }finally{await t.teardown();}

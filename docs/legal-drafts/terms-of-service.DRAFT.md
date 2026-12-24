@@ -1,7 +1,7 @@
 <!-- DRAFT — NOT PUBLISHED — ATTORNEY REVIEW REQUIRED. Adapted from GitHub site-policy (CC0-1.0). -->
 # Numina Labs Terms of Service (DRAFT)
 
-**DRAFT for attorney review — not in effect, not published.** Prepared 2026-11-09.
+**DRAFT for attorney review — not in effect, not published.** Prepared 2026-11-09. Updated 2026-12-24: no payment provider is currently configured or used.
 
 These terms are between you and **SK Consulting LLC, doing business as Numina Labs** ("Numina Labs", "we", "us").
 Structure and plain-language "short version" approach adapted from the GitHub Terms of Service
@@ -20,7 +20,7 @@ Structure and plain-language "short version" approach adapted from the GitHub Te
 | D. Your Materials | You own what you give us; we may use it only to do the work. |
 | E. Confidentiality | How we treat non-public information. |
 | F. Deliverables and IP | Who owns the work product. |
-| G. Fees, Payment and Refunds | $1,500 diagnostic; optional $7,500 engagement; Stripe. |
+| G. Fees, Payment and Refunds | $1,500 diagnostic; optional $7,500 engagement; no payment provider currently. |
 | H. Compliance Checks | Identity, sanctions and payment screening we may perform. |
 | I. Cancellation | Ending an engagement. |
 | J. Disclaimer of Warranties | What we do not promise. |
@@ -72,10 +72,10 @@ On full payment, you own Deliverables created specifically for you. Numina Labs 
 
 ## G. Fees, Payment and Refunds
 
-**Short version:** _Prices are shown before you pay. Payments are processed by Stripe; we never see your full card number._
+**Short version:** _Prices are shown before you pay. No payment provider is currently configured, so online card checkout is disabled._
 
 1. Current offerings: a **$1,500** diagnostic engagement and an optional **$7,500** follow-on engagement, or as stated in your SOW.
-2. Payments are processed by Stripe, Inc. under Stripe's terms. Numina Labs does not store full card numbers.
+2. No payment provider is currently configured or used, and Numina Labs does not collect or store full card numbers through this site. Any future payment method will be stated in the applicable SOW or invoice, and these terms will be updated before a payment provider is engaged.
 3. Refunds: [ATTORNEY: confirm refund policy — e.g. full refund before work starts; pro rata or none after delivery].
 4. Numina Labs does not hold client funds, offer accounts, issue tokens or stablecoins, or provide treasury, custody, lending or money-transmission services.
 

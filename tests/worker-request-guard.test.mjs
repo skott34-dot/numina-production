@@ -33,12 +33,12 @@ test('worker responses carry the site security headers and allow same-origin for
   assert.equal(response.headers.get('X-Permitted-Cross-Domain-Policies'),'none');
   assert.match(response.headers.get('Strict-Transport-Security'),/max-age=31536000/);
   assert.match(response.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);
-  assert.match(response.headers.get('Content-Security-Policy'),/form-action 'self' https:\/\/checkout\.stripe\.com;/);
+  assert.match(response.headers.get('Content-Security-Policy'),/form-action 'self';/);
   assert.match(response.headers.get('Permissions-Policy'),/payment=\(\)/);
   assert.deepEqual(assets.calls,['/robots.txt']);
   const headers=read('public/_headers');
   for(const name of ['X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Cross-Origin-Opener-Policy','Cross-Origin-Resource-Policy','Permissions-Policy','Strict-Transport-Security'])assert.match(headers,new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
-  assert.match(headers,/form-action 'self' https:\/\/checkout\.stripe\.com;/);
+  assert.match(headers,/form-action 'self';/);
   assert.match(headers,/\/final-build\.json[\s\S]*Cache-Control: no-store/);
 });
 

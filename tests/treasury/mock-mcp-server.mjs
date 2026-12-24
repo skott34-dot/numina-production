@@ -1,6 +1,6 @@
 // Local MOCK of a Streamable HTTP MCP server + OAuth authorization server, bound to 127.0.0.1.
-// Tool names follow docs.stripe.com/mcp; the input schemas below are GUESSES for testing only
-// (the real schemas are only known from tools/list on the live server).
+// Provider-neutral tool names from local/treasury/registry.json; the input schemas below are
+// GUESSES for testing only (real schemas are only known from tools/list on a configured server).
 import {createServer} from 'node:http';
 import {createHash,randomBytes} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -13,9 +13,6 @@ export const MOCK_SCHEMAS={
   send_money:{type:'object',properties:{financial_account:{type:'string'},recipient_id:{type:'string'},amount,currency:{type:'string'},description:{type:'string'},approval_token:{type:'string'}},required:['recipient_id','amount','currency'],additionalProperties:false},
   setup_recipient:{type:'object',properties:{name:{type:'string'},country:{type:'string'},currency:{type:'string'}},required:['name'],additionalProperties:false},
   transfer_money:{type:'object',properties:{amount,currency:{type:'string'},source:{type:'string'},destination:{type:'string'}},required:['amount','currency','destination'],additionalProperties:false},
-  stripe_api_write:{type:'object',properties:{method:{type:'string'},path:{type:'string'},params:{type:'object'}},required:['method','path']},
-  stripe_api_read:{type:'object',properties:{path:{type:'string'},params:{type:'object'}},required:['path']},
-  send_stripe_feedback:{type:'object',properties:{feedback:{type:'string'}},required:['feedback']},
   atlas_company_formation:{type:'object',properties:{action:{type:'string',enum:['list','retrieve','create','update','validate']}},required:['action']}
 };
 export const SAMPLE_ARGS={
@@ -24,12 +21,7 @@ export const SAMPLE_ARGS={
   send_money:{recipient_id:'rcpt_test12345678',amount:'125.50',currency:'usd',description:'mock test'},
   setup_recipient:{name:'Mock Recipient',country:'US',currency:'usd'},
   transfer_money:{amount:500,currency:'usd',destination:'fa_test12345678'},
-  stripe_api_write:{method:'POST',path:'/v1/refunds',params:{charge:'ch_test12345678',amount:100}},
-  stripe_api_read:{path:'/v1/balance'},
-  send_stripe_feedback:{feedback:'mock only'},
-  atlas_company_formation:{action:'list'},
-  stripe_api_search:{query:'refund'},stripe_api_details:{method:'create_refund'},get_stripe_account_info:{},
-  stripe_analytics:{question:'MRR'},stripe_reports:{query:'balance'},search_stripe_documentation:{question:'treasury'},stripe_implementation_planner:{goal:'billing'}
+  atlas_company_formation:{action:'list'}
 };
 const sha=s=>createHash('sha256').update(s).digest('base64url');
 
@@ -72,11 +64,11 @@ export async function startMockServer({apiKey,omitTools=[],extraTools=[],schemaO
     if(req.method==='DELETE'){sessions.delete(req.headers['mcp-session-id']);return send(204);}
     if(!body||body.jsonrpc!=='2.0')return send(400,{error:'bad request'});
     if(body.method==='initialize'){const sid='mock-session-'+randomBytes(6).toString('hex');sessions.add(sid);
-      return send(200,{jsonrpc:'2.0',id:body.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{listChanged:false}},serverInfo:{name:'mock-stripe-mcp',version:'0.0.0-mock'}}},{'Mcp-Session-Id':sid});}
+      return send(200,{jsonrpc:'2.0',id:body.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{listChanged:false}},serverInfo:{name:'mock-treasury-mcp',version:'0.0.0-mock'}}},{'Mcp-Session-Id':sid});}
     if(!sessions.has(req.headers['mcp-session-id']))return send(400,{jsonrpc:'2.0',id:body.id??null,error:{code:-32600,message:'missing session'}});
     if(body.method==='notifications/initialized'){res.writeHead(202);return res.end();}
     if(body.method==='tools/list'){
-      const all=tools();const start=Number(body.params?.cursor||0);const page=all.slice(start,start+6);const next=start+6<all.length?String(start+6):undefined;
+      const all=tools();const start=Number(body.params?.cursor||0);const page=all.slice(start,start+2);const next=start+2<all.length?String(start+2):undefined;
       // Answer tools/list as an SSE stream to exercise that path.
       res.writeHead(200,{'Content-Type':'text/event-stream'});
       res.write(`event: message\ndata: ${JSON.stringify({jsonrpc:'2.0',method:'notifications/progress',params:{progress:1}})}\n\n`);
@@ -85,9 +77,9 @@ export async function startMockServer({apiKey,omitTools=[],extraTools=[],schemaO
     if(body.method==='tools/call'){
       const {name,arguments:args}=body.params;const spec=registry.tools.find(t=>t.name===name);
       if(!tools().some(t=>t.name===name))return send(200,{jsonrpc:'2.0',id:body.id,error:{code:-32602,message:'unknown tool'}});
-      const moneyish=spec?.stripeHumanConfirmation===true||(name==='stripe_api_write'&&/refund/.test(args?.path||''));
+      const moneyish=spec?.humanConfirmation===true;
       if(moneyish&&liveApproval&&!args?.approval_token)
-        return send(200,{jsonrpc:'2.0',id:body.id,result:{content:[{type:'text',text:'This action requires human approval. Review it in the Dashboard: https://dashboard.stripe.com/test/approvals/mock_apr_123'}],structuredContent:{status:'requires_approval'}}});
+        return send(200,{jsonrpc:'2.0',id:body.id,result:{content:[{type:'text',text:'This action requires human approval. Review it in the Dashboard: https://provider.example.test/approvals/mock_apr_123'}],structuredContent:{status:'requires_approval'}}});
       return send(200,{jsonrpc:'2.0',id:body.id,result:{content:[{type:'text',text:`mock ${name} ok`}],structuredContent:{mock:true,tool:name}}});
     }
     return send(200,{jsonrpc:'2.0',id:body.id,error:{code:-32601,message:'method not found'}});

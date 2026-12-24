@@ -39,7 +39,7 @@ For each product_family_id, SKU, customer segment, environment and calendar mont
 - customer retention = retained prior-period customers / prior-period customers when denominator > 0
 - inference cost per successful request = attributed inference cost / successful inference requests when denominator > 0
 - profitability = net revenue - direct costs - attributable operating expenses; distinguish this from gross margin
-Use NOT AVAILABLE rather than zero for missing data; maintain allocation method and source receipt per metric. Reconcile Stripe invoices/refunds, usage meter, cloud billing and general ledger before reporting financial actuals.
+Use NOT AVAILABLE rather than zero for missing data; maintain allocation method and source receipt per metric. Reconcile payment-provider invoices/refunds (none currently; no provider is configured), usage meter, cloud billing and general ledger before reporting financial actuals.
 
 ## Independent verification gates
 1. Contract and authorization tests per client; forged identity-header rejection and tenant isolation.

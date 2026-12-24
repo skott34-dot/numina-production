@@ -49,8 +49,8 @@ code: |
     intake['beneficialOwners'] = [dict(legalName=o.legalName.strip(), dob=format_date(o.dob, format='yyyy-MM-dd'), country=o.country, ownershipPct=float(o.ownershipPct)) for o in owners]
     if len(owners) == 0:
       intake['noBeneficialOwnersAttestation'] = bool(no_bo_attestation)
-  if stripe_customer_id:
-    intake['externalIds'] = [stripe_customer_id.strip()]
+  if provider_customer_id:
+    intake['externalIds'] = [provider_customer_id.strip()]
   intake_json = DAFile('intake_json')
   intake_json.initialize(filename='intake.json')
   intake_json.write(json.dumps(intake, indent=2, sort_keys=True))
@@ -83,7 +83,7 @@ fields:
   - Website: website
     datatype: url
     required: False
-  - Stripe customer id (cus_...), if any: stripe_customer_id
+  - External provider customer id, if any: provider_customer_id
     required: False
 ---
 question: Street address

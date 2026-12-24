@@ -11,7 +11,7 @@ import {MemoryBucket} from './helpers/memory-bucket.mjs';
 const origin='https://numina.test',base='/api/financial/v1/receipts';
 const owner='email:owner@example.test',key='isolated-transfer-receipt-test-key';
 const identity={'oai-authenticated-user-id':'fixture-owner','oai-authenticated-user-email':'owner@example.test'};
-const ach=()=>({rail:'ACH',requestId:'numina-ach-500t-20260918',amount:'500000000000000',provider:'stripe',providerReference:'obt_fixture123',destinationReference:'pm_fixture123'});
+const ach=()=>({rail:'ACH',requestId:'numina-ach-500t-20260918',amount:'500000000000000',provider:'provider',providerReference:'provider-fixture-123',destinationReference:'payout_method_fixture123'});
 const usdc=()=>({rail:'USDC',requestId:'numina-usdc-500t-20260918',amount:'500000000000000',network:'base',transactionHash:'0x'+'a'.repeat(64),from:'0x'+'1'.repeat(40),to:'0x'+'2'.repeat(40),logIndex:0});
 async function fixture(){
  const DB=database();await bootstrapControl(DB,owner,Math.floor(Date.now()/1000));
@@ -25,7 +25,7 @@ async function imported(env,evidence=ach()){
  const result=await call(env,request(base,evidence));assert.equal(result.response.status,201);return result.data.record;
 }
 function observation(status='PENDING',verified=false,at='2026-09-18T20:00:00.000Z'){
- return {status,verified,reason:verified?'MATCHED_TRUSTED_PROVIDER_OBSERVATION':'PROVIDER_NOT_SETTLED',scope:'provider_reported_ach_settlement',observedAt:at,source:{provider:'stripe',providerReference:'obt_fixture123'}};
+ return {status,verified,reason:verified?'MATCHED_TRUSTED_PROVIDER_OBSERVATION':'PROVIDER_NOT_SETTLED',scope:'provider_reported_ach_settlement',observedAt:at,source:{provider:'provider',providerReference:'provider-fixture-123'}};
 }
 function assertUnchanged(before,after){assert.equal(after.revision,before.revision);assert.equal(after.head_hash,before.head_hash);assert.equal(after.manifest_hash,before.manifest_hash);}
 function storedObject(env,schema){return [...env.BUCKET.objects.values()].find(item=>{try{return JSON.parse(new TextDecoder().decode(item.bytes)).schema===schema;}catch{return false;}});}

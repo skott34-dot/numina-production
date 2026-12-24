@@ -713,8 +713,8 @@
   "files": [
     {
       "path": "API-CONTRACT.md",
-      "bytes": 12404,
-      "sha256": "53584af97c9449a8b56454877d76f185ebd538d82401c034e692e1f13712663d"
+      "bytes": 12334,
+      "sha256": "8b502d0a5d1b3c4d024bca4fd0f60b0e1b481b10270a0fe9469215dc25c32f9d"
     },
     {
       "path": "COMPATIBILITY.md",
@@ -774,7 +774,7 @@
     {
       "path": "distribution.json",
       "bytes": 32291,
-      "sha256": "e6e883561efa1454f00e1ac70b71d717438280dbfe3fc007cd997bd58ffab81f"
+      "sha256": "de6f27d46ee912a481827c4921cbbc330b0ada30e0f95419588ed186380254fc"
     },
     {
       "path": "examples/NVIDIA.md",
@@ -858,58 +858,58 @@
     },
     {
       "path": "schemas/anthropic-messages-workflow.json",
-      "bytes": 6411,
-      "sha256": "b978acfb2f59d8252500744810f1ca630ca14326e774779ad165774d69401952"
+      "bytes": 6373,
+      "sha256": "35f1676b481883dc4d830c385bec14b06a2d1c3d9eb4d5decaf638c9cd4fcac2"
     },
     {
       "path": "schemas/anthropic-messages.json",
-      "bytes": 4030,
-      "sha256": "762dd3277a9d4b17c634f102897a494e6d09e06de7b7bfd40631b7152ce7ab6e"
+      "bytes": 3992,
+      "sha256": "04d899c392fc67b1ae217e23e23bf8051a8e9406e65339f1d80f38ede306e169"
     },
     {
       "path": "schemas/gemini-generate-content-workflow.json",
-      "bytes": 6979,
-      "sha256": "b3d9d44b1eb67a51bf38e071f3df072432c368cc783bca3dcc7e02fd0399f10a"
+      "bytes": 6941,
+      "sha256": "3fac7fba6fce036898f02019819789e18135bfa9cded630ddbaeb5201db16a25"
     },
     {
       "path": "schemas/gemini-generate-content.json",
-      "bytes": 4334,
-      "sha256": "f317d139f934605a2414eb81f45ca43a7f06c9cb19482e7865460f61487eafb7"
+      "bytes": 4296,
+      "sha256": "ba161b679536b67a122d4e3610a1d7f05ea92d89f8db45ce97254c82b148189f"
     },
     {
       "path": "schemas/gemini-interactions-workflow.json",
-      "bytes": 6429,
-      "sha256": "c122d996ad2c9abf9c54e1d6ac982736470c361784046aebba77ec3db59251fe"
+      "bytes": 6391,
+      "sha256": "a62336c9a32a78da52ce3557e94ee8d642d623a576aa11071570183dd3086281"
     },
     {
       "path": "schemas/gemini-interactions.json",
-      "bytes": 4044,
-      "sha256": "ee41d16d267c8c0573330edb81f69b0058ab2707e8d28e28d034542c5ede9433"
+      "bytes": 4006,
+      "sha256": "0fb6e527fea7bdb0fbb38b45af217a6f5e99c02c92cc71015440d5e174c2d438"
     },
     {
       "path": "schemas/openai-chat-completions-workflow.json",
-      "bytes": 7123,
-      "sha256": "979e43495ef7e6fef8d335f6507628772f876114fb8796f193084cd616ad056f"
+      "bytes": 7085,
+      "sha256": "3793337d1b04e46c63a99cf67afd2220b3815d8d91c29d2e2b2233a8d2c4bb69"
     },
     {
       "path": "schemas/openai-chat-completions.json",
-      "bytes": 4510,
-      "sha256": "bdbab33f824895b55b0a16d1161af2c10a9609a14e588d5804729c8e7e233bfc"
+      "bytes": 4472,
+      "sha256": "ba7b4f0c623ff767c07e76256e899343c935d00e432f3094460b8c4af4c77413"
     },
     {
       "path": "schemas/openai-responses-workflow.json",
-      "bytes": 6609,
-      "sha256": "229ba16ce9b7706ada2b6bec136221ba7c5cc0c7d3caf917458da874bc49fec2"
+      "bytes": 6571,
+      "sha256": "085783dcdb4776e11ff1e08708eec990fc3975ad6da2fd229d48b2463ea6744b"
     },
     {
       "path": "schemas/openai-responses.json",
-      "bytes": 4184,
-      "sha256": "bfeaab9b49fcc75d40b86dc32487ec8768461a1fce3781b3984b706d0c2ee2c3"
+      "bytes": 4146,
+      "sha256": "f81e2d28ef70b6ecb6c0931e8d39b9774f26f4ba609470dbf877adc5cab1387b"
     },
     {
       "path": "schemas/provider-neutral.json",
-      "bytes": 7539,
-      "sha256": "c9de86ee19247087441b4ec92a270e9a0e3e6c15d6c695574bc55abb53f949dd"
+      "bytes": 7501,
+      "sha256": "405583415a8edcec30bb900f094b4acfa4585311a502eea122eb8973994ab898"
     },
     {
       "path": "scripts/export-tools.js",
@@ -923,8 +923,8 @@
     },
     {
       "path": "src/client.js",
-      "bytes": 17226,
-      "sha256": "eb1fd0ab52b5c45507b5ebad5252cbecb1d1efae3eb1b16443556d782c39a479"
+      "bytes": 16666,
+      "sha256": "3491dd2e4d1c22c55725e6beb95b5888f795573ce2e6e7c6779609933c9accd2"
     },
     {
       "path": "src/index.d.ts",
@@ -963,13 +963,13 @@
     },
     {
       "path": "src/tools.js",
-      "bytes": 6293,
-      "sha256": "b9438645c7c6d82c39cc875179ffc1efc43d543c51bc20eedca0028f848f6bfd"
+      "bytes": 6255,
+      "sha256": "ff03b66ccc8aa97d71ea96399e89717a8dbad863aa239a7e8d2a59ea264c0f69"
     },
     {
       "path": "src/treasury-proof.js",
-      "bytes": 35669,
-      "sha256": "031f61a64793966460782e4b27e5347bfa76707c4b651d78a289919a3f76c166"
+      "bytes": 35380,
+      "sha256": "74a0e4bece21cd929faadd15aa75a3a4ca8f74fe6a17c072076f42c67592aa5b"
     },
     {
       "path": "src/treasury-valuation.js",

@@ -27,7 +27,7 @@ async function readSse(res,id){
 
 export function createMcpClient({serverUrl,auth,fetchImpl,extraHeaders={},timeoutMs=60000}){
   let sessionId=null,nextId=1,initialized=null,protocolVersion=PROTOCOL_VERSION;
-  for(const k of Object.keys(extraHeaders))if(!/^stripe-account$/i.test(k))throw new McpError(`header ${k} is not allowed`,{code:'MCP_HEADER'});
+  for(const k of Object.keys(extraHeaders))throw new McpError(`header ${k} is not allowed`,{code:'MCP_HEADER'});
   async function post(body,{retryAuth=true}={}){
     const headers={'Content-Type':'application/json',Accept:'application/json, text/event-stream',...extraHeaders,...(await auth.headers())};
     if(sessionId)headers['Mcp-Session-Id']=sessionId;
@@ -72,7 +72,7 @@ export function createMcpClient({serverUrl,auth,fetchImpl,extraHeaders={},timeou
   };
 }
 
-// Auth provider: OAuth 2.1 access token from the encrypted local session (Stripe MCP is OAuth 2.1 only).
+// Auth provider: OAuth 2.1 access token from the encrypted local session (OAuth 2.1 only).
 export function oauthAuth({store,refresh}){
   return {method:'oauth',
     async headers(){const s=store.load();if(!s?.accessToken)throw new McpError(`no OAuth 2.1 session for ${store.profile}; run: npm run treasury -- login --profile ${store.profile}`,{code:'MCP_NO_CREDENTIAL'});return {Authorization:`Bearer ${s.accessToken}`};},

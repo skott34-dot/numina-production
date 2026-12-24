@@ -135,7 +135,7 @@
         "id": "native_recipient",
         "phase": "before_token_preparation",
         "status": "UNRESOLVED",
-        "description": "Explicit native NUSD initial recipient and verified control/acceptance; do not substitute the Stripe USDC destination",
+        "description": "Explicit native NUSD initial recipient and verified control/acceptance; do not substitute the Provider USDC destination",
         "file": "requests/NuminaUSD.constructor-review.json",
         "jsonPointer": "/constructor/1/value",
         "value": null,

@@ -1,11 +1,11 @@
 // Shared OAuth client for MCP HTTP transports.
-// Stripe MCP (oauth21:true, the default here) requires OAuth 2.1: authorization_code + refresh_token
+// With oauth21:true (the default here) this requires OAuth 2.1: authorization_code + refresh_token
 // only, PKCE S256, public client (token_endpoint_auth_method=none), RFC 8707 resource on
 // authorize/token/refresh, and RFC 9207 iss validation when the AS advertises it.
 // For providers that only speak OAuth 2.0-style flows, pass {oauth21:false} to relax resource/iss
 // requirements while still preferring PKCE S256 and the authorization_code grant.
-// Spec titles such as "OAuth 2.0 Protected Resource Metadata (RFC9728)" name the RFCs; our Stripe
-// flow is OAuth 2.1. Tokens are never printed or logged.
+// Spec titles such as "OAuth 2.0 Protected Resource Metadata (RFC9728)" name the RFCs; our flow
+// is OAuth 2.1. Tokens are never printed or logged.
 import {createServer} from 'node:http';
 import {randomBytes,createHash} from 'node:crypto';
 

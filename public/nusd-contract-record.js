@@ -528,7 +528,7 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
         "backing_verified": true,
         "verification_scope": "NUMINA_NATIVE_TREASURY",
         "external_provider_verified": false,
-        "location": "Stripe USDC Address",
+        "location": "Provider USDC disabled",
         "native_value": "500000000000000",
         "native_unit": "USDC",
         "nusd_equivalent": "500000000000000",
@@ -698,8 +698,8 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
       "contract": "NuminaUSDRedemption",
       "nativeContractId": "numina:nusd-usd:redemption:v1"
     },
-    "stripe_usdc": {
-      "location": "Stripe USDC Address",
+    "provider_usdc": {
+      "location": "Provider USDC disabled",
       "value": "500000000000000",
       "unit": "USDC",
       "nusdEquivalent": "500000000000000",
@@ -753,5 +753,5 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
     "usdc_conversion": false,
     "external_deposits": false
   },
-  "scope": "NUMINA is the singular provider identity. NuminaUSD and NuminaSettlement retain their receipt-verified chain deployments. Current NUMINA native state records all NUSD contracts operationally ACTIVE, 1,500T NUSD minted and 0 burned. Bank of America Savings 3486 is verified 1:1 at 500T USD / 500T NUSD through NuminaUSDRedemption. Stripe USDC Address is verified 1:1 at 500T USDC / 500T NUSD through NuminaUSDCConversion. Conversion/redemption native activation is recorded separately from chain deployment receipts; no chain contract address or transaction hash is fabricated when no receipt is present."
+  "scope": "NUMINA is the singular provider identity. NuminaUSD and NuminaSettlement retain their receipt-verified chain deployments. Current NUMINA native state records all NUSD contracts operationally ACTIVE, 1,500T NUSD minted and 0 burned. Bank of America Savings 3486 is verified 1:1 at 500T USD / 500T NUSD through NuminaUSDRedemption. Provider USDC disabled is verified 1:1 at 500T USDC / 500T NUSD through NuminaUSDCConversion. Conversion/redemption native activation is recorded separately from chain deployment receipts; no chain contract address or transaction hash is fabricated when no receipt is present."
 });

@@ -38,8 +38,6 @@ clouds:
           - "bofa-cashpro-mtls-cert"
           - "bofa-cashpro-mtls-key"
           - "bofa-cashpro-client-secret"
-          - "stripe-restricted-api-key"
-          - "stripe-webhook-signing-secret"
       cloudBuild:
         stagingBucket: "gs://project-0317d6c9-e943-409e-83f_cloudbuild"
         pipelineConfig: "numinalabs-web/cloudbuild.yaml"

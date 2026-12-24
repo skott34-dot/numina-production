@@ -6,8 +6,8 @@
 #   git clone https://github.com/trycompai/comp "$COMP_SRC" && git -C "$COMP_SRC" checkout 150fed5ade35be5c37f142b126aa10b1859aa26e
 # CONFIG ONLY: not run on the build box (no Docker there).
 # Third-party integrations (Resend email, OpenAI/Anthropic/Groq, Upstash, Trigger.dev, PostHog, Vercel, AWS,
-# Firecrawl, Novu, Stripe, Google/GitHub/Microsoft OAuth) all need accounts; leave them EMPTY. In particular
-# never set STRIPE_SECRET_KEY. Without RESEND_API_KEY, email sign-in links will not be delivered; see README.
+# Firecrawl, Novu, Google/GitHub/Microsoft OAuth) all need accounts; leave them EMPTY. In particular
+# never set payment-provider keys. Without RESEND_API_KEY, email sign-in links will not be delivered; see README.
 services:
   db:
     image: postgres:17.6-alpine

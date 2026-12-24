@@ -83,18 +83,13 @@ export class NuminaClient {
     const data=await this.#send('/provider-routes');
     const nullableText=(value,max)=>value===null||text(value,1,max)&&!/[\u0000-\u001f\u007f]/.test(value);
     const currency=value=>typeof value==='string'&&/^[a-z][a-z0-9]{1,15}$/.test(value);
-    if(data.schema!=='numina.treasury.provider-routes.v1'||data.provider!=='Stripe'||data.connection!=='read_only'||
-      typeof data.financial_account!=='string'||!/^fa_[A-Za-z0-9]{1,100}$/.test(data.financial_account)||
-      !['open','closed'].includes(data.account_status)||!text(data.observed_at,20,40)||!Number.isFinite(Date.parse(data.observed_at))||
-      typeof data.complete!=='boolean'||!Array.isArray(data.routes)||data.routes.length>50||
-      data.routes.some(route=>!object(route)||!text(route.id,1,128)||!currency(route.currency)||!currency(route.settlement_currency)||
-        !text(route.status,1,64)||!nullableText(route.network,128)||!nullableText(route.address,512)||!nullableText(route.memo,256)||
-        typeof route.provider_reported_active!=='boolean')||
-      new Set(data.routes.map(route=>route.id)).size!==data.routes.length||
-      !object(data.nusd)||!['NOT_REPORTED','OBSERVATION_INCOMPLETE','ASSET_IDENTITY_NOT_VERIFIED'].includes(data.nusd.status)||
+    if(data.schema!=='numina.treasury.provider-routes.v1'||data.provider!=='NUMINA'||data.connection!=='disabled'||
+      data.financial_account!==null||data.account_status!=='disabled'||!text(data.observed_at,20,40)||!Number.isFinite(Date.parse(data.observed_at))||
+      data.complete!==false||!Array.isArray(data.routes)||data.routes.length!==0||
+      !object(data.nusd)||data.nusd.status!=='OBSERVATION_INCOMPLETE'||
       data.nusd.provider_acceptance_verified!==false||data.submission_performed!==false||data.receipt!==null||data.transfer_execution!==false)fail('INVALID_SERVER_RESPONSE');
-    // Provider route observations remain server-reported. This client does not
-    // contact Stripe or establish asset identity, funding or transfer readiness.
+    // Provider routes are disabled; no payment provider is connected. This client
+    // does not contact a payment provider or establish asset identity or funding.
     return this.#wrap(data);
   }
   async release(input={}){

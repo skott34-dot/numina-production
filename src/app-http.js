@@ -1,5 +1,5 @@
 import {NUMINA_LAYERS} from '../public/architecture-layers.js';
-import {APP_VERSION,APP_OFFERS,appFail,appDigest,appText,appIntake,appPaymentSummary,appTransition,appVerifyStripe} from './app-core.js';
+import {APP_VERSION,APP_OFFERS,appFail,appDigest,appText,appIntake,appPaymentSummary,appTransition} from './app-core.js';
 import {clientSuppliedIdentityAccepted} from './client-identity.js';
 function appResponse(value,status=200,headers={}){return new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Cookie','X-Numina-App-Version':APP_VERSION,...headers}});}
 async function appReadRaw(req,max=16384){
@@ -18,43 +18,12 @@ async function appRate(db,key,max,now){await db.prepare('DELETE FROM numina_app_
 async function appOrder(db,id,actor){const row=await db.prepare('SELECT * FROM numina_service_orders WHERE id=?').bind(id).first();if(!row||(!actor.operator&&row.owner_subject!==actor.id))appFail('NOT_FOUND',404);return row;}
 async function appOrderPayment(db,id){const payments=(await db.prepare('SELECT * FROM numina_app_payments WHERE order_id=? ORDER BY session_id').bind(id).all()).results;const facts=(await db.prepare('SELECT f.* FROM numina_app_payment_facts f JOIN numina_app_payments p ON p.payment_intent=f.payment_intent WHERE p.order_id=?').bind(id).all()).results;return appPaymentSummary(payments,facts);}
 async function appOrderView(db,row,actor){return {isOwner:row.owner_subject===actor.id,id:row.id,title:row.title,service:row.service,requestOnly:!!APP_OFFERS[row.service]?.requestOnly,brief:row.brief,successCriteria:row.success_criteria,country:row.country,status:row.status,revision:row.revision,createdAt:row.created_at,updatedAt:row.updated_at,customerEmail:row.owner_email,payment:APP_OFFERS[row.service]?.requestOnly?{status:'not_available',gross:null,refunded:null,netBeforeFees:null,currency:'nusd',duplicatePayment:false,disputed:false,confirmedBy:null}:await appOrderPayment(db,row.id)};}
-async function appWebhook(req,env){
- const raw=await appReadRaw(req,262144),event=await appVerifyStripe(raw,req.headers.get('stripe-signature'),env.NUMINA_STRIPE_WEBHOOK_SECRET);const obj=event.data.object,hash=await appDigest(raw),now=Math.floor(Date.now()/1000);
- const existing=await env.DB.prepare('SELECT body_hash FROM numina_app_webhook_events WHERE id=?').bind(event.id).first();if(existing){if(existing.body_hash!==hash)appFail('EVENT_ID_CONFLICT',409);return appResponse({received:true,replayed:true});}
- const statements=[];let matched=false;
- if(['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','checkout.session.expired'].includes(event.type)){
-  const order=typeof obj.client_reference_id==='string'?await env.DB.prepare('SELECT * FROM numina_service_orders WHERE id=?').bind(obj.client_reference_id).first():null;
-  if(!order)return appResponse({received:true,ignored:true});
-  const offer=APP_OFFERS[order.service];if(!offer||offer.requestOnly||obj.object!=='checkout.session'||obj.mode!=='payment'||obj.currency!=='usd'||obj.amount_total!==offer.amount||obj.payment_link!==offer.paymentLink||obj.livemode!==true||!/^cs_live_[A-Za-z0-9]+$/.test(obj.id))appFail('PAYMENT_DETAILS_MISMATCH',422);
-  const pi=typeof obj.payment_intent==='string'?obj.payment_intent:obj.payment_intent?.id;
-  const paid=['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event.type)&&obj.payment_status==='paid';
-  if(paid&&!/^pi_[A-Za-z0-9]+$/.test(pi||''))appFail('PAYMENT_INTENT_REQUIRED',422);
-  const status=paid?'paid':event.type==='checkout.session.completed'?'pending':event.type==='checkout.session.expired'?'expired':'failed';
-  const previous=await env.DB.prepare('SELECT order_id,payment_intent FROM numina_app_payments WHERE session_id=?').bind(obj.id).first();if(previous&&(previous.order_id!==order.id||(previous.payment_intent&&pi&&previous.payment_intent!==pi)))appFail('SESSION_CONFLICT',409);
-  statements.push(env.DB.prepare("INSERT INTO numina_app_payments (session_id,order_id,payment_intent,amount,status,event_created,event_id) SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM numina_app_webhook_events WHERE id=?) ON CONFLICT(session_id) DO UPDATE SET payment_intent=COALESCE(excluded.payment_intent,numina_app_payments.payment_intent), status=CASE WHEN excluded.status='paid' THEN 'paid' WHEN numina_app_payments.status='paid' THEN 'paid' WHEN excluded.event_created>=numina_app_payments.event_created THEN excluded.status ELSE numina_app_payments.status END,event_created=MAX(excluded.event_created,numina_app_payments.event_created),event_id=excluded.event_id").bind(obj.id,order.id,pi||null,offer.amount,status,event.created,event.id,event.id));
-  statements.push(env.DB.prepare('UPDATE numina_service_orders SET payment_revision=payment_revision+1 WHERE id=? AND NOT EXISTS (SELECT 1 FROM numina_app_webhook_events WHERE id=?)').bind(order.id,event.id));matched=true;
- }else if(event.type==='charge.refunded'||['charge.dispute.created','charge.dispute.updated','charge.dispute.closed'].includes(event.type)){
-  const pi=typeof obj.payment_intent==='string'?obj.payment_intent:obj.payment_intent?.id;if(!/^pi_[A-Za-z0-9]+$/.test(pi||'')||obj.currency!=='usd')return appResponse({received:true,ignored:true});
-  const kind=event.type==='charge.refunded'?'refund':'dispute',amount=kind==='refund'?obj.amount_refunded:obj.amount;
-  if(!Number.isSafeInteger(amount)||amount<0||!/^((ch)|(dp))_[A-Za-z0-9]+$/.test(obj.id))appFail('INVALID_PAYMENT_FACT');
-  // Retain minimal signed facts so a refund arriving before checkout confirmation is not lost.
-  statements.push(env.DB.prepare('INSERT INTO numina_app_payment_facts (event_id,payment_intent,object_id,kind,amount,status,event_created) SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM numina_app_webhook_events WHERE id=?) ON CONFLICT(event_id) DO NOTHING').bind(event.id,pi,obj.id,kind,amount,kind==='refund'?'refunded':String(obj.status||'unknown').slice(0,40),event.created,event.id));
-  statements.push(env.DB.prepare('UPDATE numina_service_orders SET payment_revision=payment_revision+1 WHERE id IN (SELECT order_id FROM numina_app_payments WHERE payment_intent=?) AND NOT EXISTS (SELECT 1 FROM numina_app_webhook_events WHERE id=?)').bind(pi,event.id));matched=true;
- }else return appResponse({received:true,ignored:true});
- // The event guard and every effect share one atomic transaction; concurrent replays are no-ops.
- statements.push(env.DB.prepare('INSERT INTO numina_app_webhook_events (id,body_hash,type,received_at) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING RETURNING id').bind(event.id,hash,event.type,now));
- statements.push(env.DB.prepare('SELECT body_hash FROM numina_app_webhook_events WHERE id=?').bind(event.id));
- const results=await env.DB.batch(statements);
- if(results.at(-1).results[0]?.body_hash!==hash)appFail('EVENT_ID_CONFLICT',409);
- return appResponse(results.at(-2).results.length?{received:true,matched}:{received:true,replayed:true});
-}
 export async function appHttp(req,env){
  const url=new URL(req.url),path=url.pathname,now=Math.floor(Date.now()/1000);
  try{
-  if(path==='/api/app/v1/stripe-webhook'){if(req.method!=='POST')return appResponse({error:'METHOD_NOT_ALLOWED'},405,{Allow:'POST'});return await appWebhook(req,env);}
   if(!['GET','POST'].includes(req.method))return appResponse({error:'METHOD_NOT_ALLOWED'},405,{Allow:'GET, POST'});
-  if(path==='/api/app/v1/health'&&req.method==='GET'){const row=await env.DB.prepare('SELECT COUNT(*) AS n FROM numina_service_orders WHERE id=?').bind('__readiness__').first();return appResponse({status:row?'ready':'unavailable',storage:'D1',version:APP_VERSION,paymentConfirmation:env.NUMINA_STRIPE_WEBHOOK_SECRET?'configured':'not_configured',stablecoinExecution:false});}
-  if(path==='/api/app/v1/catalog'&&req.method==='GET')return appResponse({denomination_policy:NUMINA_LAYERS.denomination_policy,procurement_usage:NUMINA_LAYERS.procurement_usage,procurement:NUMINA_LAYERS.procurement,offers:Object.fromEntries(Object.entries(APP_OFFERS).filter(([,offer])=>!offer.retired)),operator:'SK Consulting LLC',initialCheckoutCountry:'US',internationalRequests:'review_before_checkout',scopeTerms:'Payment reserves the service. Scope, scheduling, authorized access and confidentiality must be confirmed before work begins. Production implementation and third-party costs are excluded unless separately agreed. If Numina cannot accept the engagement, payment will be refunded.'});
+  if(path==='/api/app/v1/health'&&req.method==='GET'){const row=await env.DB.prepare('SELECT COUNT(*) AS n FROM numina_service_orders WHERE id=?').bind('__readiness__').first();return appResponse({status:row?'ready':'unavailable',storage:'D1',version:APP_VERSION,paymentConfirmation:'disabled',stablecoinExecution:false});}
+  if(path==='/api/app/v1/catalog'&&req.method==='GET')return appResponse({denomination_policy:NUMINA_LAYERS.denomination_policy,procurement_usage:NUMINA_LAYERS.procurement_usage,procurement:NUMINA_LAYERS.procurement,offers:Object.fromEntries(Object.entries(APP_OFFERS).filter(([,offer])=>!offer.retired)),operator:'SK Consulting LLC',initialCheckoutCountry:null,internationalRequests:'review_only',scopeTerms:'Online payment is not available; no payment provider is connected. Scope, scheduling, authorized access and confidentiality must be confirmed before work begins. Production implementation and third-party costs are excluded unless separately agreed.'});
   const actor=await appActor(req,env);
   if(path==='/api/app/v1/session'&&req.method==='GET')return appResponse({email:actor.email,operator:actor.operator,...(actor.reviewer?{reviewer:true,scope:'production-own-records'}:{})});
   await appRate(env.DB,await appDigest(actor.id+':'+req.method),req.method==='POST'?40:120,now);
@@ -81,10 +50,7 @@ export async function appHttp(req,env){
   if(operation==='checkout'&&req.method==='POST'){
    if(actor.id!==row.owner_subject)appFail('CUSTOMER_CHECKOUT_ONLY',403);
    if(APP_OFFERS[row.service]?.requestOnly)appFail('NUSD_NOT_ACTIVATED',409);
-   if(!env.NUMINA_STRIPE_WEBHOOK_SECRET)appFail('PAYMENT_CONFIRMATION_UNAVAILABLE',503);
-   const payment=await appOrderPayment(env.DB,row.id);if(!['submitted','scoped'].includes(row.status)||payment.status!=='unconfirmed')appFail('CHECKOUT_REVIEW_REQUIRED',409);
-   if(row.country!=='US'&&row.status!=='scoped')appFail('COUNTRY_REVIEW_REQUIRED',409);
-   const target=new URL(APP_OFFERS[row.service].url);target.searchParams.set('client_reference_id',row.id);return appResponse({url:target.href,orderId:row.id});
+   appFail('PAYMENT_PROVIDER_UNAVAILABLE',503);
   }
   if(operation==='actions'&&req.method==='POST'){
    const body=await appBody(req),hash=await appDigest(JSON.stringify(body));const old=await env.DB.prepare('SELECT command_hash FROM numina_service_order_events WHERE order_id=? AND actor=? AND mutation_id=?').bind(row.id,actor.id,body?.idempotencyKey||'').first();if(old){if(old.command_hash!==hash)appFail('IDEMPOTENCY_CONFLICT',409);return appResponse({order:await appOrderView(env.DB,row,actor),replayed:true});}

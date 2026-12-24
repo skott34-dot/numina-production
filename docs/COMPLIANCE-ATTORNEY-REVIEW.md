@@ -1,6 +1,6 @@
 # Compliance review packet: SK Consulting LLC dba Numina Labs
 
-**UNSIGNED. Not legal advice.** Prepared Nov 9 2026 as a working packet. Any financial service
+**UNSIGNED. Not legal advice.** Prepared Nov 9 2026 as a working packet. Updated Dec 24, 2026: no payment provider is currently configured or used. Any financial service
 launch (treasury, token, NUSD, custody, money movement for others) is **blocked** until the
 attorney follow-up in section 4 is closed. This packet does not block the website release.
 The separate `local/compliance/` module (merged later) generates the full packet; this file
@@ -8,11 +8,11 @@ summarizes it and must stay consistent with that output.
 
 ## 1. Business as it operates today
 Emerging technology consulting practice. Public offerings: $1,500 Operational Agent Diagnostic
-and optional $7,500 Agentic Systems and Operations Audit, paid by card through Stripe. No
+and optional $7,500 Agentic Systems and Operations Audit. No payment provider is currently configured or used, and online card checkout is disabled. No
 financial services are offered on the public site.
 
 ## 2. Controls in place or required (see docs/COMPLIANCE-KYC-AML.md)
-- Stripe performs merchant KYC on the business.
+- Merchant KYC by a payment provider: not applicable currently, because no payment provider is configured or used. Reassess before engaging any provider.
 - Customer due diligence before each engagement payment (identity, beneficial owner, purpose).
 - OFAC SDN and sanctioned-jurisdiction screening of clients and counterparties, recorded.
 - Recordkeeping of engagement, screening and payment records.

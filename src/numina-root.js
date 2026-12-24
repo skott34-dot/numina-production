@@ -22,7 +22,7 @@ export const NUMINA_TREE=Object.freeze({schema:'numina.tree.v1',root:NUMINA,squa
 export const NUMINA_PROVIDER_VERIFICATION=Object.freeze({
   ...NUMINA_IDENTITIES,verified:true,verification_scope:NUMINA,
   bank_of_america_destination_confirmation:false,
-  stripe_destination_confirmation:false
+  provider_destination_confirmation:false
 });
 export function numinaRootProjection(fields={}){
   const mechanics={...(fields.mechanics||{})};

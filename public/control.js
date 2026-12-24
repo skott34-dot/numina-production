@@ -1,6 +1,5 @@
 import {clearNativeTreasury,loadNativeTreasury} from './native-treasury.js';
 import {clearTreasuryDocuments,loadTreasuryDocuments} from './treasury-documents.js';
-import {clearStripeTreasury,loadStripeTreasury} from './stripe-treasury.js';
 import {requestJson,createViewScope} from './http-client.js';
 import {clearControlReceipt,renderControlReceipt} from './control-receipts.js';
 const $=id=>document.getElementById(id);let snapshot=null,selected=null,busy=false,treasuryGeneration=0,refreshGeneration=0,refreshOnReturn=false;
@@ -9,11 +8,11 @@ const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='
 async function api(path,body){const generation=viewScope.generation;try{const value=await requestJson('/api/control/v1/'+path,{headers:body?{'Content-Type':'application/json'}:{},method:body?'POST':'GET',body:body?stable(body):undefined,signal:viewScope.signal});if(!viewScope.isCurrent(generation))throw Object.assign(new Error('Request cancelled.'),{name:'AbortError'});return value;}catch(error){if(!viewScope.isCurrent(generation))throw Object.assign(new Error('Request cancelled.'),{name:'AbortError'});if(error.status===401){clearSession();$('message').textContent='Sign in again to load your current records.';}throw error;}}
 const words=s=>String(s||'Connection unavailable.').toLowerCase().replaceAll('_',' ');
 const el=(tag,text,className)=>{const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n;};
-function clearTreasuryStatement(){clearNativeTreasury();clearTreasuryDocuments();clearStripeTreasury();treasuryGeneration++;}
+function clearTreasuryStatement(){clearNativeTreasury();clearTreasuryDocuments();treasuryGeneration++;}
 async function loadTreasuryStatement(){
   if(snapshot?.projection!=='complete')return;
   const generation=treasuryGeneration;
-  void loadNativeTreasury();void loadStripeTreasury();
+  void loadNativeTreasury();
   void loadTreasuryDocuments().catch(()=>{if(generation===treasuryGeneration)$('document-summary').textContent='Documents unavailable. Use Refresh state to try again.';});
 }
 function controls(){document.querySelectorAll('#workspace button:not([data-document-control])').forEach(b=>b.disabled=busy||!snapshot);$('refresh').disabled=busy;}

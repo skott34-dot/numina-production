@@ -1,13 +1,13 @@
 import './helpers/no-network.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scanText, counterpartyMerchantFindings, STRIPE_SOURCE, sourceAgeDays, CATEGORIES} from '../../local/compliance/lib/merchant-rules.mjs';
+import {scanText, counterpartyMerchantFindings, MERCHANT_POLICY, sourceAgeDays, CATEGORIES} from '../../local/compliance/lib/merchant-rules.mjs';
 import {fakeBusiness, fakeIndividual} from '../../local/compliance/lib/synthetic.mjs';
 
-test('Stripe source is recorded with its own last-updated date', () => {
-  assert.equal(STRIPE_SOURCE.url, 'https://stripe.com/legal/restricted-businesses');
-  assert.equal(STRIPE_SOURCE.lastUpdated, '2026-09-22');
-  assert.equal(sourceAgeDays(new Date('2026-11-09T00:00:00Z')), 48);
+test('merchant policy is provider-neutral and recorded with its adoption date', () => {
+  assert.equal(MERCHANT_POLICY.url, null);
+  assert.equal(MERCHANT_POLICY.lastUpdated, '2026-12-24');
+  assert.equal(sourceAgeDays(new Date('2026-12-24T00:00:00Z')), 0);
   assert.ok(CATEGORIES.every((c) => ['P', 'R'].includes(c.level)));
 });
 
@@ -22,9 +22,9 @@ test('consulting offering text is clean; prohibited and restricted language is f
   assert.ok(f('We act as a payment facilitator').includes('R:payment_facilitation'));
 });
 
-test('counterparty rules: Stripe prohibited jurisdictions, regions and consulting to Russia', () => {
+test('counterparty rules: merchant-policy prohibited jurisdictions, regions and consulting to Russia', () => {
   assert.deepEqual(counterpartyMerchantFindings(fakeIndividual()), []);
-  assert.equal(counterpartyMerchantFindings(fakeIndividual({country: 'IR', address: {line1: 'x', city: 'y', country: 'IR'}}))[0].rule, 'stripe_prohibited_jurisdiction');
-  assert.ok(counterpartyMerchantFindings(fakeIndividual({address: {line1: '1 Test St', city: 'Sevastopol, Crimea', country: 'UA'}, country: 'UA'})).some((x) => x.rule === 'stripe_prohibited_region'));
-  assert.ok(counterpartyMerchantFindings(fakeBusiness()).some((x) => x.rule === 'stripe_consulting_to_russia'), 'a 30% owner located in Russia');
+  assert.equal(counterpartyMerchantFindings(fakeIndividual({country: 'IR', address: {line1: 'x', city: 'y', country: 'IR'}}))[0].rule, 'merchant_prohibited_jurisdiction');
+  assert.ok(counterpartyMerchantFindings(fakeIndividual({address: {line1: '1 Test St', city: 'Sevastopol, Crimea', country: 'UA'}, country: 'UA'})).some((x) => x.rule === 'merchant_prohibited_region'));
+  assert.ok(counterpartyMerchantFindings(fakeBusiness()).some((x) => x.rule === 'merchant_consulting_to_russia'), 'a 30% owner located in Russia');
 });

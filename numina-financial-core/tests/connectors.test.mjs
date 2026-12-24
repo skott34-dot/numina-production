@@ -8,12 +8,11 @@ import { loadConnectorConfig } from '../src/connector-config.mjs';
 import { GcpSecretResolver } from '../src/gcp-secret-resolver.mjs';
 import { NCUASimulationExporter } from '../src/ncua-simulation-exporter.mjs';
 import { SettlementRailConnector } from '../src/settlement-rail-connector.mjs';
-import { StripeTreasuryConnector } from '../src/stripe-treasury-connector.mjs';
 import { publicKeyFingerprint } from '../src/security-utils.mjs';
 
 const XML = `<?xml version="1.0"?><Document><BkToCstmrStmt><Stmt><Id>S1</Id><Acct><Id><Othr><Id>A1</Id></Othr></Id></Acct><Bal><Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp><Amt Ccy="USD">1.00</Amt></Bal><Bal><Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp><Amt Ccy="USD">1.50</Amt></Bal><Ntry><NtryRef>E1</NtryRef><Amt Ccy="USD">0.50</Amt><CdtDbtInd>CRDT</CdtDbtInd><BookgDt><Dt>2026-10-28</Dt></BookgDt><AddtlNtryInf>R1</AddtlNtryInf></Ntry></Stmt></BkToCstmrStmt></Document>`;
 
-const config = loadConnectorConfig({ BOFA_CASHPRO_CLIENT_ID: 'client', BOFA_CASHPRO_TOKEN_URL: 'https://sandbox.invalid/oauth/token', STRIPE_ACCOUNT_ID: 'acct_test' });
+const config = loadConnectorConfig({ BOFA_CASHPRO_CLIENT_ID: 'client', BOFA_CASHPRO_TOKEN_URL: 'https://sandbox.invalid/oauth/token' });
 
 test('connector configuration is sandbox and read-only', () => {
   assert.equal(config.mode, 'READ_ONLY');
@@ -50,22 +49,6 @@ test('CashPro connector uses mTLS secrets and only reads statements', async () =
   assert.equal(statement.statementId, 'S1');
   assert.equal(calls[0][0], 'json');
   assert.equal(calls[1][0], 'text');
-});
-
-test('Stripe connector verifies raw webhooks and exposes read methods only', async () => {
-  const fakeEvent = { id: 'evt_1', type: 'received_credit.created' };
-  const client = {
-    webhooks: { constructEvent: (body, signature, secret) => { assert.equal(body.toString(), 'raw'); assert.equal(signature, 'sig'); assert.equal(secret, 'whsec_test'); return fakeEvent; } },
-    treasury: {
-      financialAccounts: { retrieve: async (id) => ({ id }) },
-      transactions: { list: async (params) => params },
-    },
-    paymentIntents: { retrieve: async (id) => ({ id }) },
-  };
-  const connector = new StripeTreasuryConnector({ client, webhookSecret: 'whsec_test', config });
-  assert.deepEqual(connector.verifyWebhook(Buffer.from('raw'), 'sig'), fakeEvent);
-  assert.deepEqual(await connector.retrieveFinancialAccount('fa_123'), { id: 'fa_123' });
-  assert.equal((await connector.listTransactions('fa_123')).financial_account, 'fa_123');
 });
 
 test('Cloud KMS verifier checks Ed25519 public-key fingerprints and keeps signing gated', async () => {

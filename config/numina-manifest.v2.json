@@ -47,7 +47,7 @@
     },
     "external_confirmation": {
       "bank_of_america": true,
-      "stripe": false,
+      "provider": "NUMINA",
       "role": "destination_transport_observation_only"
     },
     "provider_verification": true,

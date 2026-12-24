@@ -107,7 +107,7 @@ export function validateCounterparty(cp, {config = loadConfig().kyc, now = new D
     let u; try { u = new URL(cp.website); } catch { /* invalid */ }
     if (!u || !/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) errors.push({path: 'website', code: 'invalid_url', message: 'website must be an http(s) URL.'});
   }
-  if (cp.externalIds !== undefined && (!Array.isArray(cp.externalIds) || cp.externalIds.some((x) => typeof x !== 'string' || !x))) errors.push({path: 'externalIds', code: 'invalid', message: 'externalIds must be an array of strings (e.g. Stripe customer ids).'});
+  if (cp.externalIds !== undefined && (!Array.isArray(cp.externalIds) || cp.externalIds.some((x) => typeof x !== 'string' || !x))) errors.push({path: 'externalIds', code: 'invalid', message: 'externalIds must be an array of strings (e.g. provider customer ids).'});
   if (cp.type === 'individual') {
     checkDob(cp.dob, 'dob', errors, config, now);
     checkLast4(cp.tinLast4, 'tinLast4', errors);

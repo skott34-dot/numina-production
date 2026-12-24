@@ -20,7 +20,7 @@ test('retired checkout handler cannot contact a payment provider', async () => {
   let called=0;
   globalThis.fetch=async()=>{called++;throw new Error('payment network must not be contacted');};
   try {
-    const response=await checkoutRedirect(new Request('https://numinalabs.xyz'+CHECKOUT_PATH,{method:'POST',body:'offering=diagnostic'}),{STRIPE_SECRET_KEY:'sk_test_never_use'});
+    const response=await checkoutRedirect(new Request('https://numinalabs.xyz'+CHECKOUT_PATH,{method:'POST',body:'offering=diagnostic'}),{});
     assert.equal(response.status,503);
     assert.equal(response.headers.get('location'),null);
     assert.equal(response.headers.get('cache-control'),'no-store');

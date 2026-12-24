@@ -34,14 +34,14 @@
     <section class="simulation-total" aria-labelledby="total-title"><div><span id="total-title">HISTORICAL SIMULATION TOTAL · COUNTED ONCE</span><strong>500,000,000,000,000.00 <small>NUSD equivalent</small></strong></div><span id="simulation-reconciliation" role="status">Loading model…</span></section>
     <section aria-label="Simulated treasury allocations" class="simulation-accounts">
       <article><span>NATIVE · SIMULATED</span><h2>Numina treasury</h2><p class="simulation-balance" data-balance="native">—</p><small>NUSD</small><div class="simulation-meter"><div data-meter="native"></div></div></article>
-      <article><span>STRIPE · SIMULATED</span><h2>USDC destination</h2><p class="simulation-balance" data-balance="stripe">—</p><small>USDC model units</small><div class="simulation-meter"><div data-meter="stripe"></div></div></article>
+      <article><span>PROVIDER USDC · SIMULATED</span><h2>USDC destination</h2><p class="simulation-balance" data-balance="provider-usdc">—</p><small>USDC model units</small><div class="simulation-meter"><div data-meter="provider-usdc"></div></div></article>
       <article><span>BANK · SIMULATED</span><h2>USD destination</h2><p class="simulation-balance" data-balance="bank">—</p><small>USD model units</small><div class="simulation-meter"><div data-meter="bank"></div></div></article>
     </section>
     <section class="simulation-controls" aria-labelledby="move-title">
-      <div><span class="simulation-label">TRY AN ALLOCATION</span><h2 id="move-title">Move value. Keep the total.</h2><p>Each move subtracts from its source and adds the same value to its destination. The three balances together remain 500T.</p><button class="button secondary" id="simulation-example" type="button">Run example allocation</button><p class="simulation-help">Example: 250T to simulated Stripe, then 250T to the simulated bank.</p></div>
+      <div><span class="simulation-label">TRY AN ALLOCATION</span><h2 id="move-title">Move value. Keep the total.</h2><p>Each move subtracts from its source and adds the same value to its destination. The three balances together remain 500T.</p><button class="button secondary" id="simulation-example" type="button">Run example allocation</button><p class="simulation-help">Example: 250T to simulated provider USDC, then 250T to the simulated bank.</p></div>
       <form id="simulation-transfer"><fieldset id="simulation-fields" disabled>
-        <label>From<select name="from"><option value="native">Numina · NUSD</option><option value="stripe">Stripe · simulated USDC</option><option value="bank">Bank · simulated USD</option></select></label>
-        <label>To<select name="to"><option value="stripe">Stripe · simulated USDC</option><option value="bank">Bank · simulated USD</option><option value="native">Numina · NUSD</option></select></label>
+        <label>From<select name="from"><option value="native">Numina · NUSD</option><option value="provider-usdc">Provider · simulated USDC (disabled)</option><option value="bank">Bank · simulated USD</option></select></label>
+        <label>To<select name="to"><option value="provider-usdc">Provider · simulated USDC (disabled)</option><option value="bank">Bank · simulated USD</option><option value="native">Numina · NUSD</option></select></label>
         <label class="simulation-wide">Amount<input name="amount" type="text" inputmode="decimal" required value="250000000000000" maxlength="90" autocomplete="off" aria-describedby="simulation-amount-help"></label>
         <small class="simulation-wide" id="simulation-amount-help">Enter an exact amount without commas. Bank allocations use whole cents.</small>
         <button class="button simulation-wide" type="submit">Simulate transfer</button>

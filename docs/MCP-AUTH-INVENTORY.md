@@ -1,10 +1,13 @@
 # MCP authentication inventory (Numina 5.0.0)
 
-Recorded 2026-11-09 (America/Chicago). No live network calls were made to Stripe or other providers while building this table.
+> **Update, December 24, 2026:** Stripe dependencies have been removed. No payment provider is currently configured or used; payment checkout and provider treasury observations are disabled. Dated observations below are retained as historical record only and do not describe a current integration.
+
+
+Recorded 2026-11-09 (America/Chicago). No live network calls were made to payment or other providers while building this table.
 
 | Connection | Path | Role | Transport | Provider | Before | After | Provider supports | Test status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Stripe Treasury MCP (local admin) | `local/treasury/*` → `https://mcp.stripe.com` | client | Streamable HTTP | Stripe | OAuth **or** `agent_api_key` | **OAuth 2.1 only** (PKCE S256, public client, resource, iss; agent API key removed) | OAuth for MCP (docs.stripe.com/mcp); agent keys being retired | `tests/treasury/*` (mock) |
+| Payment-provider treasury MCP (local admin) | `local/treasury/*` | client | Streamable HTTP | None currently | Not applicable | **Disabled December 24, 2026**; no provider is configured and no provider OAuth session may be started | Not applicable | Historical mock only |
 | Numina control MCP | `src/frontier-http.js` `/api/control/v2/mcp` | server | Streamable HTTP | Numina resource server | Owner/agent **Bearer** (SHA-256 of `NUMINA_*` credential) | Protected-resource metadata for `https://numinalabs.xyz/api/control/v2/mcp`; unauthenticated **401** with `WWW-Authenticate` `resource_metadata`. Issuer advertised is the configured GitHub Actions OIDC issuer. Numina does **not** host authorization-code, token, or OIDC discovery endpoints. Opaque owner bearer remains a pre-existing fallback and is not OAuth acceptance. No ChatGPT redirect is registered in this tree. | External GitHub Actions OIDC (`https://token.actions.githubusercontent.com`), audience = canonical resource, scope `numina.mcp`, plus the existing repository/workflow binding. Full local OAuth 2.1 AS **not** implemented. | `tests/mcp-resource-auth.test.mjs` |
 | Numina discovery MCP | `src/frontier-http.js` `/api/control/v2/discovery-mcp` | server | Streamable HTTP | Numina (self) | Public read-only (no auth) | **Unchanged** public discovery | N/A (public) | Existing discovery tests |
 | Sites MCP | `src/sites-mcp-http.js` `/mcp` | server | Streamable HTTP | Numina (self) | Sites identity headers **or** existing control Bearer for owner tools; public tools unauth | **Unchanged** | Self; no OAuth AS | `tests/sites-mcp.test.mjs` |
@@ -16,7 +19,7 @@ Recorded 2026-11-09 (America/Chicago). No live network calls were made to Stripe
 
 ## Shared OAuth module
 
-`local/treasury/oauth.mjs` is the shared client. Default `{oauth21:true}` enforces Stripe/OAuth 2.1 rules. Pass `{oauth21:false}` for providers that only expose OAuth 2.0-style metadata (resource/iss optional). Do not force OAuth 2.1 onto a provider that does not advertise it.
+`local/treasury/oauth.mjs` is the shared client. Default `{oauth21:true}` enforces strict OAuth 2.1 rules for any future approved provider. Pass `{oauth21:false}` for providers that only expose OAuth 2.0-style metadata (resource/iss optional). Do not force OAuth 2.1 onto a provider that does not advertise it.
 
 ## Hosted authorization server
 
