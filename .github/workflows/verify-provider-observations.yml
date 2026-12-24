@@ -1,5 +1,8 @@
 name: Verify provider observations
 
+env:
+  ACTIONS_STEP_DEBUG: 'true'
+
 on:
   workflow_dispatch:
   schedule:
@@ -45,6 +48,18 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: '.nvmrc'
+      - name: Diagnostics (no secrets)
+        shell: bash
+        run: |
+          echo "::group::Diagnostics (no secrets)"
+          echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF sha=$GITHUB_SHA"
+          echo "workflow=$GITHUB_WORKFLOW job=$GITHUB_JOB run_id=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"
+          echo "runner_os=$RUNNER_OS runner_arch=$RUNNER_ARCH ACTIONS_STEP_DEBUG=${ACTIONS_STEP_DEBUG:-unset} CI=${CI:-unset}"
+          pwd; ls -la
+          node --version || true; npm --version || true; python3 --version || true
+          ls -l package.json package-lock.json || true
+          git status --short || true
+          echo "::endgroup::"
       - name: Observe current providers from GitHub-bound source
         id: observe
         run: node scripts/smoke-provider-observations.mjs
