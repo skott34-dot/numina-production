@@ -713,13 +713,13 @@
   "files": [
     {
       "path": "API-CONTRACT.md",
-      "bytes": 12383,
-      "sha256": "c4ddaa1d73d917f51667eb325a7af34484cac62f8f410d927a9e257f7c7c55bc"
+      "bytes": 12404,
+      "sha256": "53584af97c9449a8b56454877d76f185ebd538d82401c034e692e1f13712663d"
     },
     {
       "path": "COMPATIBILITY.md",
-      "bytes": 3513,
-      "sha256": "b1175a7293358f8bd6d3c80cc3a282126e511ddce142bde12114b809a02aadc5"
+      "bytes": 3587,
+      "sha256": "9e4330550c67621a01992c61c2c90016e77527c4db897edfc4f102360dc23112"
     },
     {
       "path": "EVIDENCE.md",
@@ -748,8 +748,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8546,
-      "sha256": "ee743ca9bf7542488e07291bf3f82e7d875ab8af85abc3dd30d9dc2e1c49404d"
+      "bytes": 8567,
+      "sha256": "755ff45f882355ef1f86c8123fdd9a6ac5748866bd318a80795c7339122fb447"
     },
     {
       "path": "SECURITY.md",
@@ -759,7 +759,7 @@
     {
       "path": "VALIDATION.md",
       "bytes": 1583,
-      "sha256": "9ffef336ddf35832f4b42bbc9e26e0b73cdf499d98b44e69cff883e368be9614"
+      "sha256": "609e57e94f69a0160b81a655cb99c13331c53b5c627e594a04d4e1b088eebbc2"
     },
     {
       "path": "bin/control-mcp-stdio.js",
@@ -938,8 +938,8 @@
     },
     {
       "path": "src/mcp.js",
-      "bytes": 4878,
-      "sha256": "5cf6045e22633ea2bcc2b4a8d9cbbde9d619683fed03c9dc739fde48c6bfb352"
+      "bytes": 4899,
+      "sha256": "5b7a69354b35c95f7fbc67d2fbc87685aaa17e435230b5840109e52e8e10e68d"
     },
     {
       "path": "src/provider-adapters.js",

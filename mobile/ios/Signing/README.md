@@ -1,6 +1,6 @@
 # Numina iOS signing handoff
 
-Prepared for application 5.0.0, iOS source build 7, runtime 1.9.0-rc27, core 1.8.0.
+Prepared for application 5.0.0, iOS source build 7, runtime 2.0.0-rc27, core 2.0.0.
 These documents configure a future signing operation. They are not an Apple certificate, a provisioning profile, a signed IPA, or an App Store receipt.
 
 ## Included documents

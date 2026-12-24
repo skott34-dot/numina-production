@@ -1,6 +1,6 @@
-# Numina 4.0 compatibility
+# Numina 5.0 compatibility (runtime 2.0.0-rc27)
 
-Documentation reviewed September 12, 2026. The formats below are implemented in source and generated descriptors. **No 4.0 tests or live provider acceptance checks were run.** The older 0.2.0 checks remain historical evidence only.
+Documentation aligned December 24, 2026 to Numina 5.0.0 and runtime 2.0.0-rc27. The formats below are implemented in source and generated descriptors. **No live provider acceptance checks are claimed by this alignment.** The older 0.2.0 and 4.0 checks remain historical evidence only.
 
 | Interface | Host registration | Result format |
 | --- | --- | --- |

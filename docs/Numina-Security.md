@@ -2,7 +2,7 @@
 
 **Document date:** September 15, 2026  
 **Operator:** SK Consulting LLC, Iowa, USA  
-**System:** Numina, package `xyz.numinalabs.app`, hosted application 4.0.0  
+**System:** Numina, package `xyz.numinalabs.app`, hosted application 5.0.0, runtime 2.0.0-rc27  
 **Maintained public copy:** https://numinalabs.xyz/downloads/Numina-Security.md
 
 ## 1. Purpose and evidence status
@@ -11,7 +11,7 @@ Numina is one connected system: one canonical authority, one Numina-native treas
 
 This document describes the reviewed implementation, its threats and the operational requirements needed to support that ambition. **Implemented** means a control is visible in source and, where listed, exercised by automated tests. **Observed** refers to a dated service or Console observation. **Required / unverified** identifies evidence still needed. A documented requirement is not proof it has been implemented or independently assessed.
 
-The maintained app source is 4.0.0; the Play candidate remains the previously signed 3.0.0 / code 2 Android bundle. A wrapper signature does not freeze the hosted pages it opens. Hosting updates, native builds and Play publication each have their own evidence.
+The maintained app source is 5.0.0 on runtime 2.0.0-rc27; the Play candidate remains the previously signed 3.0.0 / code 2 Android bundle. A wrapper signature does not freeze the hosted pages it opens. Hosting updates, native builds and Play publication each have their own evidence.
 
 No independent penetration test, smart-contract audit, reserve audit, SOC 2 examination, ISO certification, regulator authorization or complete OWASP/NIST assessment is established by this document. Historical signed artifacts retain their exact assessment scope.
 

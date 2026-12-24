@@ -98,7 +98,7 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
   - Normalization & Attention Protection: RMSNorm, LayerNorm, and Softmax entropy calculations must execute in FP32/BF16 to prevent variance collapse.
   - AI Compute vs. Financial Isolation: AI compute floating-point operations (FP8/BF16/FP32) are strictly isolated from financial arithmetic. All treasury balances, reserves, allocations, and fees must execute in integer BigInt (atomic units 10^-6 or 10^-18) with zero floating-point math.
 
-## 9. Apple, Microsoft & Google Multiplatform & OS Optimization (Release 4.0.0)
+## 9. Apple, Microsoft & Google Multiplatform & OS Optimization (Release 5.0.0, runtime 2.0.0-rc27)
 - Unified Application Release: Pinned to hosted application version 5.0.0 (xyz.numinalabs.app).
 - Apple Ecosystem:
   - Managed via division numina-apple-team (Channel: numina-apple-deployment).
@@ -112,7 +112,7 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
 - Google Enterprise & Cloud:
   - Production GCP project: project-0317d6c9-e943-409e-83f with Cloud Run deployment hold governance.
   - Permanent quarantine of unverified Android release lanes (CHANNEL_QUARANTINED_GOOGLE_PLAY_DEPRECATED, legacy candidate 3.0.0 / code 2).
-  - Web Android / PWA releases aligned to production release 4.0.0.
+  - Web Android / PWA releases aligned to production release 5.0.0, runtime 2.0.0-rc27.
 
 ## 10. NVIDIA GPU Compute, Hardware Topology & Model Serving
 - Hardware Architecture: DGX H100/H200, B200 (Blackwell), and L40S cluster orchestration with NVLink 4 / NVSwitch fabric and InfiniBand (NDR/HDR) RoCEv2.
@@ -298,7 +298,7 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
 
 ## 35. Public Domain DNS, Web Origins & Enterprise Email Management
 - Domain Governance: Governed by numina-website-soc (#numina) and numina-engineering-cio (#numina-engineering).
-- Canonical Origin: https://www.numinalabs.xyz; App endpoint: xyz.numinalabs.app (v4.0.0).
+- Canonical Origin: https://www.numinalabs.xyz; App endpoint: xyz.numinalabs.app (v5.0.0, runtime 2.0.0-rc27).
 - DNS Security: Strict DNSSEC, CAA record restrictions, Cloudflare/Cloud Armor WAF, and origin IP cloaking.
 - Web Transport: Strict TLS 1.3, HSTS preload (2-year max-age), and ACME auto-renewal with 30-day lookahead.
 - Email Cryptographic Shield: Strict SPF, DKIM (2048-bit rotated), DMARC p=reject (100% strict alignment), BIMI, and MTA-STS mode=enforce.
@@ -472,7 +472,7 @@ Release, treasury, compliance, publish, and runner scripts change signed output,
 python verify_release.py policy.json artifact.tar.gz provenance.jsonl result.json
 ```
 
-The policy file must already be configured. The script checks repository identity `Numina-Enterprise/numina-production`, provenance identity `NUMINA`, immutable source and signer SHAs, artifact and inventory digests, SLSA v1 predicate type, GitHub OIDC issuer, `deny_self_hosted_runners`, a successful `workflow_dispatch` run via `gh`, and `gh attestation verify` against the supplied bundle. It deletes any previous result file first and writes a result only after every gate succeeds. A nonzero exit means there is no current decision. The gate inside the script is scoped to application version `4.0.0` and artifact name `numina-site-v4.0.0.tar.gz`. The policy template is release configuration: [verification-policy.template.json](verification-policy.template.json). Link only. Do not copy it into chat or into a new policy file from memory.
+The policy file must already be configured. The script checks repository identity `Numina-Enterprise/numina-production`, provenance identity `NUMINA`, immutable source and signer SHAs, artifact and inventory digests, SLSA v1 predicate type, GitHub OIDC issuer, `deny_self_hosted_runners`, a successful `workflow_dispatch` run via `gh`, and `gh attestation verify` against the supplied bundle. It deletes any previous result file first and writes a result only after every gate succeeds. A nonzero exit means there is no current decision. The gate inside the script is scoped to application version `5.0.0` and artifact name `numina-site-v5.0.0.tar.gz`. The policy template is release configuration: [verification-policy.template.json](verification-policy.template.json). Link only. Do not copy it into chat or into a new policy file from memory.
 
 ### Deployment
 
@@ -508,7 +508,7 @@ Most jobs use `runs-on: ubuntu-24.04`. iOS signing and parts of the mobile workf
 | `sync-control-key-pin.yml` | Sync production control credential pin | (see file) | ubuntu-24.04 | — |
 | `copilot-setup-steps.yml` | Copilot Setup Steps | `copilot-setup-steps` | ubuntu-24.04 | — |
 | `daily-repo-status.lock.yml` | Repo Status | several gh-aw jobs | ubuntu-24.04 | **24** |
-| `numina-ios-branch-build.yml` | Numina 4.0 native branch build | `node_compatibility`, `ios`, `android` | ubuntu-24.04 and macos-latest | 26.13.0 |
+| `numina-ios-branch-build.yml` | Numina 5.0 native branch build | `node_compatibility`, `ios`, `android` | ubuntu-24.04 and macos-latest | 26.13.0 |
 | `numina-ios-signing.yml` | Numina iOS distribution signing | `sign` | macos-latest | 26.13.0 |
 | `numina-android-release.yml` | Numina signed Android production release | `release` | ubuntu-24.04 | 26.13.0 |
 | `numina-mobile-release-build.yml` | NUMINA native mobile release build | `android`, `ios` | ubuntu-24.04 and macos-latest | — |
@@ -590,7 +590,7 @@ Mirrors of some of these files also exist under `numina-doc-alignment/.agents/`,
 Recorded so the next agent does not “fix” one side by guessing:
 
 1. **Node.** Runtime pin is `26.13.0` (`.nvmrc`, `package.json` engines, Dockerfile, topology YAML, and the workflows in the table above). [action-pins.json](action-pins.json) observes Node `24.21.0` checksums and says that observation was not executed. [sources.md](sources.md) points at the Node 24 checksum list for that same observation. [.github/workflows/daily-repo-status.lock.yml](.github/workflows/daily-repo-status.lock.yml) sets `node-version: '24'`. [.agents/rules/mesh-router-architecture.md](.agents/rules/mesh-router-architecture.md) says “Node 26” without the `26.13.0` patch.
-2. **Application version.** Section 9 says hosted application `4.0.0`. Root `package.json` `version` is `5.0.0`. [README.md](README.md) describes a 5.0.0 control extension. [numina.yml](.github/workflows/numina.yml) uploads `numina-release-v5.0.0.tar.gz`. [verify_release.py](verify_release.py) requires policy `application_version` `4.0.0` and hosted artifact name `numina-site-v4.0.0.tar.gz`. Workflow titles `numina-site-builder.yml` and `numina-ios-branch-build.yml` say 4.0. The v4 tarball at the repo root is a release artifact (link only): [numina-release-v4.0.0.tar.gz](numina-release-v4.0.0.tar.gz), [numina-release-v4.0.0.tar.gz.sha256](numina-release-v4.0.0.tar.gz.sha256).
+2. **Application version.** Resolved December 24, 2026: current identity is Numina 5.0.0, runtime 2.0.0-rc27. Root `package.json`, README, workflows, mobile source, plugin and integration docs, and `verify_release.py` align to 5.0.0 / `numina-site-v5.0.0.tar.gz`. The v4 tarball at the repo root remains a historical release artifact (link only): [numina-release-v4.0.0.tar.gz](numina-release-v4.0.0.tar.gz), [numina-release-v4.0.0.tar.gz.sha256](numina-release-v4.0.0.tar.gz.sha256).
 3. **Runners.** Section 45 and [GEMINI.md](GEMINI.md) forbid self-hosted runners and name GitHub-hosted `ubuntu-latest` / `macos-latest` / `windows-latest`. [action-pins.json](action-pins.json) denies floating `ubuntu-latest` and requires `ubuntu-24.04`. Current workflows mostly use `ubuntu-24.04` (and `macos-latest` for Apple jobs). Four workflows set `runs-on: NUMINA` (table above). `package.json` also defines `runner:activate`. Do not start a runner to paper over the label.
 4. **`actions/attest` version.** [sources.md](sources.md) lists v4.2.1. [action-pins.json](action-pins.json) records v4.2.2. The pin file holds the SHA the workflows should match; confirm before changing either file. The compiled [.github/workflows/daily-repo-status.lock.yml](.github/workflows/daily-repo-status.lock.yml) also carries different Action SHAs than `action-pins.json` (including `actions/setup-node`, `actions/upload-artifact`, and `actions/download-artifact` in its gh-aw manifest) and a comment that labels SHA `820762786026740c76f36085b0efc47a31fe5020` as v7.1.0, while `action-pins.json` labels that same SHA as `actions/setup-node` v7.0.0.
 5. **GEMINI link target.** [GEMINI.md](GEMINI.md) links to a scratch-path `AGENTS.md`, not to `./AGENTS.md`.
