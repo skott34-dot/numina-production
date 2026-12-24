@@ -15,7 +15,7 @@
   "artifact_sha256": null,
   "application_inventory_sha256": null,
   "application_build_id": null,
-  "application_version": "4.0.0",
+  "application_version": "5.0.0",
   "runtime_version": "1.9.0-rc27",
   "project_id": "appgprj_6aa1a5988258819196abc45e9ac02796",
   "allowed_origins": [

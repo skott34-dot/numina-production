@@ -1,5 +1,7 @@
 # Numina rc26 singularity alignment
 
+> Historical document, superseded December 24, 2026. Current identity is Numina 5.0.0, runtime 2.0.0-rc27. See [Source-Alignment-v5.md](Source-Alignment-v5.md). The body below is preserved unchanged.
+
 The rc26 runtime binds the preserved v1.8.0 core to the single canonical Numina root across L1–L5. The new signed binding is at /v1/release/core-binding. Its source and build hashes are also covered by the signed runtime declaration.
 
 POST /v1/evidence/revoke is restored on the production runtime and canonical website, protected by the existing owner bearer identity. A revocation retains the original artifact and returns the first stored signed revocation on retries. Publishing this route does not revoke any existing record.

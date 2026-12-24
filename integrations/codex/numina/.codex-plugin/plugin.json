@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Numina",
     "shortDescription": "One core, one root and seven final frontier layers.",
-    "longDescription": "Connect Codex to Numina OS 4 for live architecture, capability and journal-head discovery. Intelligence in motion across the website, OS and control room. Authorized operations use the separately authenticated control endpoint.",
+    "longDescription": "Connect Codex to Numina OS 5 (runtime 2.0.0-rc27) for live architecture, capability and journal-head discovery. Intelligence in motion across the website, OS and control room. Authorized operations use the separately authenticated control endpoint.",
     "developerName": "Numina Labs",
     "category": "Productivity",
     "capabilities": [

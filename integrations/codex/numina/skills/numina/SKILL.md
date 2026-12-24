@@ -15,7 +15,7 @@ Retain actual capability flags and evidence scope. Layer labels describe Numina'
 
 Authenticated operations use https://numinalabs.xyz/api/control/v2/mcp and the scoped agent credential configured by the owner. Never ask for a credential in chat. The integration kit's control stdio bridge reads NUMINA_API_TOKEN from the host environment. Human approval uses the owner workspace at https://numinalabs.xyz/frontier. Do not create a second root, journal, treasury projection or synthetic external receipt.
 
-Numina 4 source alignment is published at https://numinalabs.xyz/source-alignment.json. Its package versions and source hashes describe this release; read the current journal head through the MCP tool. Preserve the same Numina root across every architecture layer.
+Numina 5 source alignment (runtime 2.0.0-rc27) is published at https://numinalabs.xyz/source-alignment.json. Its package versions and source hashes describe this release; read the current journal head through the MCP tool. Preserve the same Numina root across every architecture layer.
 
 The public `numina_capabilities` response publishes `procurement_usage` and its policy scope. Use this flag for owner-authorized procurement workflows under existing permissions. It does not supply payment authorization, funds, provider receipts, or permission to bypass human approvals.
 

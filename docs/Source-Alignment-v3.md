@@ -1,5 +1,7 @@
 # Numina 3 source alignment
 
+> Historical document, superseded December 24, 2026. Current identity is Numina 5.0.0, runtime 2.0.0-rc27. See [Source-Alignment-v5.md](Source-Alignment-v5.md). The body below is preserved unchanged.
+
 Numina is the existing authority root. The website, Numina OS, native clients, integration kit and Codex plugin use the same production control journal and native treasury. Each architecture layer extends that record.
 
 | Layer | Canonical responsibility | Source |

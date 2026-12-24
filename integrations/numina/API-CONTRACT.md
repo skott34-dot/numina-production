@@ -1,4 +1,4 @@
-# Numina 4.0 integration API contract
+# Numina 5.0 integration API contract (runtime 2.0.0-rc27)
 
 This contract describes the integration target, not evidence of deployed mutation endpoints. All private operations require a server-issued, scoped Bearer token. Public discovery status sends no credentials. A request-specific status call remains authenticated. The initial Site exposes non-sensitive discovery while private capabilities stay disabled.
 
