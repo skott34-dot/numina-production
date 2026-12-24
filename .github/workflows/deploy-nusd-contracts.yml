@@ -1,25 +1,15 @@
 name: Deploy NUSD contracts to NUMINA chain
 
 on:
-  push:
-    branches: [main]
-    paths:
-      # Dependency-pin maintenance alone must not trigger an on-chain deployment.
-      - 'runtime/nusd/scripts/deploy-production.mjs'
-      - 'runtime/nusd/scripts/prepare-post-freeze-journal.mjs'
-      - 'runtime/nusd/scripts/finalize-post-freeze-journal.mjs'
-      - 'runtime/nusd/scripts/rpc-auth.mjs'
-      - 'runtime/nusd/deployment.production.json'
-      - 'runtime/nusd/artifacts/NuminaUSD.json'
-      - 'runtime/nusd/artifacts/NuminaSettlement.json'
-      - 'runtime/nusd/scripts/token-artifact.mjs'
-      - 'runtime/nusd/contracts/**'
-      - 'runtime/nusd/artifacts/**'
-      - 'runtime/nusd/scripts/deploy-production.mjs'
-      - 'runtime/nusd/scripts/validate-deployment.mjs'
-      - 'runtime/nusd/deployment.production.json'
-      - 'runtime/nusd/policies/issuer-policy-1500t-6d.json'
   workflow_dispatch:
+    inputs:
+      confirm_production_execution:
+        description: "Type EXECUTE_NUSD_PRODUCTION_DEPLOYMENT to authorize the production deployment job."
+        required: true
+        type: choice
+        options:
+          - "NO"
+          - "EXECUTE_NUSD_PRODUCTION_DEPLOYMENT"
 
 permissions:
   contents: read
@@ -31,6 +21,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_production_execution == 'EXECUTE_NUSD_PRODUCTION_DEPLOYMENT'
     runs-on: ubuntu-24.04
     environment: production
     timeout-minutes: 20

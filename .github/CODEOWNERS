@@ -1,0 +1,11 @@
+# Default owner for everything in the repository
+* @skott34-dot
+
+# Sensitive paths
+/.github/workflows/ @skott34-dot
+/trading/ @skott34-dot
+/src/ @skott34-dot
+/numina-financial-core/ @skott34-dot
+/numina-smart-contracts/ @skott34-dot
+/releases/ @skott34-dot
+/release-evidence/ @skott34-dot

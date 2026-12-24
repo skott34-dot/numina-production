@@ -1,13 +1,11 @@
 // Numina trading agents readiness gate. Dec 24, 2026.
 // PAPER AND SCANNING ONLY. Default deny live mode. This module contains
 // no order execution path, no network calls, no credential handling.
-// A live order can never be placed here. At most, an exact Samuel
-// approval produces a single-use, expiring, unexecuted intent record
-// for the parent agent to preview and read back. Robinhood perpetual
-// futures are refused. Samuel's Coinbase SHIB perp is never touched:
-// derivative symbols are refused outright.
+// A live order or live intent is refused. A caller-supplied identity string
+// is not authorization; enabling live intents requires a cryptographic owner
+// approval verifier and a separately reviewed execution boundary.
 import { createHash, generateKeyPairSync, sign as edSign, verify as edVerify } from "node:crypto";
-import { PaperTradingAccount, buildLiveOrderIntent } from "./numina-trading-paper.js";
+import { PaperTradingAccount } from "./numina-trading-paper.js";
 
 export const READINESS_DEFAULTS = Object.freeze({
   mode: "paper", // only paper is constructible; live is refused
@@ -111,7 +109,7 @@ export class TradingReadinessGate {
       return reject(`stale data halt: quote age ${age}ms exceeds ${this.config.maxQuoteAgeMs}ms`);
     if (age < -this.config.maxClockSkewMs) return reject(`quote timestamp in future beyond skew: ${age}ms`);
     if (!quote.source) return reject("quote source required for provenance");
-    const inner = this.account.submitPaperOrder({ ...order, priceCents: quote.priceCents });
+    const inner = this.account.submitPaperOrder({ ...order, priceCents: quote.priceCents }, quote.markPrices ?? {});
     const receipt = this.#receipt(inner.type === "paper_fill" ? "paper_fill_gated" : "paper_rejected_gated", {
       idempotencyKey: order.idempotencyKey, symbol: order.symbol, side: order.side,
       quoteAgeMs: age, quoteSource: quote.source, innerReceiptHash: inner.hash,
@@ -121,30 +119,15 @@ export class TradingReadinessGate {
     return receipt;
   }
 
-  // Live path: default deny. Even with exact approval this returns an
-  // unexecuted intent only. Approval must bind every exact term, expire,
-  // and be single use. approval: { approvedBy:"Samuel J. Kott",
-  // approvedAtMs, termsHash } where termsHash = sha256Hex(intent terms).
-  requestLiveIntent(terms, approval) {
-    const refuse = (reason) => this.#receipt("live_intent_refused", { reason, symbol: terms?.symbol ?? null });
-    if (this.killSwitch) return refuse(`kill switch engaged: ${this.killReason}`);
-    let intent;
-    try { intent = buildLiveOrderIntent(terms); } catch (e) { return refuse(e.message); }
-    if (FORBIDDEN.test(terms.symbol)) return refuse("forbidden instrument refused");
-    const termsHash = sha256Hex({ venue: terms.venue, symbol: terms.symbol, side: terms.side,
-      qtyUnits: terms.qtyUnits ?? null, dollarAmountCents: terms.dollarAmountCents ?? null,
-      orderType: terms.orderType, limitPriceCents: terms.limitPriceCents ?? null });
-    if (!approval || approval.approvedBy !== "Samuel J. Kott")
-      return refuse("default deny: exact Samuel approval required per order");
-    if (approval.termsHash !== termsHash)
-      return refuse("approval does not bind these exact terms");
-    const age = this.now() - approval.approvedAtMs;
-    if (!Number.isFinite(age) || age < 0 || age > this.config.approvalTtlMs)
-      return refuse("approval expired or future dated, fresh exact approval required");
-    if (this.usedApprovalHashes.has(termsHash)) return refuse("approval already used, single use only");
-    this.usedApprovalHashes.add(termsHash);
-    const receipt = this.#receipt("live_intent_unexecuted", { termsHash, intent });
-    return { ...receipt, executed: false, requiresPreviewReadBack: true };
+  // Live path: default deny until a cryptographic owner-approval verifier
+  // and an independently reviewed executor are configured.
+  requestLiveIntent(terms, _approval) {
+    // Caller-supplied identity strings are forgeable, not owner authorization.
+    // No cryptographic owner-approval verifier or live executor is configured.
+    return this.#receipt("live_intent_refused", {
+      reason: "live intents disabled: no cryptographically authenticated owner-approval verifier is configured",
+      symbol: terms?.symbol ?? null,
+    });
   }
 
   readinessReport() {
@@ -152,7 +135,7 @@ export class TradingReadinessGate {
       mode: this.config.mode, liveExecutionPath: false, killSwitch: this.killSwitch,
       chain: this.verifyChain(), paperChain: this.account.verifyChain(),
       idempotencyKeysSeen: this.seenIdempotencyKeys.size,
-      approvalsUsed: this.usedApprovalHashes.size,
+      approvalsUsed: 0,
       snapshot: this.account.snapshot(),
     };
   }

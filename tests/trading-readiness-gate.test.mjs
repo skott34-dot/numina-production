@@ -15,6 +15,18 @@ test("paper fill passes gate with signed receipt chain", () => {
   assert.equal(r.type, "paper_fill_gated"); assert.equal(r.liveOrderPlaced, false);
   assert.equal(g.verifyChain().ok, true); assert.equal(g.account.verifyChain().ok, true);
 });
+test("portfolio marks include other held symbols in daily loss checks", () => {
+  const g = gate();
+  const ethOrder = { idempotencyKey: "eth-1", symbol: "ETH-USD", side: "buy", qtyUnits: 990_000_000, dayKey: "2026-12-24" };
+  const ethQuote = { symbol: "ETH-USD", priceCents: 10_000, quotedAtMs: T0, source: "test-mock" };
+  assert.equal(g.submitPaperOrder(ethOrder, ethQuote).type, "paper_fill_gated");
+  assert.equal(g.submitPaperOrder({ ...ethOrder, idempotencyKey: "eth-2" }, ethQuote).type, "paper_fill_gated");
+  const btcQuote = { symbol: "BTC-USD", priceCents: 10_000, quotedAtMs: T0, source: "test-mock", markPrices: { "ETH-USD": 8_000 } };
+  const blocked = g.submitPaperOrder({ idempotencyKey: "btc-after-loss", symbol: "BTC-USD", side: "buy", qtyUnits: 100_000_000, dayKey: "2026-12-24" }, btcQuote);
+  assert.equal(blocked.type, "paper_rejected_gated");
+  assert.match(blocked.innerReason, /daily loss limit/);
+});
+
 test("duplicate idempotency key refused", () => {
   const g = gate(); g.submitPaperOrder(order(), quote());
   assert.match(g.submitPaperOrder(order(), quote()).reason, /duplicate/);
@@ -42,23 +54,15 @@ test("derivatives and SHIB refused", () => {
 });
 test("live intent refused without exact Samuel approval", () => {
   const r = gate().requestLiveIntent({ venue: "coinbase", symbol: "BTC-USD", side: "buy", dollarAmountCents: 500, orderType: "limit", limitPriceCents: 4_700_000 }, null);
-  assert.equal(r.type, "live_intent_refused"); assert.match(r.reason, /default deny/);
+  assert.equal(r.type, "live_intent_refused"); assert.match(r.reason, /live intents disabled/);
 });
-test("live intent with bound approval is unexecuted and single use", () => {
+test("live intent always refused: caller-supplied owner identity is not authenticated", () => {
   const g = gate();
   const terms = { venue: "coinbase", symbol: "BTC-USD", side: "buy", dollarAmountCents: 500, orderType: "limit", limitPriceCents: 4_700_000 };
-  const termsHash = sha256Hex({ ...terms, qtyUnits: null });
-  const approval = { approvedBy: "Samuel J. Kott", approvedAtMs: T0 - 1000, termsHash };
-  const r = g.requestLiveIntent(terms, approval);
-  assert.equal(r.type, "live_intent_unexecuted"); assert.equal(r.executed, false);
-  assert.match(g.requestLiveIntent(terms, approval).reason, /already used/);
-});
-test("approval for different terms refused, expired refused", () => {
-  const g = gate();
-  const terms = { venue: "robinhood", symbol: "ETH-USD", side: "buy", dollarAmountCents: 500, orderType: "market" };
-  assert.match(g.requestLiveIntent(terms, { approvedBy: "Samuel J. Kott", approvedAtMs: T0, termsHash: "nope" }).reason, /does not bind/);
-  const termsHash = sha256Hex({ venue: "robinhood", symbol: "ETH-USD", side: "buy", qtyUnits: null, dollarAmountCents: 500, orderType: "market", limitPriceCents: null });
-  assert.match(g.requestLiveIntent(terms, { approvedBy: "Samuel J. Kott", approvedAtMs: T0 - 999_999, termsHash }).reason, /expired/);
+  const forgedApproval = { approvedBy: "Samuel J. Kott", approvedAtMs: T0, termsHash: sha256Hex(terms) };
+  const r = g.requestLiveIntent(terms, forgedApproval);
+  assert.equal(r.type, "live_intent_refused");
+  assert.match(r.reason, /cryptographically authenticated owner-approval verifier/);
 });
 test("receipt tampering breaks chain and signature", () => {
   const g = gate(); g.submitPaperOrder(order(), quote());

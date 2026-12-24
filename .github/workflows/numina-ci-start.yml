@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "${{ github.repository }}" == "Numina-Enterprise/numina-production" ]]
+          [[ "${{ github.repository }}" == "skott34-dot/numina-production" ]]
           [[ "${{ github.repository_id }}" == "1367647143" ]]
           [[ "$(git rev-parse HEAD)" == "${{ github.sha }}" ]]
           node --version
@@ -44,5 +44,11 @@ jobs:
           npm ci --prefix runtime/nusd/development --ignore-scripts --no-audit --no-fund
       - name: Build release artifacts
         run: npm run build
+      - name: Run complete Node test suite
+        run: npm test
+      - name: Run treasury test suite
+        run: npm run test:treasury
       - name: Verify exact distribution artifact pins
         run: node scripts/sync-application-release-pin.mjs
+      - name: Verify signed release evidence
+        run: npm run release:verify
