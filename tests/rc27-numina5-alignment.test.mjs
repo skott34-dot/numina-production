@@ -15,4 +15,8 @@ test('current identity is Numina 5 on RC27',()=>{
  for(const f of ['public/app.html','public/app.webmanifest','public/core.html','public/integrations.html']){
   assert.doesNotMatch(read(f),/Numina OS 4|Numina 4 (?:·|runtime|and the rc27)/,f);
  }
+ for(const f of ['public/final-manifest.json','docs/NUMINA-FINAL-MANIFEST.json','public/final-build.json','docs/NUMINA-FINAL-BUILD.json']){
+  assert.doesNotMatch(read(f),/LIVE_RC26_RUNTIME/,f);
+  assert.match(read(f),/LIVE_RC27_RUNTIME/,f);
+ }
 });

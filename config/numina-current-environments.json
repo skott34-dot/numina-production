@@ -48,7 +48,7 @@
   "contentHashSemantics": "IMMUTABLE_RELEASE_REFERENCE",
   "currentContentHashes": {
     "finalBuildSha256": "854aebbb419aef8b52aa09467b91ad3f4ac2932ccaccb1649f87878363f9aa8c",
-    "finalManifestSha256": "89fc81e3284b59afa0cd862a8bd771015d43265ed738ac569eace181c6406610"
+    "finalManifestSha256": "e1b18def4be85dfab368ad6563a027e6e57dd828947f5e3aed6b82dfdc54f68b"
   },
   "immutableReleaseHashes": {
     "finalBuildSha256": "996f0ce7cc8cc5809969c6aaf5188d5c3a9a6332dbe5fd231cca974152a115fa",
