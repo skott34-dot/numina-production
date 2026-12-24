@@ -20,9 +20,6 @@ console.log('Bank Provider:                 ', activeConfig.bank.provider);
 console.log('Bank API Endpoint:             ', activeConfig.bank.endpoint);
 console.log('Bank Client Cert Secret Ref:   ', activeConfig.bank.clientCertRef);
 console.log('Bank Private Key Secret Ref:   ', activeConfig.bank.privateKeyRef);
-console.log('Stripe Account ID:             ', activeConfig.stripe.accountId);
-console.log('Stripe Environment:            ', activeConfig.stripe.environment);
-console.log('Stripe Webhook Endpoint:       ', activeConfig.stripe.webhookEndpoint);
 console.log('Settlement Submissions Allowed:', activeConfig.settlement.allowSettlementSubmission ? 'ENABLED (UNSAFE)' : 'DISABLED (SAFE)');
 console.log('NCUA Submissions Allowed:      ', activeConfig.ncua.submissionEnabled ? 'ENABLED (UNSAFE)' : 'DISABLED (SAFE)');
 

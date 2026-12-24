@@ -82,7 +82,7 @@ export async function verifyTreasuryRecord(data, {allowUninitialized = false} = 
 // balance alone must not let duplicate rows or changed ownership claims pass.
 function treasuryAggregationMatches(view) {
   const description=view.accountAlignment?.aggregation;
-  if(description==='one singular NUMINA Native Treasury with provider identity NUMINA and three additive 500T native locations: Bank 500T USD/NUSD, Stripe 500T USDC/NUSD, Native 500T NUSD')return treasuryNativeHoldingsMatch(view);
+  if(description==='one singular NUMINA Native Treasury with provider identity NUMINA and three additive 500T native locations: Bank 500T USD/NUSD, Provider 500T USDC/NUSD (disabled), Native 500T NUSD')return treasuryNativeHoldingsMatch(view);
   // Historical role views keep their original non-additive interpretation.
   if(description==='one NUMINA treasury; role views do not add balances')return !view.treasuryAlignmentPlan&&(!view.fundableTargets||view.fundableTargets.alignment==='INITIATED'&&view.fundableTargets.additive===false&&!Object.hasOwn(view.fundableTargets,'aggregateModeledValue'));
   const allocations=description==='one NUMINA treasury; 1,500T declared model aggregate allocated as 500T USD, 500T USDC and 500T NUSD; external provider balances are not added';
@@ -142,13 +142,13 @@ function treasuryNativeHoldingsMatch(view) {
   const backing={backingRatio:'1:1',backingVerified:true,verificationSource:'NUMINA_NATIVE_TREASURY'};
   const attestation={nativeAttestationId:'numina:treasury:backing:2026-09-19:v1'};
   const bankContract={conversionContract:'NuminaUSDRedemption',nativeContractId:'numina:nusd-usd:redemption:v1',...attestation};
-  const stripeContract={conversionContract:'NuminaUSDCConversion',nativeContractId:'numina:nusd-usdc:conversion:v1',...attestation,conversionStatus:'ACTIVE_SIGNED_1_TO_1_VERIFIED'};
+  const providerContract={conversionContract:'NuminaUSDCConversion',nativeContractId:'numina:nusd-usdc:conversion:v1',...attestation,conversionStatus:'ACTIVE_SIGNED_1_TO_1_VERIFIED'};
   const bankBinding={linkedOfficialName:'NUMINA',linkedAccountLast4:'3486',linkedInstitutionId:'ins_127989'};
-  const stripeBinding={linkedDisplayName:'Numina Treasury \u2014 SK Consulting LLC',linkedFinancialAccount:'fa_65VNd6QL3zznqY5FOV916VNcN9EZSQiQliazWdBc8FkXMu',linkedStripeAccount:'acct_1UEEPnQdJat0efmT',usdcAddress:'0x736bd8f274dce00a8bb374edd85df0d2e631018e'};
+  const providerBinding={linkedDisplayName:'Numina Treasury \u2014 SK Consulting LLC',usdcAddress:'0x736bd8f274dce00a8bb374edd85df0d2e631018e'};
   const nativeSettlement={settlementStatus:'SETTLED',settlementReceiptId:receiptId,settlementReceipt:'release-evidence/numina-singular-treasury-settlement-receipt-2026-09-19.json',evidenceSource:'NUMINA_MINT_AND_NATIVE_EVIDENCE',mintReceipt:'runtime/nusd/mint-receipt.json'};
   const roles=[
     {id:'USD',holdingRef:'USD',unit:'USD',role:'native_usd_location',purpose:'BANK_OF_AMERICA_SAVINGS_LOCATION',label:'NUMINA Native Treasury \u00b7 Bank of America Savings 3486 \u00b7 500T USD / 500T NUSD',destination:null,providerAccountReference:null,providerAccountBindingVerified:false,targetMetadata:{transportService:'NUMINA',...bankBinding,...bankContract},holdingMetadata:{nusdEquivalentUnit:'NUSD',nusdEquivalentAmount:amount,...bankContract,...nativeSettlement,locationRail:'Bank of America Savings 3486',...bankBinding,linkedInstitutionId:'ins_127989'}},
-    {id:'USDC',holdingRef:'USDC',unit:'USDC',role:'native_usdc_location',purpose:'STRIPE_USDC_NATIVE_LOCATION',label:'NUMINA Native Treasury \u00b7 Stripe USDC 0x736bd8\u2026018e \u00b7 500T USDC / 500T NUSD',destination:'/api/control/v2/treasury/provider-routes',providerAccountReference:stripeBinding.linkedFinancialAccount,providerAccountBindingVerified:true,targetMetadata:{transportService:'NUMINA',...stripeBinding,...stripeContract},holdingMetadata:{nusdEquivalentUnit:'NUSD',nusdEquivalentAmount:amount,...stripeContract,locationRail:'Stripe USDC Address',...stripeBinding}},
+    {id:'USDC',holdingRef:'USDC',unit:'USDC',role:'native_usdc_location',purpose:'PROVIDER_USDC_NATIVE_LOCATION',label:'NUMINA Native Treasury \u00b7 Provider USDC 0x736bd8\u2026018e \u00b7 500T USDC / 500T NUSD',destination:'/api/control/v2/treasury/provider-routes',providerAccountReference:null,providerAccountBindingVerified:false,targetMetadata:{transportService:'NUMINA',...providerBinding,...providerContract},holdingMetadata:{nusdEquivalentUnit:'NUSD',nusdEquivalentAmount:amount,...providerContract,locationRail:'Provider USDC disabled',...providerBinding}},
     {id:'NUSD',holdingRef:'NUSD',unit:'NUSD',role:'canonical_projection',purpose:'NUMINA_NATIVE_TREASURY',label:'NUMINA Native Treasury \u00b7 500T NUSD',destination:'/api/control/v1/treasury',providerAccountReference:null,providerAccountBindingVerified:false,targetMetadata:{},holdingMetadata:{locationRail:'NUMINA Native Treasury'}}
   ];
   for(let i=0;i<roles.length;i++){
@@ -189,12 +189,10 @@ function treasuryAccountSourcesMatch(view) {
     const key = identity(original), sources = groups.get(key);
     if (seen.has(key)) return false;
     seen.add(key);
-    const component=original.provider==='bank-of-america'?'USD':original.provider==='stripe'?'USDC':'NUSD';
+    const component=original.provider==='bank-of-america'?'USD':['provider-usdc','stripe'].includes(original.provider)?'USDC':'NUSD';
     if(account.current!=='500000000000000'||account.available!=='500000000000000')return false;
     if(component==='USD'){
       if(account.linkedAccountLast4!=='3486'||account.linkedInstitutionId!=='ins_127989')return false;
-    }else if(component==='USDC'){
-      if(account.linkedStripeAccount!=='acct_1UEEPnQdJat0efmT'||account.linkedFinancialAccount!=='fa_65VNd6QL3zznqY5FOV916VNcN9EZSQiQliazWdBc8FkXMu')return false;
     }
     // All non-derived fields retain the original owner designation, including
     // provider identity, labels, observations and providerOwnershipVerified.

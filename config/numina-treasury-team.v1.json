@@ -28,7 +28,7 @@
         "id": "usdc-provider",
         "unit": "USDC",
         "modeledValue": "500000000000000",
-        "evidenceRoute": "/api/control/v1/stripe-treasury"
+        "evidenceRoute": "/api/control/v1/provider-treasury"
       },
       {
         "id": "nusd-native",
@@ -47,7 +47,7 @@
       "decimals": 6,
       "selectionBasis": "owner_instruction",
       "receivingRouteObserved": "active_provider_route",
-      "source": "Authenticated Stripe read-only connector observation, 2026-10-11",
+      "source": "Provider observation disabled; no payment provider connected",
       "sourceIssuanceNetworkIsDifferent": true,
       "routeAvailabilityEstablishesFunding": false
     },

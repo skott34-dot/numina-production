@@ -12,13 +12,13 @@ import {verifyAudit} from './audit.mjs';
 import {encryptJson, decryptJson} from './crypto-store.mjs';
 import {monitor} from './aml.mjs';
 import {buildPacket} from './packet.mjs';
-import {scanText, sourceAgeDays, STRIPE_SOURCE} from './merchant-rules.mjs';
+import {scanText, sourceAgeDays, MERCHANT_POLICY} from './merchant-rules.mjs';
 import {WatchmanClient, screenWithWatchman} from './watchman.mjs';
 import {FAKE_LISTS, FAKE_MANIFEST, fakeBusiness, fakePayments, fakeKycMap, EXPECTED_RULES} from './synthetic.mjs';
 import {loadConfig, MODULE_ROOT, REPO_ROOT} from './util.mjs';
 import {checkComposeFiles, checkChecklistAndMapping, COMPOSE_FILES} from './configs.mjs';
 
-const NUMINA_OFFERING = 'Numina Labs (SK Consulting LLC) offers AI and software consulting engagements: a $1,500 diagnostic and an optional $7,500 implementation engagement, paid by card through Stripe Checkout.';
+const NUMINA_OFFERING = 'Numina Labs (SK Consulting LLC) offers AI and software consulting engagements: a $1,500 diagnostic and an optional $7,500 implementation engagement, paid by card.';
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -82,26 +82,26 @@ export async function selfCheck({log = () => {}, probeWatchman = true, repoRoot 
     return 'clean';
   });
 
-  await check('merchant rules (Stripe prohibited/restricted) source and Numina offering', () => {
+  await check('merchant rules (provider-neutral policy) source and Numina offering', () => {
     const age = sourceAgeDays();
-    assert(age <= STRIPE_SOURCE.maxAgeDays, `Stripe list snapshot is ${age} days old; re-check ${STRIPE_SOURCE.url}`);
+    assert(age <= MERCHANT_POLICY.maxAgeDays, `merchant policy is ${age} days old; re-check ${MERCHANT_POLICY.name}`);
     const f = scanText(NUMINA_OFFERING);
     assert(!f.some((x) => x.level === 'P'), `offering matches prohibited categories: ${f.map((x) => x.category)}`);
     assert(scanText('We run an initial coin offering').some((x) => x.level === 'P'), 'scanner failed to flag a prohibited category');
-    return `source last updated ${STRIPE_SOURCE.lastUpdated} (${age} days)`;
+    return `source last updated ${MERCHANT_POLICY.lastUpdated} (${age} days)`;
   });
 
-  await check('KYC/AML checklist cites FFIEC / OFAC / Stripe sources with dates', () => {
+  await check('KYC/AML checklist cites FFIEC / OFAC / merchant-policy sources with dates', () => {
     const cl = JSON.parse(readFileSync(join(MODULE_ROOT, 'checklist.json'), 'utf8'));
     const areas = new Set(cl.items.map((i) => i.area));
     for (const a of ['CIP', 'CDD', 'OFAC', 'SAR', 'Red flags', 'Merchant']) assert(areas.has(a), `checklist missing area ${a}`);
     for (const i of cl.items) {
       const src = cl.sources[i.source];
-      assert(src && /^https:\/\/(bsaaml\.ffiec\.gov|ofac\.treasury\.gov|sanctionslistservice\.ofac\.treas\.gov|stripe\.com)\//.test(src.url), `${i.id}: missing/unknown source`);
+      assert(src && (src.url === undefined || /^https:\/\/(bsaaml\.ffiec\.gov|ofac\.treasury\.gov|sanctionslistservice\.ofac\.treas\.gov)\//.test(src.url)), `${i.id}: missing/unknown source`);
       assert(/^\d{4}-\d{2}-\d{2}$/.test(src.fetched), `${i.id}: source fetch date missing`);
       assert(['automated', 'manual'].includes(i.control) && i.check, `${i.id}: control/check missing`);
     }
-    assert(cl.sources.stripe_restricted.sourceDate === STRIPE_SOURCE.lastUpdated, 'checklist Stripe date differs from merchant-rules');
+    assert(cl.sources.merchant_policy.sourceDate === MERCHANT_POLICY.lastUpdated, 'checklist merchant-policy date differs from merchant-rules');
     return `${cl.items.length} items (${cl.items.filter((i) => i.control === 'automated').length} automated, ${cl.items.filter((i) => i.control === 'manual').length} manual)`;
   });
 

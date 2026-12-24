@@ -3,7 +3,7 @@ import {NUMINA,NUMINA_MANIFEST_SCHEMA,NUMINA_DELIVERY_SURFACES,NUMINA_PROVIDER_V
 import {NUMINA_TREASURY_INITIAL_BALANCE} from './native-treasury-model.js';
 import {createNuminaTreasury} from './native-treasury.js';
 import {treasuryDocumentHttp} from './treasury-documents.js';
-import {readStripeTreasury} from './stripe-treasury.js';
+import {readProviderTreasury,PROVIDER_TREASURY_ROUTE} from './provider-treasury.js';
 import {CONTROL_VERSION,CONTROL_ADAPTER,stable,controlHash,controlError} from './control.js';
 import {clientSuppliedIdentityAccepted} from './client-identity.js';
 import {readControl,bootstrapControl,controlManifestView,commitControl} from './control-store.js';
@@ -189,10 +189,10 @@ export async function controlHttp(req,env){
       if(req.method==='GET')return controlResponse({policy:WALLET_EXECUTION_POLICY,submissionAllowed:walletExecutionAuthorized(),record:await readWalletDeploymentIntent(env.DB,actor)});
       return controlResponse(await writeWalletDeploymentIntent(env.DB,actor,await controlBody(req)));
     }
-    if(path==='/api/control/v1/stripe-treasury'){
+    if(path===PROVIDER_TREASURY_ROUTE){
       if(actor!==current.manifest.root)controlError('OWNER_VIEW_REQUIRED',403);
       if(req.method!=='GET')return controlResponse({error:'METHOD_NOT_ALLOWED'},405);
-      return controlResponse(await readStripeTreasury(env));
+      return controlResponse(await readProviderTreasury(env));
     }
     if(path==='/api/control/v1/treasury-documents'||path.startsWith('/api/control/v1/treasury-documents/')){
       if(actor!==current.manifest.root)controlError('OWNER_VIEW_REQUIRED',403);

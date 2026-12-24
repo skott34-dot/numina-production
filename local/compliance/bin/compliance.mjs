@@ -13,7 +13,7 @@ import {buildPacket, markdownToHtml} from '../lib/packet.mjs';
 import {verifyAudit} from '../lib/audit.mjs';
 import {generateKey} from '../lib/crypto-store.mjs';
 import {paymentsFromCsv} from '../lib/aml.mjs';
-import {scanText, STRIPE_SOURCE} from '../lib/merchant-rules.mjs';
+import {scanText, MERCHANT_POLICY} from '../lib/merchant-rules.mjs';
 import {loadConfig, dataDir, ensureDir} from '../lib/util.mjs';
 import {renderChecklist} from '../lib/checklist.mjs';
 
@@ -49,8 +49,8 @@ const HELP = `Numina Labs local compliance (screening aid, not legal advice)
   signoff --case ID --key ed25519.pem [--decision approve|reject|clear] [--confirm ID] [--passphrase-env VAR]
   packet --case ID [--html] [--out FILE] [--redact]
   verify [--case ID]                       verify the audit chain and sign-offs
-  merchant-scan --path FILE_OR_DIR         scan offering text for Stripe prohibited/restricted categories
-  checklist [--out FILE]                   render checklist.json (FFIEC / OFAC / Stripe citations) as Markdown`;
+  merchant-scan --path FILE_OR_DIR         scan offering text for merchant-policy prohibited/restricted categories
+  checklist [--out FILE]                   render checklist.json (FFIEC / OFAC / merchant-policy citations) as Markdown`;
 
 export async function main(argv = process.argv.slice(2)) {
   const {pos, flags} = parseArgs(argv);
@@ -140,7 +140,7 @@ export async function main(argv = process.argv.slice(2)) {
       const p = resolve(need(flags, 'path'));
       const files = statSync(p).isDirectory() ? readdirSync(p, {recursive: true}).map((f) => join(p, String(f))).filter((f) => ['.html', '.md', '.txt', '.json'].includes(extname(f)) && statSync(f).isFile()) : [p];
       const findings = files.flatMap((f) => scanText(readFileSync(f, 'utf8').replace(/<[^>]+>/g, ' '), {source: f}));
-      print({source: STRIPE_SOURCE, files: files.length, findings});
+      print({source: MERCHANT_POLICY, files: files.length, findings});
       return findings.some((f) => f.level === 'P') ? 3 : 0;
     }
     case 'checklist': {

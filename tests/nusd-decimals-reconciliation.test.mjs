@@ -89,11 +89,11 @@ test('every treasury ledger amount expands to base units, decimals, token addres
   assert.throws(()=>treasuryAmount('9'.repeat(78),'NUSD'));
   const projection={...NUMINA_TREASURY_MODEL,balance:'500000000000000',last_event_id:'e3',transaction_requests:[
     {id:'e1',kind:'mint_request',status:'PREPARED',destination_reference:'0xabc',amount:'1500000000000000',unit:'NUSD',network_reference:'numina',submission_performed:false,receipt:null},
-    {id:'e2',kind:'usdc_deposit_request',status:'PREPARED',destination_reference:'stripe',amount:'7',unit:'USDC',submission_performed:false,receipt:null},
+    {id:'e2',kind:'usdc_deposit_request',status:'PREPARED',destination_reference:'provider-usdc',amount:'7',unit:'USDC',submission_performed:false,receipt:null},
     {id:'e3',kind:'bank_transaction_request',status:'PREPARED',destination_reference:'bank',amount_minor:'250',currency:'USD',submission_performed:false,receipt:null},
     {id:'e4',kind:'aggregate_settlement',aggregate_amount:'1500000000000000',unit:'NUSD',components:[
       {id:'bank-usd',amount_nusd:'500000000000000',settled_amount:'500000000000000',settled_unit:'USD'},
-      {id:'stripe-usdc',amount_nusd:'500000000000000',settled_amount:'500000000000000',settled_unit:'USDC'},
+      {id:'provider-usdc',amount_nusd:'500000000000000',settled_amount:'500000000000000',settled_unit:'USDC'},
       {id:'native-retained',amount_nusd:'500000000000000',settled_amount:'500000000000000',settled_unit:'NUSD'}]}
   ]};
   const before=JSON.stringify(projection);

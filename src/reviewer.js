@@ -23,7 +23,7 @@ async function reviewBody(req){
 export async function reviewerContext(req,env,now=Math.floor(Date.now()/1000)){
  const token=reviewCookie(req);if(!token)return null;
  if(!await reviewValid(req,env,token,now))return {error:reviewResponse({error:'REVIEW_SIGN_IN_REQUIRED'},401)};
- const headers=new Headers(req.headers);headers.delete('authorization');headers.delete('stripe-signature');headers.set('oai-authenticated-user-id',REVIEW_SUBJECT);headers.set('oai-authenticated-user-email',REVIEW_EMAIL);
+ const headers=new Headers(req.headers);headers.delete('authorization');headers.set('oai-authenticated-user-id',REVIEW_SUBJECT);headers.set('oai-authenticated-user-email',REVIEW_EMAIL);
  // A verified reviewer is an ordinary customer in the existing production data
  // store. Existing ownership checks apply; the principal never becomes owner.
  // Worker bindings may be inherited by the request-scoped environment. Spreading

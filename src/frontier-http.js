@@ -9,12 +9,12 @@ import {NUMINA_LAYERS} from '../public/architecture-layers.js';
 import {NUMINA_TREASURY_CURRENT_POLICY} from './treasury-policy.js';
 import {alignTreasuryAccounts} from './treasury-alignment.js';
 import {readTreasuryEvidence,TREASURY_EVIDENCE_ROUTE} from './treasury-evidence.js';
-import {readStripeProviderRoutes,TREASURY_PROVIDER_ROUTES,NUSD_PROVIDER_ROUTING} from './stripe-treasury.js';
+import {readProviderRoutes,TREASURY_PROVIDER_ROUTES,NUSD_PROVIDER_ROUTING} from './provider-treasury.js';
 import {MCP_PROTECTED_RESOURCE_PATHS,MCP_RESOURCE_PATH,mcpMetadataResponse,resolveMcpActor} from './mcp-resource-auth.js';
 
 const frontierRoutes={principals:'principal',policies:'policy',requests:'request',approvals:'approval',prepare:'prepare',execute:'execute',revoke:'revoke','treasury/accounts':'account','treasury/consolidate':'consolidate','treasury/policy':'treasury_policy','treasury/funding':'funding_plan','treasury/funding-declaration':'funding_declaration'};
 const frontierToolNames={numina_request:'requests',numina_prepare:'prepare',numina_execute:'execute'};
-const frontierTools=[{name:'numina_provider_routes',description:'Read current owner-only Stripe crypto destination observations. No NUSD token acceptance, funding or settlement is established.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:true}},{name:'numina_treasury_evidence',description:'Owner-only signed snapshot of native treasury proof, fresh Stripe observation and supporting document references. No bank funding or money movement is established.',inputSchema:{type:'object',properties:{},additionalProperties:false}},{name:'numina_policy_decision',description:'Read a current policy decision for your registered request. This does not execute it.',inputSchema:{type:'object',properties:{requestId:{type:'string'}},required:['requestId'],additionalProperties:false}},...Object.keys(frontierToolNames).map(name=>({name,description:name==='numina_execute'?'Commit a permitted internal record through the canonical journal. External execution is unavailable.':name==='numina_prepare'?'Prepare a provider handoff; no external submission.':'Register a request under existing delegated authority and a server policy.',inputSchema:{type:'object',properties:{id:{type:'string'},expectedRevision:{type:'integer'},data:{type:'object'}},required:['id','expectedRevision','data'],additionalProperties:false}}))];
+const frontierTools=[{name:'numina_provider_routes',description:'Read current owner-only provider crypto destination observations (disabled; no provider connected). No NUSD token acceptance, funding or settlement is established.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:true}},{name:'numina_treasury_evidence',description:'Owner-only signed snapshot of native treasury proof, provider observation status and supporting document references. No bank funding or money movement is established.',inputSchema:{type:'object',properties:{},additionalProperties:false}},{name:'numina_policy_decision',description:'Read a current policy decision for your registered request. This does not execute it.',inputSchema:{type:'object',properties:{requestId:{type:'string'}},required:['requestId'],additionalProperties:false}},...Object.keys(frontierToolNames).map(name=>({name,description:name==='numina_execute'?'Commit a permitted internal record through the canonical journal. External execution is unavailable.':name==='numina_prepare'?'Prepare a provider handoff; no external submission.':'Register a request under existing delegated authority and a server policy.',inputSchema:{type:'object',properties:{id:{type:'string'},expectedRevision:{type:'integer'},data:{type:'object'}},required:['id','expectedRevision','data'],additionalProperties:false}}))];
 function frontierResponse(value,status=200){return new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'private, no-store','Vary':'Authorization, Cookie'}});}
 async function frontierPublicHead(){
   const projection={schema:'numina.public-head.v2',root:'NUMINA',manifest:'NUMINA',identity:'NUMINA',authority:'NUMINA',source:'NUMINA',evidence:'NUMINA',provider:'NUMINA',finalized:true,applicationVersion:FRONTIER_VERSION,finalBuild:'/final-build.json',readiness:'/v1/frontier/readiness',architecture:'/api/control/v2/architecture',blockchainConnection:'/v2/network/status',blockchainAnchorVerified:false,revision:null,eventCount:null,journalContinuity:null,scope:'NUMINA finalized singular build projection'};
@@ -60,7 +60,7 @@ async function frontierMutate(route,body,actor,env){
   return {...result,receipt:await frontierReceipt(env.DB,body.id,actor,env)};
 }
 async function frontierCall(name,args,actor,env){
-  if(name==='numina_provider_routes'){frontierExact(args,[]);const row=await readControl(env.DB);frontierAssert(actor===row.manifest.root,'OWNER_REQUIRED',403);return readStripeProviderRoutes(env);}
+  if(name==='numina_provider_routes'){frontierExact(args,[]);const row=await readControl(env.DB);frontierAssert(actor===row.manifest.root,'OWNER_REQUIRED',403);return readProviderRoutes(env);}
   if(name==='numina_treasury_evidence'){frontierExact(args,[]);return readTreasuryEvidence(env,actor);}
   if(name==='numina_policy_decision'){frontierExact(args,['requestId']);const row=await readControl(env.DB);return frontierDecision(row.manifest,frontierRequest(row.manifest,args.requestId,actor),Math.floor(Date.now()/1000));}
   frontierAssert(Object.hasOwn(frontierToolNames,name),'UNKNOWN_TOOL',400);return frontierMutate(frontierToolNames[name],args,actor,env);
@@ -173,7 +173,7 @@ export async function frontierHttp(req,env){
       frontierAssert(actor===row.manifest.root,'OWNER_REQUIRED',403);
       if(req.method!=='GET')return frontierResponse({error:'METHOD_NOT_ALLOWED'},405);
       frontierAssert(new URL(req.url).search==='','UNEXPECTED_PROVIDER_ROUTE_PARAMETERS',400);
-      return frontierResponse(await readStripeProviderRoutes(env));
+      return frontierResponse(await readProviderRoutes(env));
     }
     if(route==='treasury/accounts'&&req.method==='GET'){
       frontierAssert(actor===row.manifest.root,'OWNER_REQUIRED',403);

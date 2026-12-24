@@ -16,7 +16,7 @@ Reviewed source commit: `0c6a1061953b6e813bcb3a2e29cc1976a6abf222` in `skott34-d
 - `runtime/nusd/contracts/NuminaUSDRedemption.sol`: `7adb0e715244ddee21de14fb5fc853792bad1cc3`. Historical: the current redemption source has since changed to 18-decimal NUSD (`NUSD_UNITS_PER_USD_CENT = 1e16`, `decimals() == 18`); the reviewed bytes are not the current source.
 - `runtime/nusd/deployment-receipt.json`: `81307af071cfec391f1694696dd2371d991906e5`. This historical record describes the NUSD token and `NuminaSettlement`; it does not contain separate deployment receipts for the conversion and redemption contracts. It records `externallyBackedClaim: false` and no bank or provider settlement receipt.
 
-No live RPC state, conversion-vault inventory, bank reserve balance, bridge, signing authority or payment-provider execution was independently verified in this source review. No contract test suite was executed by this documentation update; only documentation arithmetic was checked. No contract, mint, burn, conversion, redemption, bank deposit or Stripe deposit was executed. Deployment and funding must be established from their own evidence before activating a financial operation.
+No live RPC state, conversion-vault inventory, bank reserve balance, bridge, signing authority or payment-provider execution was independently verified in this source review. No contract test suite was executed by this documentation update; only documentation arithmetic was checked. No contract, mint, burn, conversion, redemption, bank deposit or provider deposit was executed. No payment provider is currently configured. Deployment and funding must be established from their own evidence before activating a financial operation.
 
 ## NUSD ↔ USDC: fixed-price token inventory
 
@@ -27,7 +27,7 @@ The output token must already be present in the vault. A native journal valuatio
 Calls:
 
 - `quote(nusdToUsdc, inputAmount)` returns output-token base units. USDC -> NUSD multiplies by 1e12. NUSD -> USDC divides by 1e12 and rejects any amount that is not an exact multiple of 1e12 NUSD base units, so there is no rounding. Zero input is rejected. This arithmetic read reserves no liquidity and is not a binding live quote.
-- `convert(operationId, nusdToUsdc, inputAmount, recipient)` exchanges both tokens atomically; `inputAmount` uses the input token's base units. `true` selects NUSD → USDC; `false` selects USDC → NUSD. Caller eligibility and token allowance are required. The recipient is explicit; no Stripe address is inferred.
+- `convert(operationId, nusdToUsdc, inputAmount, recipient)` exchanges both tokens atomically; `inputAmount` uses the input token's base units. `true` selects NUSD → USDC; `false` selects USDC → NUSD. Caller eligibility and token allowance are required. The recipient is explicit; no provider address is inferred.
 - `addLiquidity(isUsdc, amount)` deposits existing inventory from an authorized liquidity manager. Only the exact received amount is accepted.
 - `removeLiquidity(isUsdc, amount, recipient)` lets the liquidity manager withdraw inventory **only while conversion is paused**. Such withdrawals reduce available redemption capacity. The vault does not guarantee backing for NUSD held outside it or maintain asynchronous withdrawal promises.
 
@@ -35,9 +35,9 @@ An exact repeat of a caller's operation ID returns the original conversion witho
 
 The contract starts paused. A delayed-transfer administrator manages roles and unpauses; a distinct pauser stops conversion; a distinct liquidity manager supplies/removes inventory. A `PARTICIPANT_ROLE` allowlist gates conversions. Address separation does not prove independent human custody. No keys, provider credentials or addresses from an existing wallet assignment are automatically granted roles by compiling or publishing this source.
 
-### Stripe destination
+### Provider destination (disabled)
 
-An eventual USDC deposit must use an asset and network supported by that Stripe destination. Retrieve the financial account's active receiving routes from Stripe and bind the exact asset, network and address; this document does not select a network or authorize a transfer. A NUSD token on Numina chain 962421430 cannot be sent to that USDC destination as if it were USDC. These contracts contain no cross-chain bridge, and this release does not establish canonical USDC availability on the Numina chain. Any chain migration or verified bridging integration is a separate workstream.
+No payment provider is currently configured and the Provider USDC location is disabled. An eventual USDC deposit, if a provider is approved in future, must use an asset and network supported by that provider destination and bind the exact asset, network and address from that provider's active receiving routes; this document does not select a network or authorize a transfer. A NUSD token on Numina chain 962421430 cannot be sent to that USDC destination as if it were USDC. These contracts contain no cross-chain bridge, and this release does not establish canonical USDC availability on the Numina chain. Any chain migration or verified bridging integration is a separate workstream.
 
 ## NUSD → USD: escrow and bank outcome tracking
 
@@ -80,7 +80,7 @@ Tests execute locally with synthetic accounts, a test reserve token and an in-pr
 
 Before activation, independently review the custom contracts, identify and verify both deployed token contracts and their chain, configure reviewed roles/delays and custody, verify source/bytecode and receipts, fund actual output liquidity, implement and test the bank adapter and attestation service, verify destination ownership/asset acceptance, resolve issuer and holder terms, and publish actual addresses and deployment evidence. Keep conversion and external-deposit flags disabled until those facts are established. Publication of this software alone does not satisfy them.
 
-References: [OpenZeppelin token safety utilities](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20), [OpenZeppelin access control](https://docs.openzeppelin.com/contracts/5.x/api/access), [Circle USDC contract addresses](https://developers.circle.com/stablecoins/usdc-contract-addresses), [Stripe funding requirements](https://docs.stripe.com/treasury/add-funds).
+References: [OpenZeppelin token safety utilities](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20), [OpenZeppelin access control](https://docs.openzeppelin.com/contracts/5.x/api/access), [Circle USDC contract addresses](https://developers.circle.com/stablecoins/usdc-contract-addresses).
 
 ## Operational Invariants & Canonical Binding
 - Canonical Origin: https://www.numinalabs.xyz

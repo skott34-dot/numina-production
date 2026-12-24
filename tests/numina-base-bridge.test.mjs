@@ -10,7 +10,7 @@ const escrow=JSON.parse(read('artifacts/NuminaBaseBridgeEscrow.json'));
 const vault=JSON.parse(read('artifacts/NuminaBaseUSDCVault.json'));
 const sent=async p=>(await p).wait();
 const NUSD=10n**18n,USDC=10n**6n;
-const STRIPE='0x736BD8F274DCE00a8bB374EDd85DF0d2e631018e';
+const PROVIDER_USDC_RECIPIENT='0x736BD8F274DCE00a8bB374EDd85DF0d2e631018e';
 const BASE_USDC='0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 
 const mock=compileSource('MockToken.sol',`// SPDX-License-Identifier: UNLICENSED
@@ -36,15 +36,15 @@ test('Numina escrow maps 18-decimal NUSD to 6-decimal USDC exactly and prevents 
  await sent(bridge.unpause());
  await sent(nusd.connect(s[4]).approve(await bridge.getAddress(),2_000_000n*NUSD));
  assert.equal(await bridge.quoteUsdc(1_500_000n*NUSD),1_500_000n*USDC);
- await sent(bridge.connect(s[4]).lock(id('deposit-1'),1_500_000n*NUSD,STRIPE));
+ await sent(bridge.connect(s[4]).lock(id('deposit-1'),1_500_000n*NUSD,PROVIDER_USDC_RECIPIENT));
  const d=await bridge.deposits(id('deposit-1'));
  assert.equal(d.usdcAmount,1_500_000n*USDC);
  assert.equal(d.status,1n);
  assert.equal(await nusd.balanceOf(await bridge.getAddress()),1_500_000n*NUSD);
- await assert.rejects(bridge.connect(s[4]).lock.staticCall(id('deposit-1'),1_400_000n*NUSD,STRIPE));
+ await assert.rejects(bridge.connect(s[4]).lock.staticCall(id('deposit-1'),1_400_000n*NUSD,PROVIDER_USDC_RECIPIENT));
 });
 
-test('Base vault pins chain 8453, native USDC and Stripe recipient and releases pre-funded USDC idempotently',async t=>{
+test('Base vault pins chain 8453, native USDC and provider USDC recipient and releases pre-funded USDC idempotently',async t=>{
  const engine=ganache.provider({logging:{quiet:true},chain:{chainId:8453,hardfork:'london'},wallet:{deterministic:true,totalAccounts:6}});
  t.after(()=>engine.disconnect());
  const provider=new BrowserProvider(engine,undefined,{cacheTimeout:-1});
@@ -61,7 +61,7 @@ test('Base vault pins chain 8453, native USDC and Stripe recipient and releases 
  await sent(v.unpause());
  const source=id('numina-lock-tx');
  await sent(v.connect(s[1]).release(id('deposit-1'),source,1_500_000n*USDC));
- assert.equal(await usdc.balanceOf(STRIPE),1_500_000n*USDC);
+ assert.equal(await usdc.balanceOf(PROVIDER_USDC_RECIPIENT),1_500_000n*USDC);
  const retry=await sent(v.connect(s[1]).release(id('deposit-1'),source,1_500_000n*USDC));
  assert.equal(retry.logs.length,0);
  await assert.rejects(v.connect(s[1]).release.staticCall(id('deposit-1'),id('changed'),1_500_000n*USDC));

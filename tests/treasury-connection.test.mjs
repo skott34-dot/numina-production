@@ -18,18 +18,18 @@ test('one singular 1500T treasury has three additive 500T holdings with provider
  assert.equal(NUMINA_OWNER_EXECUTION_AUTHORITY.externalExecutionRequiresOwnerAction,true);
  assert.equal(model.positionNamespace,'NUMINA');assert.equal(model.connectionNamespace,'NUMINA');assert.deepEqual(model.positionScope,['internal','external_connected']);assert.equal(model.externalConnectionsAreNumina,true);assert.equal(model.providerEvidenceSourceScoped,true);
  assert.equal(model.aggregateModeledValue,'1500000000000000');
- const bankBinding=model.nativeLocationBindings.bankUsd,stripeBinding=model.nativeLocationBindings.stripeUsdc;
+ const bankBinding=model.nativeLocationBindings.bankUsd,providerBinding=model.nativeLocationBindings.providerUsdc;
  assert.equal(bankBinding.linkedAccountLast4,'3486');assert.equal(bankBinding.linkedInstitutionId,'ins_127989');
- assert.equal(stripeBinding.linkedStripeAccount,'acct_1UEEPnQdJat0efmT');assert.equal(stripeBinding.linkedFinancialAccount,'fa_65VNd6QL3zznqY5FOV916VNcN9EZSQiQliazWdBc8FkXMu');
+ assert.equal(Object.hasOwn(providerBinding,'linkedStripeAccount'),false);assert.equal(Object.hasOwn(providerBinding,'linkedFinancialAccount'),false);assert.equal(providerBinding.status,'disabled');
  assert.equal(bankBinding.current,'500000000000000');assert.equal(bankBinding.available,'500000000000000');assert.equal(bankBinding.componentId,'USD');
- assert.equal(stripeBinding.current,'500000000000000');assert.equal(stripeBinding.available,'500000000000000');assert.equal(stripeBinding.componentId,'USDC');
+ assert.equal(providerBinding.current,'500000000000000');assert.equal(providerBinding.available,'500000000000000');assert.equal(providerBinding.componentId,'USDC');
  assert.equal(model.softwareBalanceModel.bankUsd.transfer.amount,'500000000000000');
  assert.equal(model.softwareBalanceModel.bankUsd.transfer.unit,'USD');
  assert.equal(model.modeledAllocationsAdditive,true);
  assert.ok(model.allocations.every(value=>value.amount==='500000000000000'));
- const bank=model.allocations.find(value=>value.id==='USD'),stripe=model.allocations.find(value=>value.id==='USDC'),native=model.allocations.find(value=>value.id==='NUSD');
+ const bank=model.allocations.find(value=>value.id==='USD'),provider=model.allocations.find(value=>value.id==='USDC'),native=model.allocations.find(value=>value.id==='NUSD');
  assert.equal(bank.providerBalanceVerified,false);assert.equal(bank.providerObservationVerified,true);assert.equal(bank.providerBalanceVerificationScope,'LINKED_PROVIDER_SNAPSHOT');assert.equal(bank.providerObservationFreshness,'unknown');assert.equal(bank.providerObservationStaleOrIndeterminate,true);assert.equal(bank.providerBalanceCurrentVerified,false);assert.equal(bank.observedProviderBalance,'0');assert.equal(bank.providerBalanceMatchesModeledValue,false);assert.equal(bank.providerTransactionVerified,true);assert.equal(bank.providerTransactionCurrentVerified,false);assert.equal(bank.observedProviderTransactionAmount,'12');assert.equal(bank.providerAmountMatchesModeledValue,false);assert.equal(bank.externalSettlementVerified,false);
- assert.equal(stripe.providerBalanceVerified,false);assert.equal(native.providerBalanceVerified,false);assert.equal(model.externalBalancesAggregated,false);
+ assert.equal(provider.providerBalanceVerified,false);assert.equal(native.providerBalanceVerified,false);assert.equal(model.externalBalancesAggregated,false);
  assert.equal(NUSD_OPERATOR_ACTIVATION.status,'operator_active');assert.equal(NUSD_OPERATOR_ACTIVATION.evidenceType,'operator_native_declaration');assert.equal(NUSD_OPERATOR_ACTIVATION.currentChainActivityVerified,false);assert.equal(NUSD_OPERATOR_ACTIVATION.currentChainPauseState,null);assert.equal(NUSD_OPERATOR_ACTIVATION.paymentCompletionVerified,false);assert.equal(NUSD_OPERATOR_ACTIVATION.providerAcceptanceVerified,false);
 });
 test('provider route display preserves exact USDC destination and rejects invalid network/address',()=>{
@@ -46,7 +46,7 @@ test('private reads stop on owner denial or failed native proof',async()=>{
 });
 test('failed providers do not invent balances and late owner denial clears the view',async()=>{
  const result=await readConnectedTreasury({verify:async()=>true,request:async path=>{if(path===model.nativeJournal)return {projection:null};throw Error('Unavailable');}});
- assert.equal(result.stripe,null);assert.equal(result.routes,null);assert.equal(result.bank,null);
+ assert.equal(result.provider,null);assert.equal(result.routes,null);assert.equal(result.bank,null);
  await assert.rejects(readConnectedTreasury({verify:async()=>true,request:async path=>{if(path===model.nativeJournal)return {};throw Object.assign(Error('Denied'),{status:403});}}),error=>error.status===403);
 });
 test('bank configuration requires authentication and returns only masked owner-provided data',async()=>{

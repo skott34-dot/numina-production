@@ -37,7 +37,7 @@ export function riskScore(c, amlAlerts = [], {config = loadConfig()} = {}) {
   if (c.status && c.status !== 'approved') add('kyc_not_approved', 10, `status ${c.status}`);
   if (!c.idv || c.idv.status !== 'verified') add('idv_not_performed', 5, 'no licensed IDV result');
   if (cp.type === 'business' && cp.noBeneficialOwnersAttestation) add('no_bo_attestation', 5, 'no 25%+ owners attested');
-  if ((c.merchantRules || []).some((f) => f.level === 'P')) add('merchant_prohibited', 40, 'Stripe prohibited jurisdiction/region/service');
+  if ((c.merchantRules || []).some((f) => f.level === 'P')) add('merchant_prohibited', 40, 'merchant-policy prohibited jurisdiction/region/service');
 
   const amlPts = Math.min(50, amlAlerts.reduce((s, a) => s + (AML_POINTS[a.severity] ?? 0), 0));
   add('aml_alerts', amlPts, amlAlerts.length ? `${amlAlerts.length} alerts` : null);

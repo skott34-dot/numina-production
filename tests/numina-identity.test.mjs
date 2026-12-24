@@ -197,7 +197,7 @@ test('NUMINA is the canonical active identity',()=>{
   assert.equal(NUMINA_LAYERS.treasury.contractsActive,true);
   assert.equal(NUMINA_LAYERS.nusd.status,'ACTIVE');
   assert.equal(NUMINA_LAYERS.nusd.paused,false);assert.equal(NUMINA_LAYERS.nusd.transfersEnabled,true);
-  assert.equal(NUMINA_TREASURY_CURRENT_POLICY.version,3);
+  assert.equal(NUMINA_TREASURY_CURRENT_POLICY.version,4);
   assert.equal(NUMINA_TREASURY_CURRENT_POLICY.treasuryModel.singular,true);
   assert.equal(NUMINA_TREASURY_CURRENT_POLICY.treasuryModel.treasuryCount,1);
   assert.equal(NUMINA_TREASURY_CURRENT_POLICY.treasuryModel.componentCount,3);

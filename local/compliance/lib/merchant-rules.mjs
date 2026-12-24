@@ -1,21 +1,23 @@
-// Stripe Prohibited & Restricted Businesses as merchant rules for Numina Labs (a consulting practice).
-// Source: https://stripe.com/legal/restricted-businesses — page "Last updated: 2026-09-22", fetched 2026-11-09.
-// This is a screening checklist over Numina's own offerings and counterparties, not Stripe's decision.
+// Provider-neutral merchant rules for Numina Labs (a consulting practice).
+// Internal policy adopted 2026-12-24, when the payment provider was removed; no payment provider
+// is currently configured. These rules are retained as Numina's own screening policy over its
+// offerings and counterparties, not any provider's decision. Review at least every 180 days.
 import {fold} from './normalize.mjs';
 
-export const STRIPE_SOURCE = {
-  url: 'https://stripe.com/legal/restricted-businesses',
-  lastUpdated: '2026-09-22',
-  fetchedAt: '2026-11-09',
+export const MERCHANT_POLICY = {
+  name: 'Numina provider-neutral merchant policy',
+  url: null,
+  lastUpdated: '2026-12-24',
+  adoptedAt: '2026-12-24',
   maxAgeDays: 180,
 };
 
-// Jurisdictions Stripe prohibits outright (persons located/resident/citizens, goods or services from).
-export const STRIPE_PROHIBITED_JURISDICTIONS = ['CU', 'IR', 'KP', 'SY'];
-export const STRIPE_PROHIBITED_REGIONS = ['crimea', 'donetsk', 'luhansk', 'lugansk', 'sevastopol'];
-// Stripe: management consulting, IT consultancy and design, accounting, quantum computing (and more)
+// Jurisdictions prohibited outright (persons located/resident/citizens, goods or services from).
+export const PROHIBITED_JURISDICTIONS = ['CU', 'IR', 'KP', 'SY'];
+export const PROHIBITED_REGIONS = ['crimea', 'donetsk', 'luhansk', 'lugansk', 'sevastopol'];
+// Management consulting, IT consultancy and design, accounting, quantum computing (and more)
 // services may not be supplied to any person located in Russia — directly applicable to Numina Labs.
-export const STRIPE_CONSULTING_PROHIBITED_TO = ['RU'];
+export const CONSULTING_PROHIBITED_TO = ['RU'];
 
 /** Representative categories with keyword patterns (folded, lower-case). P = prohibited, R = restricted. */
 export const CATEGORIES = [
@@ -52,15 +54,15 @@ export function counterpartyMerchantFindings(cp) {
   for (const p of parties) {
     const countries = [p.country, p.address?.country, p.incorporationCountry].filter(Boolean);
     for (const c of countries) {
-      if (STRIPE_PROHIBITED_JURISDICTIONS.includes(c)) findings.push({rule: 'stripe_prohibited_jurisdiction', level: 'P', country: c, detail: 'Stripe prohibits dealings with persons located in, resident in or citizens of this jurisdiction.'});
-      if (STRIPE_CONSULTING_PROHIBITED_TO.includes(c)) findings.push({rule: 'stripe_consulting_to_russia', level: 'P', country: c, detail: 'Stripe prohibits supplying management consulting / IT consultancy services to persons located in Russia.'});
+      if (PROHIBITED_JURISDICTIONS.includes(c)) findings.push({rule: 'merchant_prohibited_jurisdiction', level: 'P', country: c, detail: 'Numina policy prohibits dealings with persons located in, resident in or citizens of this jurisdiction.'});
+      if (CONSULTING_PROHIBITED_TO.includes(c)) findings.push({rule: 'merchant_consulting_to_russia', level: 'P', country: c, detail: 'Numina policy prohibits supplying management consulting / IT consultancy services to persons located in Russia.'});
     }
     const addr = fold([p.address?.line1, p.address?.line2, p.address?.city, p.address?.region].filter(Boolean).join(' '));
-    for (const r of STRIPE_PROHIBITED_REGIONS) if (addr.includes(r)) findings.push({rule: 'stripe_prohibited_region', level: 'P', region: r, detail: 'Crimea, Donetsk and Luhansk regions are prohibited.'});
+    for (const r of PROHIBITED_REGIONS) if (addr.includes(r)) findings.push({rule: 'merchant_prohibited_region', level: 'P', region: r, detail: 'Crimea, Donetsk and Luhansk regions are prohibited.'});
   }
   return [...new Map(findings.map((f) => [JSON.stringify(f), f])).values()];
 }
 
 export function sourceAgeDays(now = new Date()) {
-  return Math.floor((now - new Date(`${STRIPE_SOURCE.lastUpdated}T00:00:00Z`)) / 86_400_000);
+  return Math.floor((now - new Date(`${MERCHANT_POLICY.lastUpdated}T00:00:00Z`)) / 86_400_000);
 }

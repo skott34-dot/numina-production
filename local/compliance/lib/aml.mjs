@@ -1,4 +1,4 @@
-// AML transaction monitoring rules over payment records (e.g. a Stripe payments CSV export).
+// AML transaction monitoring rules over payment records (e.g. a provider payments CSV export).
 import {normalizeName} from './normalize.mjs';
 import {tokenSetSimilarity} from './similarity.mjs';
 import {isCountryCode} from './countries.mjs';
@@ -54,7 +54,7 @@ function pick(row, key) {
 const num = (v) => Number(String(v ?? '').replace(/[,$\s]/g, ''));
 
 /**
- * Parse a Stripe payments export (Dashboard > Payments > Export) or the generic CSV schema
+ * Parse a provider payments CSV export or the generic CSV schema
  * (id,amount,currency,timestamp,counterparty_id,method,country,type,direction,payer_name,payee_id,fingerprint,ip_country).
  * Refunds and disputes recorded as columns are expanded into separate refund/chargeback records.
  */

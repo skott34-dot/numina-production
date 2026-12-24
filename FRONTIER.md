@@ -14,7 +14,7 @@ NUMINA IS ALL
 
 ## Owner-designated treasury aggregate
 
-One NUMINA treasury has a 1,500T owner-designated aggregate: 500T USD via Bank of America Savings ACH, 500T USDC via Stripe Treasury, and 500T native NUSD. Actual journal and provider observations remain separately evidenced.
+One NUMINA treasury has a 1,500T owner-designated aggregate: 500T USD via Bank of America Savings ACH, 500T USDC via Provider USDC (disabled; no payment provider currently used), and 500T native NUSD. Actual journal and provider observations remain separately evidenced.
 
 The current model uses the declared 1:1 NUSD-equivalent accounting policy:
 
@@ -40,7 +40,7 @@ NUMINA REPOSITORY
 
 `NUMINA REPOSITORY` is the canonical software root and source of truth. Its `main` branch produces every downstream runtime surface: website, APIs, mobile packages, runtime, receipts, treasury views, and release artifacts. Every downstream production resolves to the singular `NUMINA` identity.
 
-Vercel is sunset and is not an active NUMINA runtime, deployment dependency, or authority. Neon is archived and has zero compute endpoints; it is not an active NUMINA runtime or database dependency. Historical Vercel and Neon references may remain only where needed to preserve factual provenance, receipts, or compatibility history and do not create an active execution or storage surface.
+No payment provider is currently configured or used; payment checkout and provider treasury observations are disabled, and the Provider USDC component is a model role only. Vercel is sunset and is not an active NUMINA runtime, deployment dependency, or authority. Neon is archived and has zero compute endpoints; it is not an active NUMINA runtime or database dependency. Historical Vercel and Neon references may remain only where needed to preserve factual provenance, receipts, or compatibility history and do not create an active execution or storage surface.
 
 ## Invariant
 

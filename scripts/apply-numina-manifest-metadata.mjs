@@ -238,7 +238,7 @@ const ACTIVE_METADATA_MARKERS=Object.freeze({
   'src/treasury-alignment.js':["financialSoftwareIdentity:'NUMINA'","balanceInferenceSource:'NUMINA'"],
   'public/treasury-proof.js':["financialSoftwareIdentity","NUMINA","NUMINA"],
   'src/bank-route-model.js':["manifest:'NUMINA'","financialSoftwareIdentity:'NUMINA'","balanceInferenceSource:'NUMINA'","canonicalTreasuryValues:NUMINA_CANONICAL_TREASURY_VALUES"],
-  'src/stripe-treasury.js':["manifest:'NUMINA'","financialSoftwareIdentity:'NUMINA'","balanceInferenceSource:'NUMINA'","canonicalTreasuryValues:NUMINA_CANONICAL_TREASURY_VALUES"],
+  'src/provider-treasury.js':["manifest:'NUMINA'","financialSoftwareIdentity:'NUMINA'","balanceInferenceSource:'NUMINA'","canonicalTreasuryValues:NUMINA_CANONICAL_TREASURY_VALUES"],
   'public/treasury-connection-model.js':["manifest:'NUMINA'","financialSoftwareIdentity:'NUMINA'","balanceInferenceSource:'NUMINA'","canonicalTreasuryValues:NUMINA_CANONICAL_TREASURY_VALUES"]
 });
 for(const [path,markers] of Object.entries(ACTIVE_METADATA_MARKERS)){

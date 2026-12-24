@@ -56,7 +56,6 @@ We have officially finalized and ratified our enterprise sovereign cluster state
 
 Key Ratified Highlights:
 - Production Web Origin: https://numinalabs.xyz (Strict HSTS & CSP enforced)
-- Stripe Treasury Application (com.numinalabs.treasury v0.1.0)
 - Google Cloud Project Alignment: project-0317d6c9-e943-409e-83f (us-central1-a)
 - 1:1 Institutional Reserve Solvency across Tokenized RWAs (BUIDL, BENJI, USDY)
 - 169/169 Comprehensive System Test Suite Pass Rate

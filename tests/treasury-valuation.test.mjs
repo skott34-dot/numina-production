@@ -8,7 +8,7 @@ import {renderTreasuryBalances} from '../public/treasury-balances.js';
 
 test('declared parity preserves exact whole-unit amounts without creating provider balances',()=>{
   const amount='123456789012345678901234567890123456789';
-  const treasury={projection:{unit:'NUSD',balance:amount}},frontier={accounts:[{id:'stripe',provider:'stripe',currency:'USDC',amountMinor:'1234567',observedAt:'2026-09-15T00:00:00Z'}]};
+  const treasury={projection:{unit:'NUSD',balance:amount}},frontier={accounts:[{id:'provider-usdc',provider:'provider-usdc',currency:'USDC',amountMinor:'1234567',observedAt:'2026-09-15T00:00:00Z'}]};
   const before=JSON.stringify({treasury,frontier}),view=alignTreasuryAccounts(treasury,frontier);
   assert.deepEqual(view.nativeValuation.denominations.map(x=>[x.unit,x.amount]),[['NUSD',amount],['USDC',amount],['USD',amount]]);
   assert.equal(view.nativeValuation.providerBalance,false);assert.equal(view.nativeValuation.executableConversionVerified,true);assert.equal(view.nativeValuation.verificationBasis,'owner_declaration');

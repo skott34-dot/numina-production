@@ -27,7 +27,7 @@ export const DEFAULT_TREASURY_ROUTE_CONFIG=Object.freeze({
   schema:'numina.local.treasury-route-config.v1',
   note:'Local configuration file only. The console never signs, never stores keys and never calls a provider or financial API. The deployed Worker does not read this file.',
   ownerTreasuryLookup:{url:'https://personal-space-m7q9.skott34.chatgpt.site/api/control/v1/treasury',method:'GET',timeoutMs:8000,enabled:false},
-  providerRoutesFile:'config/stripe-provider-routes.json'
+  providerRoutesFile:null,providerRoutesMode:'disabled'
 });
 
 const json=(body,status=200,extra={})=>new Response(JSON.stringify(body,null,2),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex',...extra}});

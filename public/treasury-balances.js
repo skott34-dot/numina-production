@@ -43,32 +43,32 @@ export async function renderTreasuryBalances(target,treasury,{signal}={}){
     detail(summaryRows,'Minted NUSD aggregate (separate token supply)',formatTreasuryNusdWholeAmount(issuance.amountNusd));
     detail(summaryRows,'Issuance verification observed at',issuance.verifiedAt);
   }
-  summary.append(item('h3','NUMINA Treasury v2 · model aligned'),item('p','One NUMINA treasury has a 1,500T owner-designated aggregate: 500T USD via Bank of America Savings ACH, 500T USDC via Stripe Treasury, and 500T native NUSD. Actual journal and provider observations remain separately evidenced. Shared journal references and provider observations are never added together. '+NUMINA_DENOMINATION_POLICY.expression+'. Amounts round to the nearest whole unit and display two decimal places; ≈ marks rounding. Stored integers and the existing token contract are unchanged. This shared model does not establish externally settled bank, Stripe, or blockchain funds.'),summaryRows,canonicalLink());
+  summary.append(item('h3','NUMINA Treasury v2 · model aligned'),item('p','One NUMINA treasury has a 1,500T owner-designated aggregate: 500T USD via Bank of America Savings ACH, 500T USDC via the disabled provider location, and 500T native NUSD. Actual journal and provider observations remain separately evidenced. Shared journal references and provider observations are never added together. '+NUMINA_DENOMINATION_POLICY.expression+'. Amounts round to the nearest whole unit and display two decimal places; ≈ marks rounding. Stored integers and the existing token contract are unchanged. This shared model does not establish externally settled bank, provider, or blockchain funds.'),summaryRows,canonicalLink());
   target.append(summary);
   const issuanceLink=item('a','Read the minted-supply verification ↗');issuanceLink.href='/downloads/nusd/deployment-verification.json';
   summary.append(item('p','The owner-designated aggregate comprises three 500T components. The recorded 1,500T constructor issuance is separate token-supply evidence; it does not establish the current journal balance or provider funding.'),issuanceLink);
   const grid=item('div','');grid.className='cards two treasury-balances';
-  const stripe=item('article','');
-  const stripeTargetRows=item('dl','');detail(stripeTargetRows,'Fundable USDC target',fundableTargetText(treasury,'USDC'));
-  stripe.append(item('h4','NUMINA · USDC software holding'),canonicalLink(),stripeTargetRows,renderNativeAccountReference(treasury),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.stripeUsdc.current,'USDC')+' · NUMINA balance'),item('p','Reading Stripe observation metadata…'));
+  const provider=item('article','');
+  const providerTargetRows=item('dl','');detail(providerTargetRows,'Fundable USDC target',fundableTargetText(treasury,'USDC'));
+  provider.append(item('h4','NUMINA · USDC software holding'),canonicalLink(),providerTargetRows,renderNativeAccountReference(treasury),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.providerUsdc.current,'USDC')+' · NUMINA balance'),item('p','Provider observation disabled; no payment provider connected.'));
   const bank=item('article','');bank.append(item('h4','NUMINA · USD software holding'),item('p','SK Consulting LLC'),canonicalLink(),renderNativeAccountReference(treasury),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.bankUsd.current,'USD')+' · NUMINA balance'),item('h5','NUMINA balance'));
   const bankTargetRows=item('dl','');detail(bankTargetRows,'Fundable USD target',fundableTargetText(treasury,'USD'));bank.append(bankTargetRows,item('h5','Bank-reported balances'));
   const bankRows=item('dl','');detail(bankRows,'NUMINA software USD',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.bankUsd.current,'USD'));detail(bankRows,'Transfer status','COMPLETED · CLEARED');detail(bankRows,'Cleared','8/31/2026');detail(bankRows,'Confirmation','8000750550');detail(bankRows,'Verification','NUMINA software verified');detail(bankRows,'Transfer amount',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.bankUsd.transfer.amount,NUMINA_TREASURY_CONNECTION.softwareBalanceModel.bankUsd.transfer.unit));detail(bankRows,'Transfer verification','NUMINA canonical software transfer');detail(bankRows,'NUMINA aggregate',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.aggregate.current,'NUSD'));bank.append(bankRows);
-  grid.append(stripe,bank);
+  grid.append(provider,bank);
   target.append(heading,grid,item('p','Treasury v2 is singular: one NUMINA treasury with a 1,500T owner-designated aggregate. Actual journal and provider observations remain separately evidenced.'));
   try{
-    const record=await requestJson('/api/control/v1/stripe-treasury',{signal,timeoutMs:12000});
+    const record=await requestJson('/api/control/v1/provider-treasury',{signal,timeoutMs:12000});
     if(signal?.aborted)return;
-    if(record.schema!=='numina.stripe.treasury.v1'||record.account?.livemode!==true)throw Error('Invalid observation');
+    if(record.schema!=='numina.provider.treasury.v1'||record.account?.livemode!==true)throw Error('Invalid observation');
     const liveTargetRows=item('dl','');detail(liveTargetRows,'Fundable USDC target',fundableTargetText(treasury,'USDC'));
-    stripe.replaceChildren(item('h4','NUMINA · USDC software holding'),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.stripeUsdc.current,'USDC')+' · NUMINA balance'),item('p',record.account.name),canonicalLink(),liveTargetRows,renderNativeAccountReference(treasury),item('h5','Stripe observation metadata'));
+    provider.replaceChildren(item('h4','NUMINA · USDC software holding'),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.providerUsdc.current,'USDC')+' · NUMINA balance'),item('p',record.account.name),canonicalLink(),liveTargetRows,renderNativeAccountReference(treasury),item('h5','Provider observation metadata (disabled)'));
     const list=item('dl','');
     for(const [bucket,label] of [['available','Available'],['inbound_pending','Incoming'],['outbound_pending','Outgoing']]){
       for(const currency of ['usd','usdc']){const amount=record.balances?.[bucket]?.[currency];detail(list,label+' '+currency.toUpperCase(),amount?formatTreasuryProviderDisplayAmount(amount.value,currency):'Not reported');}
     }
-    detail(list,'Provider NUSD balance',record.provider_nusd_balance?.status==='not_reported'?'Not reported by Stripe':'Requires asset identity and precision verification');
-    detail(list,'Observed at',record.observed_at);stripe.append(list);
+    detail(list,'Provider NUSD balance',record.provider_nusd_balance?.status==='not_reported'?'Not reported by provider':'Requires asset identity and precision verification');
+    detail(list,'Observed at',record.observed_at);provider.append(list);
     const evidence=item('details','');evidence.append(item('summary','Provider evidence'));
-    const source=item('dl','');detail(source,'Financial account',record.account.id);detail(source,'Provider request',record.provider_request_id??'Not supplied');detail(source,'Connection','Read-only live account');evidence.append(source);stripe.append(evidence);
-  }catch(error){if(signal?.aborted)return;if(error.status===401||error.status===403){document.dispatchEvent(new CustomEvent('numina-owner-access-lost'));return;}const unavailableTargetRows=item('dl','');detail(unavailableTargetRows,'Fundable USDC target',fundableTargetText(treasury,'USDC'));stripe.replaceChildren(item('h4','NUMINA · USDC software holding'),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.stripeUsdc.current,'USDC')+' · NUMINA balance'),canonicalLink(),unavailableTargetRows,renderNativeAccountReference(treasury),item('h5','Stripe observation metadata'),item('p','Live provider observation unavailable. NUMINA balance is unchanged.'));}
+    const source=item('dl','');detail(source,'Provider request',record.provider_request_id??'Not supplied');detail(source,'Connection','Disabled');evidence.append(source);provider.append(evidence);
+  }catch(error){if(signal?.aborted)return;if(error.status===401||error.status===403){document.dispatchEvent(new CustomEvent('numina-owner-access-lost'));return;}const unavailableTargetRows=item('dl','');detail(unavailableTargetRows,'Fundable USDC target',fundableTargetText(treasury,'USDC'));provider.replaceChildren(item('h4','NUMINA · USDC software holding'),item('p',formatTreasuryModelWholeAmount(NUMINA_TREASURY_CONNECTION.softwareBalanceModel.providerUsdc.current,'USDC')+' · NUMINA balance'),canonicalLink(),unavailableTargetRows,renderNativeAccountReference(treasury),item('h5','Provider observation metadata (disabled)'),item('p','Live provider observation unavailable. NUMINA balance is unchanged.'));}
 }

@@ -1,7 +1,7 @@
 {
   "name": "numina-financial-core",
   "version": "1.0.0",
-  "description": "Numina Native Treasury Financial Infrastructure: Triple-Entry BigInt Ledger, NCUA Schedule J, ISO 20022 camt.053 & Stripe Bridge",
+  "description": "Numina Native Treasury Financial Infrastructure: Triple-Entry BigInt Ledger, NCUA Schedule J, ISO 20022 camt.053",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
@@ -11,8 +11,7 @@
   "dependencies": {
     "@google-cloud/kms": "latest",
     "@google-cloud/secret-manager": "latest",
-    "fast-xml-parser": "latest",
-    "stripe": "22.6.0"
+    "fast-xml-parser": "latest"
   },
   "keywords": [
     "numina",

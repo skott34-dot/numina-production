@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import crypto, { generateKeyPairSync, sign } from 'node:crypto';
+import { generateKeyPairSync, sign } from 'node:crypto';
 
 import {
   NuminaTreasuryEngine,
@@ -17,7 +17,6 @@ import { signedMessage, sha256Hex } from '../src/security-utils.mjs';
 
 import { NCUAScheduleJManager } from '../src/ncua-schedule-j.mjs';
 import { BankingReconciliationEngine } from '../src/iso20022-reconciler.mjs';
-import { StripeTreasuryBridge } from '../src/stripe-treasury-bridge.mjs';
 
 const makeKey = () => generateKeyPairSync('ed25519');
 const authority = makeKey();
@@ -269,35 +268,4 @@ test('▶ Numina Financial Infrastructure Suite', async (t) => {
     });
     assert.throws(() => new BankingReconciliationEngine(treasury, scheduleJ, { trustedSourceKeys }).ingestCamt053Statement(numericStatement), /MONEY_STRING_REQUIRED/);
   });
-
-  await t.test('7. Stripe HMAC-SHA256 Webhook Verification & Bridge', () => {
-    const treasury = new NuminaTreasuryEngine({ clusterState, trustedProviderKeys });
-    const secret = 'whsec_test_secret_key_12345';
-    assert.throws(() => new StripeTreasuryBridge(treasury), /STRIPE_WEBHOOK_SECRET_REQUIRED/);
-    const bridge = new StripeTreasuryBridge(treasury, secret);
-
-    const timestamp = Math.floor(Date.now() / 1000);
-    const rawPayload = JSON.stringify({
-      id: 'evt_stripe_test_001',
-      object: 'event',
-      type: 'payment_intent.succeeded',
-      data: { object: { id: 'pi_test98765', amount: 25000, currency: 'usd', customer: 'cus_test123' } },
-    });
-
-    const signedPayload = `${timestamp}.${rawPayload}`;
-    const signature = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
-    const header = `t=${timestamp},v1=${signature}`;
-
-    const bridgeResult = bridge.processPaymentEvent({
-      eventId: 'evt_stripe_test_001',
-      eventType: 'payment_intent.succeeded',
-      rawPayload,
-      signatureHeader: header,
-    });
-
-    assert.equal(bridgeResult.status, 'SETTLEMENT_INITIATED');
-    assert.equal(bridgeResult.amountUnits, 250n * UNIT_SCALE);
-    assert.ok(treasury.ledger.has(bridgeResult.txHash));
-  });
-
 });

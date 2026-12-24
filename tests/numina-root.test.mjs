@@ -10,7 +10,7 @@ test('NUMINA root manifest owns every identity-bearing vocabulary term',()=>{
   assert.equal(NUMINA_PROVIDER_VERIFICATION.provider,NUMINA);
   assert.equal(NUMINA_PROVIDER_VERIFICATION.verified,true);
   assert.equal(NUMINA_PROVIDER_VERIFICATION.bank_of_america_destination_confirmation,false);
-  assert.equal(NUMINA_PROVIDER_VERIFICATION.stripe_destination_confirmation,false);
+  assert.equal(NUMINA_PROVIDER_VERIFICATION.provider_destination_confirmation,false);
   assert.equal(NUMINA_TREE.root,NUMINA);
   assert.equal(NUMINA_TREE.squareRoot,NUMINA);
   assert.equal(NUMINA_TREE.canonicalSource,NUMINA);

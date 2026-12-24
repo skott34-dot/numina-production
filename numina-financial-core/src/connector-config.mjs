@@ -16,15 +16,6 @@ export const DEFAULT_CONNECTOR_CONFIG = Object.freeze({
     privateKeyRef: `secret://gcp-kms/${PROJECT}/secrets/bofa-cashpro-mtls-key`,
     clientSecretRef: `secret://gcp-kms/${PROJECT}/secrets/bofa-cashpro-client-secret`,
   },
-  stripe: {
-    environment: 'test',
-    accountIdEnv: 'STRIPE_ACCOUNT_ID',
-    accountId: 'acct_1UEEPnQdJat0efmT',
-    restrictedApiKeyRef: `secret://gcp-kms/${PROJECT}/secrets/stripe-restricted-api-key`,
-    webhookSecretRef: `secret://gcp-kms/${PROJECT}/secrets/stripe-webhook-signing-secret`,
-    webhookEndpoint: 'https://xyz.numinalabs.app/api/webhooks/stripe',
-    apiVersion: '2026-09-30.endive',
-  },
   hsm: {
     projectId: PROJECT,
     location: 'us-central1',
@@ -54,7 +45,6 @@ export function loadConnectorConfig(env = process.env) {
   config.bank.tokenEndpoint = env[config.bank.tokenEndpointEnv] || null;
   config.bank.operatingAccountId = env[config.bank.operatingAccountEnv] || null;
   config.bank.reserveAccountId = env[config.bank.reserveAccountEnv] || null;
-  config.stripe.accountId = env[config.stripe.accountIdEnv] || config.stripe.accountId;
   config.settlement.allowSettlementSubmission = false;
   return config;
 }

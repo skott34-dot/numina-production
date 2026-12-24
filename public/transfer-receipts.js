@@ -34,7 +34,7 @@ if(typeof document!=='undefined'&&document.getElementById('transfer-receipt-form
   const generation=scope.generation,ach=get('receipt-rail').value==='ACH';let evidence={rail:ach?'ACH':'USDC',requestId:ach?'numina-ach-500t-20260918':'numina-usdc-500t-20260918',amount:'500000000000000'};
   if(ach){
    evidence.provider=get('receipt-provider').value;const reference=get('receipt-reference').value.trim();if(reference)evidence.providerReference=reference;
-   if(evidence.provider==='stripe')evidence.destinationReference=get('receipt-destination').value.trim();
+   if(evidence.provider==='provider')evidence.destinationReference=get('receipt-destination').value.trim();
    const file=get('receipt-file').files[0];if(file){if(file.size>10485760||!['application/pdf','image/png','image/jpeg'].includes(file.type))throw Object.assign(Error(),{code:'SUPPORTED_DOCUMENT_REQUIRED'});status('Storing the supplied document privately; issuer authenticity remains unverified.');const uploaded=await request('/api/control/v1/treasury-documents',{method:'POST',headers:{'Content-Type':file.type,'X-Document-Name':encodeURIComponent(file.name)},body:file,timeoutMs:25000});if(!scope.isCurrent(generation))return;evidence.documentId=uploaded.document.id;}
   }else Object.assign(evidence,{network:'base',transactionHash:get('receipt-hash').value.trim(),from:get('receipt-from').value.trim(),to:get('receipt-to').value.trim(),logIndex:Number(get('receipt-log').value)});
   status('Importing supplied evidence without asserting execution…');await post(TRANSFER_RECEIPT_CLIENT_ROUTE,evidence);if(!scope.isCurrent(generation))return;form.reset();configure();await refresh();

@@ -1,7 +1,7 @@
 import {createTreasurySimulation,transferTreasurySimulation} from './treasury-simulation-model.js';
 import {formatTreasuryRoundedWholeAmount} from './treasury-amount.js';
 
-const labels={native:'Numina · simulated NUSD',stripe:'Stripe · simulated USDC',bank:'Bank · simulated USD'};
+const labels={native:'Numina · simulated NUSD','provider-usdc':'Provider · simulated USDC (disabled)',bank:'Bank · simulated USD'};
 let state=createTreasurySimulation();
 const form=document.querySelector('#simulation-transfer');
 const notice=document.querySelector('#simulation-notice');
@@ -39,7 +39,7 @@ document.querySelector('#simulation-reset').addEventListener('click',()=>{state=
 document.querySelector('#simulation-example').addEventListener('click',()=>{
   try{
     let example=createTreasurySimulation();
-    example=transferTreasurySimulation(example,{id:'example-stripe',from:'native',to:'stripe',amount:'250000000000000'}).state;
+    example=transferTreasurySimulation(example,{id:'example-provider-usdc',from:'native',to:'provider-usdc',amount:'250000000000000'}).state;
     example=transferTreasurySimulation(example,{id:'example-bank',from:'native',to:'bank',amount:'250000000000000'}).state;
     state=example;render();notice.textContent='Example complete: 250T simulated USDC + 250T simulated USD = one 500T total. This replaced the current simulation session.';
   }catch(error){notice.textContent=explain(error);}

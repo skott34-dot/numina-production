@@ -188,46 +188,4 @@ test('▶ ▶ "None" & Null Safety / Type Coercion Invariant Suite', async (t) =
       }, /INVALID_AMOUNT/);
     }
   });
-
-  await t.test('6. Stripe Treasury Bridge: Strict Timestamp Numeric Validation', async () => {
-    const { StripeTreasuryBridge } = await import('../src/stripe-treasury-bridge.mjs');
-    const { NuminaTreasuryEngine, computeClusterStateRoot, createClusterStateContext, publicKeyFingerprint } = await import('../src/treasury-engine.mjs');
-    const crypto = await import('node:crypto');
-
-    const authority = crypto.generateKeyPairSync('ed25519');
-    const guardian = crypto.generateKeyPairSync('ed25519');
-    const payload = {
-      schema: 'numina.cluster-state.v1',
-      identity: 'NUMINA',
-      authorizedSupplyUnits: '1500000000000000000000',
-      parity: '1:1 USD/USDC/USDG',
-      stages: ['COMMITTED_UNSETTLED', 'PROVENANCE_ATTESTED', 'COMMITTED_SETTLED', 'FAIL_CLOSED_QUARANTINED'],
-      signers: {
-        authorityKeypin: publicKeyFingerprint(authority.publicKey),
-        guardianKeypin: publicKeyFingerprint(guardian.publicKey),
-      },
-    };
-    const root = computeClusterStateRoot(payload);
-    const clusterState = createClusterStateContext(payload, root);
-    const treasury = new NuminaTreasuryEngine({ clusterState });
-    const bridge = new StripeTreasuryBridge(treasury, 'whsec_secret_12345');
-
-    // Malformed timestamps in Stripe signature header must throw STRIPE_HEADER_MALFORMED
-    const malformedHeaders = [
-      't=1700000000evil,v1=abc',
-      't=abc,v1=abc',
-      't=,v1=abc',
-      'v1=abc',
-      't=1700.5,v1=abc'
-    ];
-
-    for (const header of malformedHeaders) {
-      assert.throws(() => {
-        bridge.verifyWebhookSignature({
-          payload: '{"test": true}',
-          signatureHeader: header
-        });
-      }, /STRIPE_HEADER_MALFORMED/);
-    }
-  });
 });

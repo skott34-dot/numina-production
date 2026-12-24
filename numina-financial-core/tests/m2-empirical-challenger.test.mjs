@@ -4,7 +4,6 @@
 // 1. Pure BigInt Formatting Oracle vs IEEE-754 Float Precision Loss at 1.5Q Scale
 // 2. Comprehensive Type Mutation & Coercion Fuzzing (57 Mutation Cases) across money.mjs and treasury-engine.mjs
 // 3. Null/Undefined/Whitespace Account Boundary Verification
-// 4. Stripe Treasury Bridge Timestamp Strict Numeric Parsing
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +17,6 @@ import {
   publicKeyFingerprint,
   buildProviderAttestationPayload
 } from '../src/treasury-engine.mjs';
-import { StripeTreasuryBridge } from '../src/stripe-treasury-bridge.mjs';
 
 // Independent mathematical oracle for USD formatting from micro-units
 function oracleFormatUsd(micro) {
@@ -322,47 +320,5 @@ test('▶ ▶ Milestone 2 Empirical Challenge: Financial Core & Type Safety', as
     assert.equal(typeof treasury.getNonce('TREASURY_VAULT'), 'bigint');
     assert.equal(treasury.getBalance('TREASURY_VAULT'), 1_500_000_000_000_000_000_000n);
     assert.equal(treasury.getNonce('TREASURY_VAULT'), 0n);
-  });
-
-  await t.test('CHALLENGE-4: Stripe Treasury Bridge Strict Numeric Timestamp Parsing', async () => {
-    const authority = crypto.generateKeyPairSync('ed25519');
-    const guardian = crypto.generateKeyPairSync('ed25519');
-    const payload = {
-      schema: 'numina.cluster-state.v1',
-      identity: 'NUMINA',
-      authorizedSupplyUnits: '1500000000000000000000',
-      parity: '1:1 USD/USDC/USDG',
-      stages: ['COMMITTED_UNSETTLED', 'PROVENANCE_ATTESTED', 'COMMITTED_SETTLED', 'FAIL_CLOSED_QUARANTINED'],
-      signers: {
-        authorityKeypin: publicKeyFingerprint(authority.publicKey),
-        guardianKeypin: publicKeyFingerprint(guardian.publicKey),
-      },
-    };
-    const root = computeClusterStateRoot(payload);
-    const clusterState = createClusterStateContext(payload, root);
-    const treasury = new NuminaTreasuryEngine({ clusterState });
-    const bridge = new StripeTreasuryBridge(treasury, 'whsec_secret_12345');
-
-    // Permissive parseInt vulnerabilities: '1700000000evil', '1700.5', '1700_000'
-    const adversarialTimestamps = [
-      't=1700000000evil,v1=abc',
-      't=1700.50,v1=abc',
-      't=-1700000000,v1=abc',
-      't=0x1700,v1=abc',
-      't=1700_000,v1=abc',
-      't=,v1=abc',
-      'v1=abc',
-      't=NaN,v1=abc',
-      't=Infinity,v1=abc'
-    ];
-
-    for (const header of adversarialTimestamps) {
-      assert.throws(() => {
-        bridge.verifyWebhookSignature({
-          payload: '{"test":true}',
-          signatureHeader: header
-        });
-      }, /STRIPE_HEADER_MALFORMED/, `Header ${header} must fail closed`);
-    }
   });
 });

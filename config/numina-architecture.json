@@ -34,7 +34,7 @@
     "shared_across_layers": true,
     "account_view_route": "/api/control/v2/treasury/accounts",
     "funding_status_pointer": "/nativeFundingView/status",
-    "provider_observation_route": "/api/control/v1/stripe-treasury",
+    "provider_observation_route": "/api/control/v1/provider-treasury",
     "provider_balances_combined": false,
     "provider_balances_changed_by_build": false,
     "identity": "NUMINA",

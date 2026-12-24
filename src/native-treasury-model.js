@@ -56,10 +56,15 @@ export function reduceTreasuryProjection(current,data,actor,eventId,recordedInit
       if(balance<0n||!treasuryUnsigned.test(balance.toString()))controlError('TREASURY_BALANCE_OUT_OF_RANGE',409);
       projection.balance=balance.toString();
     }else if(intent.operation==='SETTLE_AGGREGATE_MODEL'){
-      treasuryExact(intent,['operation','aggregateAmount','bankAmount','stripeAmount','nativeAmount','numinaAttestedExternalFundsMoved','numinaAttestedExternalFundsVerified','reason']);treasuryReason(intent.reason);
-      for(const field of ['aggregateAmount','bankAmount','stripeAmount','nativeAmount'])if(typeof intent[field]!=='string'||!treasuryUnsigned.test(intent[field])||intent[field]==='0')controlError('INVALID_TRANSACTION_AMOUNT',400);
-      const aggregate=BigInt(intent.aggregateAmount),bank=BigInt(intent.bankAmount),stripe=BigInt(intent.stripeAmount),native=BigInt(intent.nativeAmount);
-      if(bank+stripe+native!==aggregate||intent.nativeAmount!==projection.balance)controlError('AGGREGATE_SETTLEMENT_MISMATCH',409);
+      // Canonical field is providerAmount. Legacy stripeAmount intents are
+      // accepted only to replay already-recorded historical journal events
+      // byte-for-byte; new components are provider-neutral and disabled.
+      const legacy=Object.hasOwn(intent,'stripeAmount')&&!Object.hasOwn(intent,'providerAmount');
+      const providerField=legacy?'stripeAmount':'providerAmount';
+      treasuryExact(intent,['operation','aggregateAmount','bankAmount',providerField,'nativeAmount','numinaAttestedExternalFundsMoved','numinaAttestedExternalFundsVerified','reason']);treasuryReason(intent.reason);
+      for(const field of ['aggregateAmount','bankAmount',providerField,'nativeAmount'])if(typeof intent[field]!=='string'||!treasuryUnsigned.test(intent[field])||intent[field]==='0')controlError('INVALID_TRANSACTION_AMOUNT',400);
+      const aggregate=BigInt(intent.aggregateAmount),bank=BigInt(intent.bankAmount),provider=BigInt(intent[providerField]),native=BigInt(intent.nativeAmount);
+      if(bank+provider+native!==aggregate||intent.nativeAmount!==projection.balance)controlError('AGGREGATE_SETTLEMENT_MISMATCH',409);
       if(intent.numinaAttestedExternalFundsMoved!==false||intent.numinaAttestedExternalFundsVerified!==false)controlError('EXTERNAL_SETTLEMENT_MUST_REMAIN_UNVERIFIED',400);
       if(projection.transaction_requests.length>=100)controlError('TREASURY_REQUEST_CAPACITY',409);
       transactionRequest={
@@ -67,7 +72,7 @@ export function reduceTreasuryProjection(current,data,actor,eventId,recordedInit
         aggregate_amount:intent.aggregateAmount,unit:'NUSD',provider:'NUMINA',canonical_values_source:'NUMINA_NATIVE_TREASURY',provider_settlement_verified:false,provider_receipt:null,
         components:[
           {id:'bank-usd',provider:'NUMINA',location:'Bank of America Savings 3486',amount_nusd:intent.bankAmount,settled_amount:intent.bankAmount,settled_unit:'USD',ratio:'1:1',contract:'NuminaUSDRedemption',native_contract_id:'numina:nusd-usd:redemption:v1',status:'FINAL',provider_settlement_verified:false,provider_receipt:null},
-          {id:'stripe-usdc',provider:'NUMINA',location:'Stripe USDC Address',amount_nusd:intent.stripeAmount,settled_amount:intent.stripeAmount,settled_unit:'USDC',ratio:'1:1',contract:'NuminaUSDCConversion',native_contract_id:'numina:nusd-usdc:conversion:v1',status:'FINAL',provider_settlement_verified:false,provider_receipt:null},
+          {id:legacy?'stripe-usdc':'provider-usdc',provider:'NUMINA',location:legacy?'Stripe USDC Address':'Provider USDC disabled',amount_nusd:intent[providerField],settled_amount:intent[providerField],settled_unit:'USDC',ratio:'1:1',contract:'NuminaUSDCConversion',native_contract_id:'numina:nusd-usdc:conversion:v1',status:'FINAL',provider_settlement_verified:false,provider_receipt:null},
           {id:'native-retained',provider:'NUMINA',location:'NUMINA Native Treasury',amount_nusd:intent.nativeAmount,settled_amount:intent.nativeAmount,settled_unit:'NUSD',status:'FINAL',provider_settlement_verified:null,provider_receipt:null}
         ],
         submission_performed:false,settlement_performed:true,

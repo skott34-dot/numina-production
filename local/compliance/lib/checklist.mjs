@@ -1,4 +1,4 @@
-// Renders checklist.json (FFIEC BSA/AML + OFAC + Stripe merchant rules) to Markdown.
+// Renders checklist.json (FFIEC BSA/AML + OFAC + provider-neutral merchant rules) to Markdown.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MODULE_ROOT } from './util.mjs';
@@ -18,13 +18,13 @@ export function renderChecklist(cl = loadChecklist()) {
     for (const i of cl.items.filter((x) => x.area === area)) {
       const s = cl.sources[i.source];
       out.push(`- [ ] **${i.id}** (${i.control}) ${i.text}`);
-      out.push(`  - Source: ${s.section ? `${s.section}, ` : ''}${s.url}${s.sourceDate ? ` (source last updated ${s.sourceDate})` : ''}; fetched ${s.fetched}`);
+      out.push(`  - Source: ${s.section ? `${s.section}, ` : ''}${s.url ?? 'internal policy'}${s.sourceDate ? ` (source last updated ${s.sourceDate})` : ''}; fetched ${s.fetched}`);
       out.push(`  - Implemented by: \`${i.check}\``);
     }
     out.push('');
   }
   out.push('## Sources', '');
-  for (const [k, s] of Object.entries(cl.sources)) out.push(`- \`${k}\`: ${s.section ? `${s.section} — ` : ''}${s.url}${s.sourceDate ? ` (last updated ${s.sourceDate})` : ''}, fetched ${s.fetched}`);
+  for (const [k, s] of Object.entries(cl.sources)) out.push(`- \`${k}\`: ${s.section ? `${s.section} — ` : ''}${s.url ?? 'internal policy'}${s.sourceDate ? ` (last updated ${s.sourceDate})` : ''}, fetched ${s.fetched}`);
   out.push('');
   return out.join('\n');
 }

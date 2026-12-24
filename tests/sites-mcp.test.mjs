@@ -80,7 +80,7 @@ test('owner tools reject anonymous, partial identity, wrong owner and invalid be
 test('provider configuration failures identify the bounded dependency and tool without changing the journal',async t=>{
   const env=await fixture(t),captured=logs(t),before=await readControl(env.DB);
   const result=await call('numina_provider_routes',env,ownerHeaders);
-  assertDependency(result,captured,{toolName:'numina_provider_routes',backendPath:'/api/control/v2/treasury/provider-routes',code:'STRIPE_TREASURY_NOT_CONNECTED'});
+  assertDependency(result,captured,{toolName:'numina_provider_routes',backendPath:'/api/control/v2/treasury/provider-routes',code:'PROVIDER_TREASURY_NOT_CONNECTED'});
   const after=await readControl(env.DB);
   assert.equal(after.revision,before.revision);assert.equal(after.head_hash,before.head_hash);
 });

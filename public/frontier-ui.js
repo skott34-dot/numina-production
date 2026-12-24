@@ -44,7 +44,7 @@ function treasuryActions(t,readApi,isCurrent){
   const policyTarget=$('#treasury-policy');if(policyTarget){policyTarget.replaceChildren();
     readApi('treasury/policy').then(record=>{
       if(!isCurrent())return;
-      policyTarget.append(node('h3','Singular NUSD treasury policy'),node('p','Stripe Treasury and Bank of America Savings are designated backing sources. Provider balances keep their original currency; reserve allocation and redemption evidence remain explicit.'));
+      policyTarget.append(node('h3','Singular NUSD treasury policy'),node('p','The disabled provider USDC location and Bank of America Savings are designated backing sources. No payment provider is connected; reserve allocation and redemption evidence remain explicit.'));
       const link=node('a','Read policy and evidence status ↗');link.href='/api/control/v2/treasury/policy';policyTarget.append(link);
       if(record.activation.policyHash===record.policyHash){policyTarget.append(node('p','Owner policy recorded · '+record.policy.id));return;}
       const b=node('button','Record reserve designation policy');b.className='button secondary';b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{const latest=await api('state');await api('treasury/policy',{id:crypto.randomUUID(),expectedRevision:latest.revision,data:{policyId:record.policy.id,policyHash:record.policyHash}});await refresh();}catch(e){$('#treasury-status').textContent=e.message;b.disabled=false;}};policyTarget.append(b);
@@ -52,7 +52,7 @@ function treasuryActions(t,readApi,isCurrent){
   }
   const form=node('form','');form.className='account-link-form';
   function field(label,name,required=true){const l=node('label',label);const input=document.createElement('input');input.name=name;input.required=required;input.maxLength=256;l.append(input);form.append(l);return input;}
-  const selectLabel=node('label','Provider');const select=document.createElement('select');select.name='provider';for(const [value,label]of [['stripe','Stripe Treasury'],['bank-of-america','Bank of America']]){const o=node('option',label);o.value=value;select.append(o);}selectLabel.append(select);form.append(selectLabel);
+  const selectLabel=node('label','Provider');const select=document.createElement('select');select.name='provider';for(const [value,label]of [['provider-usdc','Provider USDC (disabled)'],['bank-of-america','Bank of America']]){const o=node('option',label);o.value=value;select.append(o);}selectLabel.append(select);form.append(selectLabel);
   field('Legal entity','legalEntity');field('Account label','accountLabel');field('Provider reference (optional; no bank account numbers)','providerAccountReference',false);
   const submit=node('button','Link account reference');submit.className='button secondary';submit.type='submit';form.append(submit);
   form.onsubmit=async event=>{event.preventDefault();if(submit.disabled)return;submit.disabled=true;try{const latest=await api('state');const data=Object.fromEntries(new FormData(form));data.id=crypto.randomUUID();data.providerAccountReference=data.providerAccountReference.trim()||null;await api('treasury/accounts',{id:crypto.randomUUID(),expectedRevision:latest.revision,data});await refresh();}catch(e){$('#treasury-status').textContent=e.message;submit.disabled=false;}};

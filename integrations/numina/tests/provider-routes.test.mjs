@@ -6,18 +6,18 @@ import {providerTools,executeProviderCall} from '../src/provider-adapters.js';
 import {createMcpHandler} from '../src/mcp.js';
 import {EXPECTED_RELEASE} from '../src/runtime-contract.js';
 
-// Isolated fixtures only. No live Numina, Stripe or blockchain request is made.
+// Isolated fixtures only. No live Numina, payment provider or blockchain request is made.
 const token='isolated-owner-provider-routes-token';
 const origin='https://numina.example.test';
 const route=()=>({id:'faddr_test_fixture',currency:'usdc',settlement_currency:'usdc',status:'active',network:'base',address:'0x1111111111111111111111111111111111111111',memo:null,provider_reported_active:true});
-const observation=()=>({schema:'numina.treasury.provider-routes.v1',provider:'Stripe',connection:'read_only',financial_account:'fa_isolatedfixture',account_status:'open',observed_at:'2026-09-15T23:00:00.000Z',complete:true,routes:[route()],nusd:{status:'NOT_REPORTED',provider_acceptance_verified:false},submission_performed:false,receipt:null,transfer_execution:false,scope:'Authenticated provider route observation; no NUSD asset acceptance or funding verification'});
+const observation=()=>({schema:'numina.treasury.provider-routes.v1',provider:'NUMINA',connection:'disabled',financial_account:null,account_status:'disabled',observed_at:'2026-09-15T23:00:00.000Z',complete:false,routes:[],nusd:{status:'OBSERVATION_INCOMPLETE',provider_acceptance_verified:false},submission_performed:false,receipt:null,transfer_execution:false,scope:'Provider routes disabled; no payment provider connected'});
 const client=(fetch,options={})=>new NuminaClient({baseUrl:origin,token,fetch,...options});
 const rejects=(promise,code)=>assert.rejects(promise,error=>error.code===code);
 
 test('provider routes require owner authentication and reject caller overrides before requests',async()=>{
  let calls=0;const fetch=async()=>{calls++;return Response.json(observation());};
  await rejects(client(fetch,{token:undefined}).readProviderRoutes({}),'SERVER_AUTH_REQUIRED');
- for(const input of [{provider:'Stripe'},{account:'fa_other'},{verified:true},{url:'https://other.example'},[],null]){
+ for(const input of [{provider:'other'},{account:'other'},{verified:true},{url:'https://other.example'},[],null]){
   await rejects(client(fetch).callTool('numina_provider_routes',input),'INVALID_ARGUMENTS');
  }
  assert.equal(calls,0);assert.deepEqual(validateArguments('numina_provider_routes',{}),{});
@@ -33,18 +33,16 @@ test('provider routes use one fixed authenticated GET and preserve server eviden
  assert.ok(result.client_capabilities.includes('readProviderRoutes'));assert.equal(result.data.nusd.provider_acceptance_verified,false);
 });
 
-test('incomplete observations and provider NUSD labels stay unverified',async()=>{
- const cases=[{complete:false,nusd:{status:'OBSERVATION_INCOMPLETE',provider_acceptance_verified:false}},
-  {routes:[{...route(),currency:'nusd',settlement_currency:'nusd',network:null,address:null,memo:null}],nusd:{status:'ASSET_IDENTITY_NOT_VERIFIED',provider_acceptance_verified:false}}];
- for(const changes of cases){const source={...observation(),...changes};const result=await client(async()=>Response.json(source)).readProviderRoutes({});assert.deepEqual(result.data,source);assert.equal(result.asset_execution_available,false);}
+test('disabled provider routes stay unverified',async()=>{
+ const source=observation();const result=await client(async()=>Response.json(source)).readProviderRoutes({});
+ assert.deepEqual(result.data,source);assert.equal(result.asset_execution_available,false);
+ assert.equal(result.data.connection,'disabled');assert.deepEqual(result.data.routes,[]);
 });
 
 test('malformed or execution-promoting route responses fail closed',async()=>{
- const mutations=[x=>x.schema='other',x=>x.provider='owner_statement',x=>x.connection='write',x=>x.financial_account='https://other.example',
-  x=>x.account_status='ready',x=>x.observed_at='not-a-time',x=>x.complete='true',x=>x.routes=null,x=>x.routes.push({...x.routes[0]}),
-  x=>x.routes[0].currency='USDC',x=>x.routes[0].settlement_currency=null,x=>x.routes[0].network=42,x=>delete x.routes[0].memo,
-  x=>x.routes[0].address='line\nwith control',x=>x.routes=Array.from({length:51},(_,i)=>({...route(),id:'faddr_'+i})),x=>x.routes[0].provider_reported_active='true',x=>x.nusd.status='VERIFIED',
-  x=>x.nusd.provider_acceptance_verified=true,x=>x.submission_performed=true,x=>x.transfer_execution=true,x=>x.receipt={id:'owner-claim'}];
+ const mutations=[x=>x.schema='other',x=>x.provider='owner_statement',x=>x.connection='read_only',x=>x.financial_account='fa_other',
+  x=>x.account_status='open',x=>x.observed_at='not-a-time',x=>x.complete=true,x=>x.routes=null,x=>x.routes.push(route()),
+  x=>x.nusd.status='VERIFIED',x=>x.nusd.provider_acceptance_verified=true,x=>x.submission_performed=true,x=>x.transfer_execution=true,x=>x.receipt={id:'owner-claim'}];
  for(const mutate of mutations){const source=observation();mutate(source);await rejects(client(async()=>Response.json(source)).readProviderRoutes({}),'INVALID_SERVER_RESPONSE');}
 });
 
@@ -62,7 +60,7 @@ test('all provider descriptor formats expose the same read-only discovery tool',
  assert.equal(JSON.parse(result.output).data.submission_performed,false);
 });
 
-test('local MCP dispatch preserves route observation scope',async()=>{
+test('local MCP dispatch preserves disabled route scope',async()=>{
  const handle=createMcpHandler(client(async()=>Response.json(observation())));
  const init=await handle({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'isolated-fixture',version:'1'}}});assert.equal(init.result.protocolVersion,'2025-11-25');
  await handle({jsonrpc:'2.0',method:'notifications/initialized'});

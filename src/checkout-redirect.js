@@ -1,4 +1,4 @@
-// Stripe checkout retired from public Numina purchase flow.
+// Provider checkout is disabled; no payment provider is connected.
 // Keep the endpoint name for backward compatibility with existing callers.
 // Never invoke a payment provider or accept card data through this route.
 // Return an explicit unavailable response; customers can request an invoice.

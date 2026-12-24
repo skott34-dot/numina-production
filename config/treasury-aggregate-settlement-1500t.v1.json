@@ -29,7 +29,7 @@
       "destination_provider_confirmation": false
     },
     {
-      "id": "stripe-treasury-usdc",
+      "id": "provider-treasury-usdc",
       "provider": "NUMINA",
       "amount": "500000000000000",
       "unit": "USDC",
@@ -40,7 +40,7 @@
       "verification_scope": "NUMINA_ATTESTATION",
       "external_provider_verification": false,
       "provider_evidence_bound": false,
-      "destination_provider": "stripe",
+      "destination_provider": "provider-usdc",
       "provider_verification": true,
       "destination_provider_confirmation": false
     },
@@ -116,7 +116,7 @@
         "destination_provider_confirmation": false
       },
       {
-        "destination": "stripe-treasury-usdc",
+        "destination": "provider-treasury-usdc",
         "amount": "500000000000000",
         "unit": "USDC",
         "provider": "NUMINA",

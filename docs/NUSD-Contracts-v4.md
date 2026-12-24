@@ -34,6 +34,6 @@ Tests use a local ephemeral blockchain and test-only wallets. They do not broadc
 
 The token requires four distinct controlled role addresses, a treasury recipient, an explicit initial issuance and cap, administrator delay, reviewed chain identity and issuer policy inputs. The existing deployment validator generates unsigned data from the exact retained token artifact; it never recompiles or submits during validation. The managed adapter retains its journal, nonce, fee, review and receipt checks.
 
-The supplied Stripe address is a provider deposit destination, not evidence of control over Numina role wallets. It must not be substituted for those roles or used to claim that Stripe accepts NUSD on the Numina chain.
+No payment provider is currently configured, and the Provider USDC location is disabled. Any future provider deposit destination would not be evidence of control over Numina role wallets, must not be substituted for those roles, and must not be used to claim that a provider accepts NUSD on the Numina chain.
 
 The previously attested Linux runtime remains a historical build. This application release publishes updated source; it does not relabel that older container as containing the new settlement contract or runtime fixes.

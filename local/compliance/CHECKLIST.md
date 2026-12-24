@@ -50,7 +50,7 @@ Status key: **automated** = enforced or computed by this module and exercised by
 
 ## SAR
 
-- [ ] **SAR-1** (manual) Alert -> manage -> decide -> document. Numina is not a SAR filer; suspicious activity is documented on the payment case and escalated to counsel and, where relevant, to Stripe.
+- [ ] **SAR-1** (manual) Alert -> manage -> decide -> document. Numina is not a SAR filer; suspicious activity is documented on the payment case and escalated to counsel and, where relevant, to any configured payment provider (none is currently configured).
   - Source: Suspicious Activity Reporting (2014; FAQ notice 2025), https://bsaaml.ffiec.gov/manual/AssessingComplianceWithBSARegulatoryRequirements/04; fetched 2026-11-09
   - Implemented by: `workflow.alertNote`
 - [ ] **SAR-2** (manual) Do not tip off a counterparty that activity has been escalated or reported.
@@ -74,17 +74,17 @@ Status key: **automated** = enforced or computed by this module and exercised by
 
 ## Merchant
 
-- [ ] **STRIPE-1** (automated) No dealings with persons in Cuba, Iran, North Korea, Syria or the Crimea, Donetsk or Luhansk regions, or with restricted-party-list persons.
-  - Source: Prohibited and Restricted Businesses, https://stripe.com/legal/restricted-businesses (source last updated 2026-09-22); fetched 2026-11-09
+- [ ] **MERCHANT-1** (automated) No dealings with persons in Cuba, Iran, North Korea, Syria or the Crimea, Donetsk or Luhansk regions, or with restricted-party-list persons.
+  - Source: Numina provider-neutral merchant policy (internal; no payment provider configured), internal policy (source last updated 2026-12-24); fetched 2026-12-24
   - Implemented by: `merchant-rules.counterpartyMerchantFindings`
-- [ ] **STRIPE-2** (automated) No management consulting or IT consultancy services to any person located in Russia.
-  - Source: Prohibited and Restricted Businesses, https://stripe.com/legal/restricted-businesses (source last updated 2026-09-22); fetched 2026-11-09
+- [ ] **MERCHANT-2** (automated) No management consulting or IT consultancy services to any person located in Russia.
+  - Source: Numina provider-neutral merchant policy (internal; no payment provider configured), internal policy (source last updated 2026-12-24); fetched 2026-12-24
   - Implemented by: `merchant-rules.counterpartyMerchantFindings`
-- [ ] **STRIPE-3** (automated) Public offering text contains no prohibited categories (ICOs, get-rich-quick, P2P money transmission...) and no restricted financial-services claims (treasury, crypto, lending, escrow, stored value) without Stripe approval.
-  - Source: Prohibited and Restricted Businesses, https://stripe.com/legal/restricted-businesses (source last updated 2026-09-22); fetched 2026-11-09
+- [ ] **MERCHANT-3** (automated) Public offering text contains no prohibited categories (ICOs, get-rich-quick, P2P money transmission...) and no restricted financial-services claims (treasury, crypto, lending, escrow, stored value) without documented approval.
+  - Source: Numina provider-neutral merchant policy (internal; no payment provider configured), internal policy (source last updated 2026-12-24); fetched 2026-12-24
   - Implemented by: `merchant-rules.scanText (npm run compliance -- merchant-scan --path <dir>)`
-- [ ] **STRIPE-4** (automated) Re-check the Stripe list at least every 180 days (gate fails when the recorded source date is older).
-  - Source: Prohibited and Restricted Businesses, https://stripe.com/legal/restricted-businesses (source last updated 2026-09-22); fetched 2026-11-09
+- [ ] **MERCHANT-4** (automated) Re-check the merchant policy at least every 180 days (gate fails when the recorded policy date is older).
+  - Source: Numina provider-neutral merchant policy (internal; no payment provider configured), internal policy (source last updated 2026-12-24); fetched 2026-12-24
   - Implemented by: `selfcheck (merchant rules)`
 
 ## Governance
@@ -105,4 +105,4 @@ Status key: **automated** = enforced or computed by this module and exercised by
 - `ffiec_structuring`: Appendix G - Structuring (2014) — https://bsaaml.ffiec.gov/manual, fetched 2026-11-09
 - `ofac_sls`: OFAC Sanctions List Search (manual cross-check) — https://ofac.treasury.gov/sanctions-list-search-tool, fetched 2026-11-09
 - `ofac_sls_files`: OFAC Sanctions List Service exports (SDN + CONS_*) — https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV, fetched 2026-11-09
-- `stripe_restricted`: Prohibited and Restricted Businesses — https://stripe.com/legal/restricted-businesses (last updated 2026-09-22), fetched 2026-11-09
+- `merchant_policy`: Numina provider-neutral merchant policy (internal; no payment provider configured) — internal policy (last updated 2026-12-24), fetched 2026-12-24

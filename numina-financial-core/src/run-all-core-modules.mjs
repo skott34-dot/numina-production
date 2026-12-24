@@ -3,8 +3,6 @@ import { NuminaTreasuryEngine } from './treasury-engine.mjs';
 import { NCUAScheduleJManager } from './ncua-schedule-j.mjs';
 import { NCUASimulationExporter } from './ncua-simulation-exporter.mjs';
 import { SettlementRailConnector } from './settlement-rail-connector.mjs';
-import { StripeTreasuryConnector } from './stripe-treasury-connector.mjs';
-import { StripeTreasuryBridge } from './stripe-treasury-bridge.mjs';
 import { CloudHsmKmsVerifier } from './cloud-hsm-kms-verifier.mjs';
 import { canonicalizeJson, publicKeyFingerprint, signedMessage } from './security-utils.mjs';
 import { loadConnectorConfig } from './connector-config.mjs';
@@ -63,21 +61,7 @@ console.log('[*] 3. Settlement Rail Connector:');
 console.log(`    Mode:              READ_ONLY (Fail-Closed)`);
 console.log(`    Settlement Writes: Gated & External Submissions Disabled`);
 
-// 4. Initialize Stripe Treasury Bridge & Connector
-const stripeConnector = new StripeTreasuryConnector({
-  config,
-  secretResolver: async () => 'mock_stripe_key',
-  http: { requestJson: async () => ({ id: 'fa_test_001', status: 'active' }) }
-});
-const stripeBridge = new StripeTreasuryBridge(treasury, scheduleJ, {
-  webhookSecret: 'whsec_test_secret_726e35da'
-});
-
-console.log('[*] 4. Stripe Treasury Connector & Bridge:');
-console.log(`    App Integration:   com.numinalabs.treasury v0.1.0`);
-console.log(`    Webhook Bridge:    Strict HMAC-SHA256 signature verification active`);
-
-// 5. Cloud HSM KMS Keypin Resolution & Verification
+// 4. Cloud HSM KMS Keypin Resolution & Verification
 const keyName = 'projects/project-0317d6c9-e943-409e-83f/locations/us-central1/keyRings/numina-ring/cryptoKeys/authority/cryptoKeyVersions/1';
 const { publicKey } = crypto.generateKeyPairSync('ed25519');
 const pem = publicKey.export({ type: 'spki', format: 'pem' });
@@ -93,14 +77,14 @@ const hsmVerifier = new CloudHsmKmsVerifier({
   }
 });
 
-console.log('[*] 5. Cloud HSM / KMS Keypin Integrity:');
+console.log('[*] 4. Cloud HSM / KMS Keypin Integrity:');
 const fetched = await hsmVerifier.getPublicKey(keyName);
 console.log(`    KMS Key Name:      ${keyName}`);
 console.log(`    Pinned Digest:     ${fetched.fingerprint}`);
 console.log(`    Keypin Match:      ${fetched.fingerprint === calculatedPin ? 'EXACT PARITY (PASS)' : 'MISMATCH'}`);
 
-// 6. Security Utils Determinism
-console.log('[*] 6. Security Utils Determinism:');
+// 5. Security Utils Determinism
+console.log('[*] 5. Security Utils Determinism:');
 const canonical = canonicalizeJson({ b: 2, a: 1 });
 console.log(`    Canonical JSON:    ${canonical}`);
 const hash = crypto.createHash('sha256').update(canonical).digest('hex');

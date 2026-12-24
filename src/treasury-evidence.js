@@ -1,7 +1,7 @@
 import {controlHash,controlError} from './control.js';
 import {readControl} from './control-store.js';
 import {createNuminaTreasury} from './native-treasury.js';
-import {readStripeTreasury,STRIPE_TREASURY_FINANCIAL_ACCOUNT,TREASURY_PROVIDER_ROUTES} from './stripe-treasury.js';
+import {readProviderTreasury,TREASURY_PROVIDER_ROUTES} from './provider-treasury.js';
 import {treasuryDocumentHttp} from './treasury-documents.js';
 import {frontierManifestView,frontierSign} from './frontier.js';
 import {canonicalTreasuryReference} from './treasury-alignment.js';
@@ -12,9 +12,9 @@ export const TREASURY_EVIDENCE_ROUTE='/api/control/v2/treasury/evidence';
 
 function treasuryProviderRecords(observation){
   const record=observation?.record,base='/source/providerObservation/record';
-  const authenticated=observation?.status==='OBSERVED'&&observation.authentication==='server_held_stripe_read_credential'
-    &&record?.schema==='numina.stripe.treasury.v1'&&record.provider==='NUMINA'&&record.transportProvider==='NUMINA'&&record.connection==='read_only'
-    &&record.account?.id===STRIPE_TREASURY_FINANCIAL_ACCOUNT&&record.account.livemode===true
+  const authenticated=observation?.status==='OBSERVED'&&observation.authentication==='server_held_provider_read_credential'
+    &&record?.schema==='numina.provider.treasury.v1'&&record.provider==='NUMINA'&&record.transportProvider==='NUMINA'&&record.connection==='read_only'
+    &&typeof record.account?.id==='string'&&record.account.id.length>0&&record.account.livemode===true
     &&['open','closed'].includes(record.account.status)&&Array.isArray(record.reported_currencies);
   const currencies={};
   for(const currency of ['usd','usdc','nusd']){
@@ -56,7 +56,7 @@ export async function treasuryEvidencePayload({treasury,frontier,providerObserva
     canonicalTreasury:{source:'/source/canonicalTreasury',id:canonicalReady?canonical.id:null,route:'/api/control/v1/treasury',
       revision:native.revision??null,head:native.head??null,status:native.status==='NOT_INITIALIZED'?'NOT_INITIALIZED':canonicalReady?'JOURNAL_VERIFIED_MODELED_ONLY':'NOT_VERIFIED'},
     records:{nativeTreasury:{source:'/records/nativeTreasury',status:records.nativeTreasury.verification.status,treasuryRef:structuredClone(treasuryRef)},
-      stripe:{source:'/records/providerBalances',status:records.providerBalances.verification.status,currencies:structuredClone(records.providerBalances.currencies),treasuryRef:structuredClone(treasuryRef)},
+      provider:{source:'/records/providerBalances',status:records.providerBalances.verification.status,currencies:structuredClone(records.providerBalances.currencies),treasuryRef:structuredClone(treasuryRef)},
       bank:{source:'/records/bankFunding',status:records.bankFunding.verification.status,treasuryRef:structuredClone(treasuryRef)},
       supportingDocuments:{source:'/records/supportingDocuments',status:records.supportingDocuments.verification.status,complete:source.supportingDocuments?.complete===true,treasuryRef:structuredClone(treasuryRef)}},
     depositReadiness:{status:'NOT_READY',submissionPerformed:false,settlementPerformed:false,receipt:null,externalSubmissionImplemented:false,
@@ -86,7 +86,7 @@ export async function readTreasuryEvidence(env,actor){
   // Check signing configuration before requesting any external observation.
   await frontierSign({scope:'configuration-check'},env);
   const [provider,documents]=await Promise.allSettled([
-    readStripeTreasury(env),
+    readProviderTreasury(env),
     treasuryDocumentHttp(new Request('https://numinalabs.xyz/api/control/v1/treasury-documents'),env,actor).then(async response=>{
       if(!response.ok)controlError('DOCUMENT_RECORD_UNAVAILABLE',503);
       return response.json();
@@ -94,7 +94,7 @@ export async function readTreasuryEvidence(env,actor){
   ]);
   const after=await readControl(env.DB);
   if(after.revision!==before.revision||after.head_hash!==before.head_hash)controlError('TREASURY_SNAPSHOT_CHANGED',409);
-  const providerObservation=provider.status==='fulfilled'?{status:'OBSERVED',authentication:'server_held_stripe_read_credential',record:provider.value}:{status:'UNAVAILABLE',record:null};
+  const providerObservation=provider.status==='fulfilled'?{status:'OBSERVED',authentication:'server_held_provider_read_credential',record:provider.value}:{status:'UNAVAILABLE',record:null};
   const supportingDocuments=documents.status==='fulfilled'?{status:'OBSERVED',record:documents.value,complete:documents.value.next_cursor===null}:{status:'UNAVAILABLE',record:null,complete:false};
   const payload=await treasuryEvidencePayload({treasury,frontier:frontierManifestView(before.manifest),providerObservation,supportingDocuments,capturedAt:new Date().toISOString()});
   return frontierSign(payload,env);

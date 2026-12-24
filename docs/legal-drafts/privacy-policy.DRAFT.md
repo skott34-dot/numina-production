@@ -1,14 +1,14 @@
 <!-- DRAFT — NOT PUBLISHED — ATTORNEY REVIEW REQUIRED. Adapted from Automattic Legalmattic (CC BY-SA 4.0). -->
 # Numina Labs Privacy Policy (DRAFT)
 
-**DRAFT for attorney review — not in effect, not published.** Prepared 2026-11-09.
+**DRAFT for attorney review — not in effect, not published.** Prepared 2026-11-09. Updated 2026-12-24: no payment provider is currently configured or used.
 
 > **Licence and attribution.** This document is adapted from the Automattic *Privacy Policy* in
 > Legalmattic (https://github.com/Automattic/legalmattic, file `Privacy-Policy.md`, commit
 > `8e483c4262ce8ab8f12e907afddd5a5b550ce5d6`), © Automattic Inc., licensed under the
 > Creative Commons Attribution-ShareAlike 4.0 International licence
 > (https://creativecommons.org/licenses/by-sa/4.0/). Changes: rewritten for a single consulting practice,
-> sections removed or condensed, KYC/sanctions-screening and Stripe sections added. This adapted document is
+> sections removed or condensed, KYC/sanctions-screening sections added, and payment-provider sections removed on 2026-12-24 because no payment provider is currently used. This adapted document is
 > likewise licensed under **CC BY-SA 4.0**. Automattic does not endorse Numina Labs.
 
 > Not legal advice. Does not create an attorney-client relationship. Attorney review is pending
@@ -30,7 +30,7 @@ We are **SK Consulting LLC, doing business as Numina Labs**, a consulting practi
 - We do not use advertising trackers. [OPS: confirm analytics, if any.]
 
 ### Information from other sources
-- **Payment information from Stripe**, such as payment status, amount, the card's country and last four digits. Card numbers are handled by Stripe and are not stored by us.
+- **Payment information**: no payment provider is currently configured or used, and we do not collect card numbers through this site. If a payment provider is engaged in future, this policy will be updated first to describe the payment information received from that provider.
 - **Public government sanctions lists** (for example the U.S. Treasury OFAC SDN and consolidated lists) that we compare names against.
 
 ## How and why we use information
@@ -42,7 +42,7 @@ Where privacy laws require a legal basis, we rely on performance of a contract, 
 
 ## Sharing information
 We do not sell personal information. We share it only:
-- with **service providers** who help us operate (Stripe for payments; our hosting/CDN provider), under their terms;
+- with **service providers** who help us operate (our hosting/CDN provider; no payment provider is currently engaged), under their terms;
 - with a **licensed identity-verification provider**, if we engage one in future (we will update this policy first);
 - with **legal advisers**, or with **authorities** when the law requires it (for example a sanctions report);
 - in connection with a business transfer, subject to this policy.

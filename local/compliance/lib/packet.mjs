@@ -2,7 +2,7 @@
 import {outputSha256, SIGNER_LABEL, verifySignoff} from './signoff-core.mjs';
 import {approvalBlockers, OFAC_SLS_URL} from './workflow.mjs';
 import {partiesOf} from './kyc-schema.mjs';
-import {STRIPE_SOURCE} from './merchant-rules.mjs';
+import {MERCHANT_POLICY} from './merchant-rules.mjs';
 import {loadConfig} from './util.mjs';
 
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
@@ -60,7 +60,7 @@ export function buildPacket(c, {config = loadConfig(), now = new Date(), signers
         L.push('', `Manual cross-check (human, not automated) in [OFAC Sanctions List Search](${OFAC_SLS_URL}): ${m ? `**${m.result}** by ${esc(m.by)} at ${m.at}${m.note ? ` — ${esc(m.note)}` : ''}` : '☐ not yet recorded'}`, '');
       }
     }
-    if (c.merchantRules?.length) { L.push('## Merchant rules (Stripe prohibited/restricted)', '', `Source: ${STRIPE_SOURCE.url} (last updated ${STRIPE_SOURCE.lastUpdated})`, ''); for (const f of c.merchantRules) L.push(`- **${f.level}** ${f.rule}: ${f.detail}`); L.push(''); }
+    if (c.merchantRules?.length) { L.push('## Merchant rules (provider-neutral policy)', '', `Source: ${MERCHANT_POLICY.name} (last updated ${MERCHANT_POLICY.lastUpdated})`, ''); for (const f of c.merchantRules) L.push(`- **${f.level}** ${f.rule}: ${f.detail}`); L.push(''); }
   } else {
     L.push('## Payments under review', '', `Counterparty: \`${esc(c.counterpartyId)}\` · KYC case: \`${esc(c.kycCaseId ?? 'none')}\``, '');
     L.push('| Id | Amount | Currency | When | Type | Country |', '| --- | --- | --- | --- | --- | --- |');

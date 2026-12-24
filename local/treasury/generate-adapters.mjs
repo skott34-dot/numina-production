@@ -12,7 +12,7 @@ export function render(){
   const files={};
   for(const t of registry.tools){
     if(!NAME.test(t.name))throw new Error(`bad tool name ${t.name}`);
-    files[`${t.name}.mjs`]=`${HEADER}// ${t.group}: ${t.description}\n// status: ${t.status} | access: ${t.access} | moves money: ${t.movesMoney===true?'yes':'no'} | Stripe human confirmation: ${t.stripeHumanConfirmation}\n// source: ${t.source}\nimport {makeAdapter} from '../adapter-core.mjs';\nexport default makeAdapter(${JSON.stringify(t.name)});\n`;
+    files[`${t.name}.mjs`]=`${HEADER}// ${t.group}: ${t.description}\n// status: ${t.status} | access: ${t.access} | moves money: ${t.movesMoney===true?'yes':'no'} | human confirmation: ${t.humanConfirmation}\n// source: ${t.source}\nimport {makeAdapter} from '../adapter-core.mjs';\nexport default makeAdapter(${JSON.stringify(t.name)});\n`;
   }
   files['index.mjs']=HEADER+registry.tools.map((t,i)=>`import a${i} from './${t.name}.mjs';`).join('\n')+`\nexport const ADAPTERS=Object.freeze({${registry.tools.map((t,i)=>`${JSON.stringify(t.name)}:a${i}`).join(',')}});\n`;
   return files;

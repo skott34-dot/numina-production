@@ -11,7 +11,7 @@ Use the [deployment readiness workspace](https://numinalabs.xyz/deployment-readi
 ## 1. Resolve and encode the exact request
 
 - Verify the intended network identity through its authenticated RPC, including chain ID and genesis block hash. Confirm the signing sender, nonce, fee asset, gas estimate and fee budget on that network.
-- Resolve the NUSD token recipient as an address able to hold NUSD on that network. A Stripe USDC deposit address or bank-account reference is not a substitute.
+- Resolve the NUSD token recipient as an address able to hold NUSD on that network. A provider USDC deposit address (Provider USDC is currently disabled) or bank-account reference is not a substitute.
 - Resolve each review finding using its actual supporting evidence, including security, issuer/jurisdictions, custody/reserves, redemption operations, financial-crime controls, role custody, incident recovery and settlement integration. Owner approval is recorded separately from those findings.
 - The approved initial supply is **500000000000000 NUSD**, or **500000000000000000000 base units**. This positive amount **mints during deployment**. Zero issuance requires an explicitly revised request and policy, with a freshly encoded draft and new request/policy hashes.
 - Use the reviewed uncapped v3 artifact and its eight constructor parameters: `initialSupplyBaseUnits`, `initialRecipient`, `admin`, `issuer`, `minter`, `pauser`, `adminDelaySeconds`, `approvedIssuerPolicyHash`. Never feed it through the retained capped v2 nine-parameter encoder.

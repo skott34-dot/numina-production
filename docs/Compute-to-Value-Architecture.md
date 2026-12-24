@@ -35,6 +35,6 @@ Before enabling an adapter/payment route, verify implementation, security review
 
 ## Commercial presentation
 
-NUSD is the target unit throughout compute-to-value services. Existing professional-service prices and payment contracts require explicit changes through their own supported commercial flow; this specification does not claim existing USD/Stripe transactions were converted. Distinguish implemented integrations from intended universal coverage, and order volume from holdings, treasury value, revenue and profit.
+NUSD is the target unit throughout compute-to-value services. Existing professional-service prices and payment contracts require explicit changes through their own supported commercial flow; this specification does not claim existing USD or payment-provider transactions (no payment provider is currently used) were converted. Distinguish implemented integrations from intended universal coverage, and order volume from holdings, treasury value, revenue and profit.
 
 The [NUSD status](https://numinalabs.xyz/api/nusd/v1/status) records unresolved backing and rights evidence. Software creation and value transmission require model-specific analysis; no exemption is claimed. [FinCEN guidance](https://www.fincen.gov/resources/statutes-regulations/administrative-rulings/application-fincens-regulations-virtual)

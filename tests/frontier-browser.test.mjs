@@ -27,7 +27,7 @@ async function accountView(funding={},initialized=true){
     await bootstrapControl(db,owner,Math.floor(Date.now()/1000));const row=await readControl(db);
     const treasury=createNuminaTreasury({db,root:owner,principal:owner});
     if(initialized)await treasury.writeTreasury({id:'ui-treasury',expectedRevision:row.revision,expectedHead:row.head_hash,Principal:owner,Authority:'NUMINA',Objective:'treasury.initialize',Intent:{operation:'INITIALIZE',reason:'Isolated UI fixture'}});
-    return alignTreasuryAccounts(await treasury.readTreasury(),{accounts:[{id:'existing',provider:'stripe',legalEntity:'Owner',accountLabel:'Existing reference',providerAccountReference:'original-reference'}],...funding});
+    return alignTreasuryAccounts(await treasury.readTreasury(),{accounts:[{id:'existing',provider:'provider-usdc',legalEntity:'Owner',accountLabel:'Existing reference',providerAccountReference:'original-reference'}],...funding});
   }finally{db.close();}
 }
 function harness(view,override=()=>null,adjustmentClient=null){
@@ -38,7 +38,7 @@ function harness(view,override=()=>null,adjustmentClient=null){
     let body;
     if(path.endsWith('/treasury/accounts'))body=view;
     else if(path.endsWith('/treasury/policy'))body={activation:{policyHash:'policy'},policyHash:'policy',policy:{id:'policy'}};
-    else if(path.endsWith('/stripe-treasury'))return Response.json({error:'Unavailable'},{status:503});
+    else if(path.endsWith('/provider-treasury'))return Response.json({error:'Unavailable'},{status:503});
     else if(path.endsWith('/state'))body={revision:1,requests:[]};
     else if(path==='/v5/release/manifest')body=applicationManifest();
     else body={livemode:true,version:'5.0.0',providers:[]};
@@ -100,7 +100,7 @@ test('frontier rejects a mixed treasury account snapshot before rendering native
 
 test('frontier never renders provider verification substituted for an owner designation',async()=>{
   for(const initialized of [false,true]){
-    const view=await accountView({accounts:[{id:'existing',provider:'stripe',legalEntity:'Owner',accountLabel:'Existing reference',providerAccountReference:'original-reference',source:'owner_designation',providerOwnershipVerified:false}]},initialized);
+    const view=await accountView({accounts:[{id:'existing',provider:'provider-usdc',legalEntity:'Owner',accountLabel:'Existing reference',providerAccountReference:'original-reference',source:'owner_designation',providerOwnershipVerified:false}]},initialized);
     view.accounts[0].providerOwnershipVerified=true;
     const h=harness(view);
     try{
@@ -136,6 +136,6 @@ test('a refreshed frontier ignores an older pending snapshot and preserves accou
 });
 
 test('late provider reads cannot restore balances after frontier access is lost',async()=>{
-  const pending=deferred();const h=harness(await accountView(),path=>path.endsWith('/stripe-treasury')?pending.promise:null);
-  try{await settled();assert.ok(h.get('#treasury-balances').children.length);h.events['numina-owner-access-lost']();pending.resolve(Response.json({schema:'numina.stripe.treasury.v1',account:{livemode:true,name:'Late private provider'},balances:{},observed_at:'test'}));await settled();assert.equal(h.get('#treasury-balances').children.length,0);assert.equal(h.get('#accounts').children.length,0);}finally{h.close();}
+  const pending=deferred();const h=harness(await accountView(),path=>path.endsWith('/provider-treasury')?pending.promise:null);
+  try{await settled();assert.ok(h.get('#treasury-balances').children.length);h.events['numina-owner-access-lost']();pending.resolve(Response.json({schema:'numina.provider.treasury.v1',account:{livemode:true,name:'Late private provider'},balances:{},observed_at:'test'}));await settled();assert.equal(h.get('#treasury-balances').children.length,0);assert.equal(h.get('#accounts').children.length,0);}finally{h.close();}
 });

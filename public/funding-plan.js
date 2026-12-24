@@ -10,7 +10,7 @@ export function renderTreasuryReconciliation(receipt,treasury){
   panel.append(node('h4','Treasury reconciliation'),node('p','One native treasury reference · journal revision '+payload.revision),node('p','Snapshot captured '+record.capturedAt));
   const list=node('dl',''),row=(label,value)=>{const group=node('div','');group.append(node('dt',label),node('dd',value));list.append(group);};
   row('Numina-native record',status(record.records?.nativeTreasury?.status));
-  for(const unit of ['usd','usdc'])row('Stripe '+unit.toUpperCase()+' available balance',status(record.records?.stripe?.currencies?.[unit]?.balances?.available?.verification?.status));
+  for(const unit of ['usd','usdc'])row('Provider '+unit.toUpperCase()+' available balance (disabled)',status(record.records?.provider?.currencies?.[unit]?.balances?.available?.verification?.status));
   row('Bank of America',status(record.records?.bank?.status));
   const documents=record.records?.supportingDocuments;
   row('Supporting documents',documents?.status==='OWNER_UPLOADED_UNVERIFIED'?'Stored files; issuer and contents unverified'+(documents.complete?'':' (partial list)'):'Unavailable');

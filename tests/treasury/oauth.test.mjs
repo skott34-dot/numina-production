@@ -6,7 +6,7 @@ import {login,pkcePair,OAuthError} from '../../local/treasury/oauth.mjs';
 import {createTokenStore} from '../../local/treasury/token-store.mjs';
 import {createTreasuryService} from '../../local/treasury/service.mjs';
 import {guardedFetch} from '../../local/treasury/net-guard.mjs';
-import {listSessions,revokeLocal,STRIPE_REVOKE_RUNBOOK} from '../../local/treasury/sessions.mjs';
+import {listSessions,revokeLocal,REVOKE_RUNBOOK} from '../../local/treasury/sessions.mjs';
 import {startMockServer} from './mock-mcp-server.mjs';
 import {defaultConfig} from '../../local/treasury/config.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
@@ -52,9 +52,9 @@ test('OAuth 2.1 + PKCE login against the mock AS: loopback redirect, resource in
     assert.doesNotMatch(JSON.stringify(list),/mock_at_|mock_rt_|mock-client-/);
     assert.equal(list.find(x=>x.profile==='live').stored,false);
     const rv=revokeLocal(t.config,'sandbox',t.env);assert.equal(rv.deleted,true);assert.ok(!existsSync(p.auth.tokenFile));
-    assert.deepEqual(rv.stripeSide,STRIPE_REVOKE_RUNBOOK);assert.ok(STRIPE_REVOKE_RUNBOOK.yourSessions.some(x=>/Revoke access/.test(x)));
-    assert.match(STRIPE_REVOKE_RUNBOOK.auth,/OAuth 2\.1 only/);
-    assert.equal('agentApiKeys' in STRIPE_REVOKE_RUNBOOK,false);
+    assert.deepEqual(rv.providerSide,REVOKE_RUNBOOK);assert.ok(REVOKE_RUNBOOK.yourSessions.some(x=>/Revoke access/.test(x)));
+    assert.match(REVOKE_RUNBOOK.auth,/OAuth 2\.1 only/);
+    assert.equal('agentApiKeys' in REVOKE_RUNBOOK,false);
     const after=await createTreasuryService({config:t.config,env:t.env,fetchImpl:fetch}).call('get_balance_summary',{},{profile:'sandbox'});
     assert.equal(after.status,'blocked');assert.equal(after.reason,'MCP_NO_CREDENTIAL');
   }finally{await t.teardown();}

@@ -5,21 +5,21 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {loadChecklist, renderChecklist} from '../../local/compliance/lib/checklist.mjs';
 import {composeFindings, checkComposeFiles, checkChecklistAndMapping} from '../../local/compliance/lib/configs.mjs';
-import {STRIPE_SOURCE} from '../../local/compliance/lib/merchant-rules.mjs';
+import {MERCHANT_POLICY} from '../../local/compliance/lib/merchant-rules.mjs';
 import {SCHEMA} from '../../local/compliance/lib/kyc-schema.mjs';
 import {MODULE_ROOT, REPO_ROOT} from '../../local/compliance/lib/util.mjs';
 
 const read = (p) => readFileSync(join(MODULE_ROOT, p), 'utf8');
 
-test('checklist cites FFIEC CIP, CDD, SAR, OFAC, red flags plus Stripe, each with URL and date', () => {
+test('checklist cites FFIEC CIP, CDD, SAR, OFAC, red flags plus the merchant policy, each with date', () => {
   const cl = loadChecklist();
   const byArea = (a) => cl.items.filter((i) => i.area === a);
   for (const a of ['CIP', 'CDD', 'OFAC', 'SAR', 'Red flags', 'Merchant']) assert.ok(byArea(a).length, a);
   assert.match(cl.sources.ffiec_cip.url, /^https:\/\/bsaaml\.ffiec\.gov\/manual\//);
   assert.match(cl.sources.ffiec_ofac.section, /Office of Foreign Assets Control/);
   assert.match(cl.sources.ffiec_red_flags.section, /Appendix F/);
-  assert.equal(cl.sources.stripe_restricted.url, STRIPE_SOURCE.url);
-  assert.equal(cl.sources.stripe_restricted.sourceDate, STRIPE_SOURCE.lastUpdated);
+  assert.equal(cl.sources.merchant_policy.url, undefined);
+  assert.equal(cl.sources.merchant_policy.sourceDate, MERCHANT_POLICY.lastUpdated);
   for (const i of cl.items) {
     assert.ok(cl.sources[i.source], `${i.id} source`);
     assert.match(cl.sources[i.source].fetched, /^\d{4}-\d{2}-\d{2}$/);

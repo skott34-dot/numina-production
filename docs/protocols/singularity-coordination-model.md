@@ -49,7 +49,7 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": "AGENTS.md",
       "role": "protocol-text",
-      "sha256": "7be3534de623e90677c8ee1710f98460e0d3210e7d8075196140a64282b6593d"
+      "sha256": "b4bbeb25358b8ee0ef4fc46fbca327e3965e3b8a7e4d6fc6e99b0287fe1acce5"
     },
     {
       "path": "GEMINI.md",
@@ -69,12 +69,12 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": "scripts/source-alignment.mjs",
       "role": "alignment-check",
-      "sha256": "82f64c3c0df4ce97f0e55cfadf03c81a4cb4e8387ab49e835b80d9ba9cb17c5b"
+      "sha256": "6e6092810c911739779f886043ee371d730d70a383dde7c1ccb8da5a6bf3cf52"
     },
     {
       "path": "scripts/build.mjs",
       "role": "runs-alignment-check",
-      "sha256": "16e10a74ca2d2cdba9e9bd887707e77691d4908166ccf5d23eee9760fe65aff1"
+      "sha256": "b441b01b68a3ffcc4ea957e53626ec9bf1fec03cfaf554e074511987b9901ca9"
     },
     {
       "path": "config/numina-release.v1.json",
@@ -94,7 +94,7 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": ".github/workflows/numina.yml",
       "role": "ci-build",
-      "sha256": "473cf31b4a302bf067c2227af52fabf974bd30d1a3bf88abe00d2ed380490037"
+      "sha256": "e7affa8e2f1df3880cbd908c51ba48ba533c63b62ec8194268f7ed596df733fc"
     },
     {
       "path": ".github/workflows/deploy-cloudflare.yml",
@@ -104,7 +104,7 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": ".github/workflows/verify-root-numina.yml",
       "role": "ci-build",
-      "sha256": "65ea921352c80f85bda31331e58b298af96b92d354516223dbd7118464771d31"
+      "sha256": "d761aa8dd94c9135d7537b248c90db7392736e6f9c793161ddbb11dd1f4f20e9"
     }
   ]
 }

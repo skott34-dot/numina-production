@@ -27,7 +27,7 @@ Welcome to the official repository index for **Numina Enterprise** (`Numina-Ente
   - `camt-parser.mjs`: Strict ISO 20022 `camt.053` bank statement electronic parsing.
   - `bofa-cashpro-connector.mjs`: Bank of America mTLS read-only CashPro connector.
   - `cloud-hsm-kms-verifier.mjs`: Google Cloud KMS Ed25519 asymmetric signature verifier.
-  - `stripe-treasury-bridge.mjs`: HMAC-SHA256 Stripe Treasury webhook ingestion.
+  - Payment provider bridge: disabled. No payment provider is currently configured or used.
 
 ### 3. `numina-smart-contracts` (Solidity 0.8.24 Treasury & Revenue Splitter)
 - **Path**: `numina-smart-contracts/`
@@ -41,10 +41,9 @@ Welcome to the official repository index for **Numina Enterprise** (`Numina-Ente
 - **Origin**: `https://numinalabs.xyz`
 - **Security**: 2-year HSTS preload, strict Content-Security-Policy (`default-src 'self'`), zero external CDN drift, Docker containerized.
 
-### 5. `numina-stripe-app` (Treasury Dashboard UI)
-- **Path**: `numina-stripe-app/`
-- **App ID**: `com.numinalabs.treasury` v0.1.0
-- **Package**: `numina-stripe-app-v0.1.0.zip`
+### 5. Payment provider (disabled)
+- No payment provider is currently configured or used.
+- Payment checkout and provider treasury observations are disabled.
 
 ---
 

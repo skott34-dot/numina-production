@@ -11,7 +11,7 @@ Nothing in the clone was edited. Nothing was committed, pushed, deployed, or mer
 | `https://numinalabs.xyz/` | 200 (8,904 B) | STALE. Title `Numina Labs | Emerging technology for global enterprise`. `$1,500` ×3 visible (`Operational Agent Diagnostic · $1,500`, `Pay $1,500`, `fixed-fee ($1,500)`). `$5,000` ×0. |
 | `https://numinalabs.xyz/nn-llm` | 404 (0 B) | STALE. Page exists in branch (`nn-llm.html`, 28,531 B) but not deployed. |
 | `https://numinalabs.xyz/master-spec` | 404 (0 B) | STALE. Page exists in branch (`master-spec.html`, 58,004 B) but not deployed. |
-| `https://numinalabs.xyz/services` | 200 (18,950 B) | STALE. `$1,500` ×7, `$5,000` ×0. Meta description still `$1,500 Operational Agent Diagnostic`, `$7,500 Agentic Systems audit`. Live pay links point at the old `$1,500` Stripe payment links. |
+| `https://numinalabs.xyz/services` | 200 (18,950 B) | STALE. `$1,500` ×7, `$5,000` ×0. Meta description still `$1,500 Operational Agent Diagnostic`, `$7,500 Agentic Systems audit`. Live pay links pointed at old `$1,500` provider payment links (historical audit finding). |
 | `https://numinalabs.xyz/nn-llm.html` | 404 | Same as clean URL — not deployed. |
 | `https://numinalabs.xyz/master-spec.html` | 404 | Same as clean URL — not deployed. |
 | `https://numinalabs.xyz/services.html` | 301 → `/services` | Redirect works; target is the stale page. |

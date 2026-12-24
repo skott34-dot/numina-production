@@ -180,7 +180,7 @@ test('account alignment rejects changed groups and provider claims before and af
       {id:'stripe-alias',provider:'stripe',legalEntity:'Owner',accountLabel:'Alternate label',providerAccountReference:'fa_existing',linkedAt:3,source:'owner_designation',providerOwnershipVerified:false},
       {id:'retired',provider:'bank-of-america',legalEntity:'Owner',accountLabel:'Retired reference',providerAccountReference:'bank_old',linkedAt:0,source:'owner_designation',providerOwnershipVerified:false,supersededBy:'bank'},
       {id:'bank',provider:'bank-of-america',legalEntity:'Owner',accountLabel:'Savings',providerAccountReference:null,linkedAt:2,source:'owner_designation',providerOwnershipVerified:false},
-      {id:'stripe-primary',provider:'stripe',legalEntity:'Owner',accountLabel:'Stripe Treasury',providerAccountReference:'fa_existing',linkedAt:1,source:'owner_designation',providerOwnershipVerified:false}
+      {id:'stripe-primary',provider:'stripe',legalEntity:'Owner',accountLabel:'Provider Treasury',providerAccountReference:'fa_existing',linkedAt:1,source:'owner_designation',providerOwnershipVerified:false}
     ]};
     const before=structuredClone(frontier);
     for(const initialized of [false,true]){
@@ -269,7 +269,7 @@ test('treasury prevents authority substitution, unknown fields, replay mutation 
 test('prepared mint, USDC deposit and bank requests are journaled without changing projection or fabricating receipts',async()=>{
   const db=await fixture();try{
     const api=treasury(db);await api.writeTreasury(await command(db));
-    for(const [operation,data]of [['PREPARE_MINT',{amount:'100',networkReference:'numina-main',destinationReference:'owner-wallet'}],['PREPARE_USDC_DEPOSIT',{amount:'500000000000000',destinationReference:'fa-numina-stripe'}],['PREPARE_BANK_TRANSACTION',{amountMinor:'10000',currency:'USD',destinationReference:'owner-bank'}]]){
+    for(const [operation,data]of [['PREPARE_MINT',{amount:'100',networkReference:'numina-main',destinationReference:'owner-wallet'}],['PREPARE_USDC_DEPOSIT',{amount:'500000000000000',destinationReference:'provider-usdc-destination'}],['PREPARE_BANK_TRANSACTION',{amountMinor:'10000',currency:'USD',destinationReference:'owner-bank'}]]){
       const result=await api.writeTreasury(await command(db,operation,data,operation));
       assert.equal(result.transaction_request.status,'PREPARED');assert.equal(result.transaction_request.receipt,null);assert.equal(result.transaction_request.submission_performed,false);
       if(operation==='PREPARE_USDC_DEPOSIT'){assert.equal(result.transaction_request.kind,'usdc_deposit_request');assert.equal(result.transaction_request.unit,'USDC');assert.equal(result.transaction_request.amount,'500000000000000');}
@@ -366,6 +366,6 @@ test('HTTP exposes one treasury write route, checks owner and origin, and redire
     const read=await worker.fetch(req('treasury'),env);assert.equal(read.headers.get('Cache-Control'),'private, no-store');const readBody=await read.json();assert.equal(readBody.projection.balance,'500000000000000');assert.equal(readBody.softwareTransfer.status,'COMPLETED');assert.equal(readBody.softwareTransfer.clearingStatus,'CLEARED');assert.equal(readBody.softwareTransfer.clearedDate,'2026-08-31');assert.equal(readBody.softwareTransfer.amount,'500000000000000');assert.equal(readBody.softwareTransfer.confirmation,'8000750550');
     const legacy=await worker.fetch(req('treasury-attestation'),env);assert.equal(legacy.status,308);assert.equal(legacy.headers.get('Location'),'/api/control/v1/treasury');
     const alternate=await worker.fetch(req('commands',{id:'wrong-route',expectedRevision:1,type:'treasury',data:{}}),env);assert.equal(alternate.status,409);assert.equal((await alternate.json()).error,'CANONICAL_TREASURY_ROUTE_REQUIRED');
-    const providerBefore=readFileSync(new URL('../src/stripe-treasury.js',import.meta.url),'utf8');assert.equal(providerBefore.includes('createNuminaTreasury'),false);
+    const providerBefore=readFileSync(new URL('../src/provider-treasury.js',import.meta.url),'utf8');assert.equal(providerBefore.includes('createNuminaTreasury'),false);
   }finally{db.close();}
 });

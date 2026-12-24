@@ -9,6 +9,8 @@ Cluster State Root: 726e35da14739512f2ce45e03e394e81766388a28ce4164fed071b2383aa
 Production Cloud Scope: project-0317d6c9-e943-409e-83f | Zone: us-central1-a (VERIFIED)
 Singularity Motto: "Like otters holding hands so they dont drift apart while resting, every agent stays connected without losing its independence. One identity. One purpose. Many coordinated agents. Singularity confirmed. NUMINA aligned."
 
+> **Supersession note, December 24, 2026:** At Samuel's direction, Stripe dependencies are removed provider-neutral. No payment provider is currently configured or used; payment checkout and provider treasury observations are disabled. Current sections below describe the provider-neutral disabled state and supersede any earlier current-state Stripe description. Signed, dated, and historical records that mention Stripe are preserved unchanged as historical evidence and do not describe a current integration.
+
 ALL autonomous agents, subagents, and LLM inference runtimes operating within this verified workspace must enforce the following non-negotiable invariants across all 45 governance sections:
 
 ## 1. skott34-ed25519 Authorization & Fail-Closed Invariants
@@ -224,14 +226,13 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
 - Quarantine Governance: QUARANTINED.md isolates legacy surfaces, Cloud Run deployment holds, and permanently rejects forbidden Asana GID 1219187222788173.
 - Operational State: scratch/numina-doc-alignment and scratch/manifest-verifier are completely synchronized, cryptographically bound, and operational under zero-trust production-locked governance.
 
-## 25. Stripe Enterprise Payment & Treasury Management
+## 25. Payment Provider & Treasury Management (Provider-Neutral, Disabled)
 - Division Ownership: Governed by numina-finance-treasury (#numina-finance-treasury).
-- Cryptographic Webhooks: HMAC-SHA256 signature verification over raw request bytes with 300s timestamp tolerance.
-- Idempotency Invariant: All mutations require PERSISTENT_ATOMIC idempotency keys (stripe:<op>:<key>, 24h TTL).
-- 3-Stage Settlement: Seamless binding with the 3-stage atomic settlement engine; BigInt integer arithmetic (zero floating-point).
-- PCI-DSS v4.0 Tokenization: Zero plaintext cardholder data in logs or server storage; client-side tokenization only.
-- Stripe Connect & Issuing: Programmatic card controls, ACH/Fedwire clearing, and automated 1099-K compliance.
-- Fraud Defense: Stripe Radar risk scoring with automated dispute reserve locks.
+- Current State: No payment provider is currently configured or used. Payment checkout, provider webhooks, card issuing, and provider treasury observations are disabled.
+- Provider-Neutral Model: The treasury aggregate component is `provider-usdc` with provider `provider` and location Provider USDC (disabled). It is a model component only and establishes no provider balance, acceptance, or settlement.
+- Idempotency Invariant: Any future provider mutation requires PERSISTENT_ATOMIC idempotency keys (provider:<op>:<key>, 24h TTL) and a new owner-approved provider integration before use.
+- Settlement Boundary: BigInt integer arithmetic (zero floating-point) remains required; no provider settlement is enabled.
+- Card Data Boundary: Zero plaintext cardholder data in logs or server storage. No card collection is enabled while no provider is configured.
 
 ## 26. Bank of America Commercial Banking & Treasury Management
 - Custodial Ownership: Managed by numina-finance-treasury (#numina-finance-treasury); NCUA Schedule J Accounts J-01..J-08.
@@ -277,7 +278,7 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
 ## 32. The 5-Pillar Global Treasury Architecture
 - Pillar 1 (Bank of America Treasury): Tier-1 commercial custody; CashPro H2H, RTP, FedNow, Fedwire, NACHA ACH (NCUA J-01..J-08).
 - Pillar 2 (Public.io Treasury): Direct US T-bills and high-yield sweeps; Apex custody, SIPC/FDIC backing (NCUA J-18..J-22).
-- Pillar 3 (Stripe Treasury): Programmatic BaaS, merchant liquidity sweeps, commercial card issuing, PCI-DSS v4.0 tokenization.
+- Pillar 3 (Provider USDC, disabled): Provider-neutral USDC model component only; no payment provider is currently configured, and no BaaS, card issuing, or provider observation is enabled.
 - Pillar 4 (Robinhood Treasury): 24/7 liquidity, automated cash sweeps, brokerage API execution, SEC Rule 15c3-3 compliance.
 - Pillar 5 (Numina Native Treasury): Multi-chain 1:1 backing pool (EVM/SVM/Wasm/Move); pure BigInt math; NUSD/USD/USDC/USDG parity.
 - Solvency Invariant: Total liquid reserves across all 5 pillars strictly equal or exceed circulating NUSD (1.5Q supply, 0 burned, unpaused).
@@ -285,8 +286,8 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
 ## 33. Corporate Treasury-as-a-Service (TaaS) & Digital Asset Conversion Gateway
 - Aggregate Master Supply: 1.5 quadrillion NUSD represents the global aggregate total authorized across all operational rails (0 burned, active and unpaused).
 - Corporate Treasury Role: Numina acts as the primary institutional digital asset treasury gateway for enterprises transitioning from fiat into digital assets.
-- 1:1 Zero-Spread Conversion: Guaranteed 1:1 conversion between fiat deposits (BofA, Public.com, Stripe) and tokenized stable liquidity (NUSD/USD/USDC/USDG).
-- Multi-Rail Selection: Corporations choose execution rails dynamically: SVM/EVM for low-latency settlements, ISO 20022/FedNow for inter-bank clearing, Stripe BaaS for commercial cards.
+- 1:1 Model Policy: Declared 1:1 model accounting between fiat-denominated components (BofA, Public.com, Provider USDC disabled) and tokenized stable liquidity (NUSD/USD/USDC/USDG). This policy does not establish provider acceptance or executable conversion.
+- Multi-Rail Selection: Corporations choose execution rails dynamically: SVM/EVM for low-latency settlements and ISO 20022/FedNow for inter-bank clearing. No payment-provider or commercial-card rail is currently enabled.
 - Enterprise Compliance: Triple-entry cryptographic accounting, automated GAAP/IFRS digital asset reporting, NCUA Schedule J alignment, and real-time OFAC/AML screening.
 
 ## 34. Numina Native L3 Token Cryptocurrency & Dual-Token Architecture
@@ -359,9 +360,9 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
 - W3C PROV Immutability: Every code artifact, configuration file, and transaction commits to an unbroken cryptographic transcript anchored to cluster root 726e35da14....
 
 
-## 44. Unified Cross-Platform Victory Audit & Stripe Apps Engine
+## 44. Unified Cross-Platform Victory Audit & Payment Provider State
 - Cross-Platform Audits: `unified_audit_orchestrator.ps1` orchestrates Windows (`audit_acls.ps1`, `audit_services.ps1`, `audit_sizes.ps1`), macOS (`audit_mac_acls.sh`, `audit_mac_services.sh`, `audit_mac_sizes.sh`), and Google Cloud (`audit_gcp_resources.sh`).
-- Stripe App Architecture: `scratch/numina-stripe-app` (`com.numinalabs.treasury`) implements official Stripe Dashboard UI extensions per `https://docs.stripe.com/stripe-apps/upload-install-app`, binding live Stripe events to Numina Native Treasury BigInt state.
+- Payment Provider State: No payment provider app, dashboard extension, webhook, or checkout integration is currently configured or used. Provider surfaces are disabled and provider-neutral.
 - Mobile & Ecosystem Parity: `numina-apple-team` (Xcode Cloud, Swift Concurrency, FileVault, APNs) and `numina-google-play-team` (Play App Bundle, R8/ProGuard) maintain 100% production-optimized build lanes.
 - Canonical Web Presence: `https://numinalabs.xyz` strictly maintained under `numina-website-soc` with TLS 1.3, DNSSEC, DMARC p=reject, and zero-drift state root synchronization.
 
@@ -383,7 +384,7 @@ Numina production is the canonical repository for the hosted site, Worker, local
 
 The README opens with a **Singular identity** section that defines the NUMINA model identity. Read that section in [README.md](README.md). This index does not restate it.
 
-Treasury, NUSD, bank, and Stripe Treasury claims stay in their source documents. Read them there. This index does not copy those claims. Start at [NATIVE-TREASURY.md](NATIVE-TREASURY.md) and the treasury sections already in this file (sections 2, 25–29, 32–33).
+Treasury, NUSD, bank, and Provider USDC (disabled) claims stay in their source documents. Read them there. This index does not copy those claims. Start at [NATIVE-TREASURY.md](NATIVE-TREASURY.md) and the treasury sections already in this file (sections 2, 25–29, 32–33).
 
 ### Repository map
 
@@ -438,7 +439,7 @@ Root [Dockerfile](Dockerfile) is a Cloud Run image. It copies a prebuilt `dist/`
 
 [numina-multi-cloud-topology.yaml](numina-multi-cloud-topology.yaml) is schema `numina.multi-cloud-topology.v1`, `version` `5.0.0`, with `canonicalTopology` `config/numina-topology.v1.json` and `liveVerification` `PENDING_PROVIDER_EVIDENCE`. The Google Cloud block names project `project-0317d6c9-e943-409e-83f`, region `us-central1`, zone `us-central1-a`. Read the file for other clouds. Secret names and treasury details stay in the file.
 
-Environment names from [.env.example](.env.example), names only: `PORKBUN_SMTP_HOST`, `PORKBUN_SMTP_PORT`, `PORKBUN_EMAIL`, `PORKBUN_PASSWORD`, `RECIPIENT_EMAIL`, `EMAIL_SUBJECT`, `NUMINA_STRIPE_TREASURY_READ_KEY`, `NUMINA_STRIPE_TREASURY_FINANCIAL_ACCOUNT`, `DATABASE_URL`, `NEON_DATABASE_URL`, `VERCEL_ENV`, `VERCEL_PROJECT_ID`, `VERCEL_ORG_ID`. Copy none of the values. Real secrets stay in the host secret store. `.gitignore` ignores `.env` and `.env.local`.
+Environment names from [.env.example](.env.example), names only: `PORKBUN_SMTP_HOST`, `PORKBUN_SMTP_PORT`, `PORKBUN_EMAIL`, `PORKBUN_PASSWORD`, `RECIPIENT_EMAIL`, `EMAIL_SUBJECT`, `DATABASE_URL`, `NEON_DATABASE_URL`, `VERCEL_ENV`, `VERCEL_PROJECT_ID`, `VERCEL_ORG_ID`. Copy none of the values. Real secrets stay in the host secret store. `.gitignore` ignores `.env` and `.env.local`.
 
 ### Build and test commands
 
@@ -601,7 +602,7 @@ Recorded so the next agent does not “fix” one side by guessing:
 - **Do not edit** [.github/workflows/](.github/workflows/), other files under `.github/`, or anything under `.agents/` as part of ordinary doc or feature work. This index was added by reading them.
 - **Do not add** a root `vercel.json`. Verify root Numina treats it as a retired provider deployment config.
 - **Do not edit** signed or release artifacts. Link only: [HARDENED_SECURITY_MANIFEST.json](HARDENED_SECURITY_MANIFEST.json), [ALIGNMENT_STATE_RATIFIED.json](ALIGNMENT_STATE_RATIFIED.json), [VICTORY_CERTIFICATE.md](VICTORY_CERTIFICATE.md), [deployment-binding.template.json](deployment-binding.template.json), [verification-policy.template.json](verification-policy.template.json), [numina-release-v4.0.0.tar.gz](numina-release-v4.0.0.tar.gz), [numina-release-v4.0.0.tar.gz.sha256](numina-release-v4.0.0.tar.gz.sha256), `release-evidence/`, `releases/`, `*.dsse.json`, in-toto statements, `*.ed25519.sig64`, and checksum files.
-- **Treasury:** [NATIVE-TREASURY.md](NATIVE-TREASURY.md) is link only. Do not copy treasury, bank, or Stripe Treasury claims into new docs or commits. Do not change treasury or NUSD implementation files unless Sam explicitly asks.
+- **Treasury:** [NATIVE-TREASURY.md](NATIVE-TREASURY.md) is link only. Do not copy treasury, bank, or Provider USDC claims into new docs or commits. Do not change treasury or NUSD implementation files unless Sam explicitly asks.
 - **Email:** [send_porkbun_email.mjs](send_porkbun_email.mjs) sends mail (it loads `.env` and uses the Porkbun SMTP variable names above). Do not run it unless Sam explicitly approves that send.
 - **Host mutation:** do not run [windows-maintenance-suite.ps1](windows-maintenance-suite.ps1) or `register_audit_schedule.ps1 -Action Register` without an explicit request.
 - **Secrets:** never print values from `.env`, `.env.example`, keystores, `*.pem`, `*.key`, or Cloudflare tunnel credentials. `.gitignore` already excludes those tunnel files.

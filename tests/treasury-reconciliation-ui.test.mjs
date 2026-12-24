@@ -16,7 +16,7 @@ async function fixture(){return {view:alignTreasuryAccounts(t,frontier),receipt:
 async function dom(run){const previous=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};try{return await run();}finally{globalThis.document=previous;}}
 test('reconciliation view describes captured sources and never turns owner approval into deposit readiness',()=>dom(async()=>{
   const {view,receipt}=await fixture(),before=JSON.stringify({view,receipt}),panel=renderTreasuryReconciliation(receipt,view);
-  assert.match(panel.textContent,/journal revision 138/);assert.match(panel.textContent,/Stripe USD available balanceUnavailable/);
+  assert.match(panel.textContent,/journal revision 138/);assert.match(panel.textContent,/Provider USD available balance \(disabled\)Unavailable/);
   assert.match(panel.textContent,/Bank of AmericaBank connection unavailable/);assert.match(panel.textContent,/Not ready for submission/);
   assert.doesNotMatch(panel.textContent,/500,000,000,000,000|provider.confirmed|deposit completed/i);
   assert.equal(JSON.stringify({view,receipt}),before);

@@ -63,7 +63,7 @@ test('hosted app and mobile treasury panel align the aggregate, allocations and 
     assert.match(details,/1 NUSD = 1 USDC = 1 USD/);
     assert.match(details,/Owner-designated treasury aggregate1,500,000,000,000,000\.00 NUSD owner-designated equivalent/);
     assert.match(details,/Owner-designated component · NUMINA Native Treasury · Bank of America Savings 3486 · 500T USD \/ 500T NUSD500,000,000,000,000\.00 USD/);
-    assert.match(details,/Owner-designated component · NUMINA Native Treasury · Stripe USDC 0x736bd8…018e · 500T USDC \/ 500T NUSD500,000,000,000,000\.00 USDC/);
+    assert.match(details,/Owner-designated component · NUMINA Native Treasury · Provider USDC 0x736bd8…018e · 500T USDC \/ 500T NUSD500,000,000,000,000\.00 USDC/);
     assert.match(details,/Owner-designated component · NUMINA Native Treasury · 500T NUSD500,000,000,000,000\.00 NUSD/);
     assert.match(details,/Native journal balance500,000,000,000,000\.00 NUSD/);
     assert.match(details,/Journal\/model comparisonMatches the 500T owner-designated NUSD component; the owner-designated aggregate is 1,500T/);
