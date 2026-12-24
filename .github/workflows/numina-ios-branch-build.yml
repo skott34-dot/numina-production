@@ -1,4 +1,4 @@
-name: Numina 4.0 native branch build
+name: Numina 5.0 native branch build
 on:
   push:
     branches:
