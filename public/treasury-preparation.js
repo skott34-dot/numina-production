@@ -75,7 +75,7 @@ export function createTreasuryPreparation({
           Intent: draft.event.Intent, expectedHead: draft.event.expectedHead}};
       const expectedProjection = {...snapshot.projection, last_event_id: draft.event.id,
         transaction_requests: [...snapshot.projection.transaction_requests, draft.transactionRequest]};
-      valid = response.status === 'FINAL' && response.route === 'numina.treasury.v1' && response.execution_scope === 'Numina-native journal'
+      valid = response.status === 'MODELED_ONLY' && response.route === 'numina.treasury.v1' && response.execution_scope === 'Numina-native journal only'
         && typeof response.replayed === 'boolean' && response.mint_event === null && response.bank_transaction === null
         && equal(response.transaction_request, draft.transactionRequest) && equal(event?.result?.transaction_request, draft.transactionRequest)
         && event?.type === 'treasury' && event.id === draft.event.id && event.actor === snapshot.principal
@@ -85,8 +85,8 @@ export function createTreasuryPreparation({
         && advancement.head === response.canonical_proof.hash && advancement.revision === event.revision
         && hash(current?.head) && Number.isSafeInteger(current.revision) && current.revision >= event.revision
         && (current.revision !== event.revision || current.head === response.canonical_proof.hash)
-        && await verifyTreasuryRecord({schema: 'numina.treasury.v1', route: response.route, root: 'NUMINA', principal: snapshot.principal, manifest: 'NUMINA', identity: 'NUMINA', authority: 'NUMINA', source: 'NUMINA', evidence: 'NUMINA', provider: 'NUMINA', provider_verification: true,
-          status: 'READY', revision: event.revision, head: response.canonical_proof.hash,
+        && await verifyTreasuryRecord({schema: 'numina.treasury.v1', route: response.route, root: 'NUMINA', principal: snapshot.principal, manifest: 'NUMINA', identity: 'NUMINA', authority: 'NUMINA', source: 'NUMINA', evidence: 'INTERNAL_JOURNAL_ONLY', provider: 'NOT_INDEPENDENTLY_VERIFIED', provider_verification: false, evidence_status: 'MODELED_ONLY', nativeBackingVerified: false, externalSettlementVerified: false,
+          status: 'MODELED_ONLY', revision: event.revision, head: response.canonical_proof.hash,
           projection: response.projection, canonical_proof: response.canonical_proof, verification_scope: snapshot.verification_scope});
     } catch { valid = false; }
     if (!valid) fail('TREASURY_PREPARATION_PROOF_INVALID', 'The response did not match the reviewed preparation request or its journal proof. Keep the exact request for retry.');

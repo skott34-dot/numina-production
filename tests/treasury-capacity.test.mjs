@@ -33,7 +33,7 @@ test('treasury commits after 2048 journal events and survives restart in the sam
     const treasury=createNuminaTreasury({db,principal:owner,root:owner});
     const event={id:'treasury-beyond-old-cap',expectedRevision:2048,expectedHead:previous,Principal:owner,Authority:'NUMINA',Objective:'treasury.initialize',Intent:{operation:'INITIALIZE',reason:'Isolated capacity regression'}};
     const result=await treasury.writeTreasury(event);
-    assert.equal(result.status,'FINAL');assert.equal(result.head_advancement.revision,2049);
+    assert.equal(result.status,'MODELED_ONLY');assert.equal(result.head_advancement.revision,2049);
     assert.equal(result.head_advancement.previous,previous);
     db.close();db=database(file);
     const reopened=createNuminaTreasury({db,principal:owner,root:owner});
@@ -60,7 +60,7 @@ test('canonical treasury accepts a valid existing manifest beyond 512 KiB',async
       id:'large-manifest-treasury',expectedRevision:before.revision,expectedHead:before.head_hash,
       Principal:owner,Authority:'NUMINA',Objective:'treasury.initialize',Intent:{operation:'INITIALIZE',reason:'Isolated state-size regression'}
     });
-    assert.equal(result.status,'FINAL');
+    assert.equal(result.status,'MODELED_ONLY');
     const after=await readControl(db);
     assert.equal(after.manifest.root,owner);assert.deepEqual(after.manifest.requests,before.manifest.requests);
     assert.equal(after.revision,49);assert.equal(after.eventCount,50);

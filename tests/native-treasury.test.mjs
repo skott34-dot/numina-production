@@ -227,7 +227,7 @@ test('treasury initializes within the existing root, persists and returns actual
     const initial=await readControl(db),api=treasury(db);
     assert.equal((await api.readTreasury()).status,'NOT_INITIALIZED');
     const event=await command(db),result=await api.writeTreasury(event);
-    assert.equal(result.status,'FINAL');assert.equal(result.projection.balance,'500000000000000');assert.equal(result.projection.unit,'NUSD');
+    assert.equal(result.status,'MODELED_ONLY');assert.equal(result.projection.balance,'500000000000000');assert.equal(result.projection.unit,'NUSD');
     for(const field of ['authority','system_of_record'])assert.equal(result.projection[field],'NUMINA');
     assert.equal(result.projection.verification,'VERIFIED');assert.equal(result.mint_event,null);assert.equal(result.bank_transaction,null);
     assert.equal(result.head_advancement.previous,initial.head_hash);assert.equal(await controlHash(result.canonical_proof.event),result.canonical_proof.hash);
@@ -283,7 +283,7 @@ test('prepared mint, USDC deposit and bank requests are journaled without changi
 test('P/A/O/I execution uses the canonical write path and emits its recorded proof',async()=>{
   const db=await fixture();try{
     const event=await command(db),result=await treasury(db).execute(event.Principal,event.Authority,event.Objective,{id:event.id,expectedRevision:event.expectedRevision,expectedHead:event.expectedHead,operation:event.Intent});
-    assert.equal(result.route,'numina.treasury.v1');assert.equal(result.status,'FINAL');assert.equal((await readControl(db)).eventCount,2);
+    assert.equal(result.route,'numina.treasury.v1');assert.equal(result.status,'MODELED_ONLY');assert.equal((await readControl(db)).eventCount,2);
   }finally{db.close();}
 });
 
@@ -307,7 +307,7 @@ test('generic direct control commits cannot write a treasury event',async()=>{
       Intent:event.Intent,expectedHead:event.expectedHead}};
     await assert.rejects(commitControl(db,genericCommand,owner,now()),/CANONICAL_TREASURY_ROUTE_REQUIRED/);
     assert.equal((await treasury(db).readTreasury()).status,'NOT_INITIALIZED');
-    assert.equal((await treasury(db).writeTreasury(event)).status,'FINAL');
+    assert.equal((await treasury(db).writeTreasury(event)).status,'MODELED_ONLY');
   }finally{db.close();}
 });
 
@@ -319,7 +319,7 @@ test('journal insertion failure rolls back the manifest and an exact retry commi
     await assert.rejects(api.writeTreasury(event),/missing_journal_table/);
     db.prepare=prepare;
     assert.equal((await readControl(db)).head_hash,before.head_hash);
-    assert.equal((await api.writeTreasury(event)).status,'FINAL');
+    assert.equal((await api.writeTreasury(event)).status,'MODELED_ONLY');
     assert.equal((await readControl(db)).eventCount,2);
   }finally{db.close();}
 });
@@ -362,7 +362,7 @@ test('HTTP exposes one treasury write route, checks owner and origin, and redire
     assert.equal((await worker.fetch(req('treasury',null,{}),env)).status,401);
     const event=await command(db);
     assert.equal((await worker.fetch(req('treasury',event,{'oai-authenticated-user-id':'test','oai-authenticated-user-email':'owner@example.test',Origin:'https://wrong.test'}),env)).status,403);
-    const result=await worker.fetch(req('treasury',event),env);assert.equal(result.status,200);assert.equal((await result.json()).status,'FINAL');
+    const result=await worker.fetch(req('treasury',event),env);assert.equal(result.status,200);assert.equal((await result.json()).status,'MODELED_ONLY');
     const read=await worker.fetch(req('treasury'),env);assert.equal(read.headers.get('Cache-Control'),'private, no-store');const readBody=await read.json();assert.equal(readBody.projection.balance,'500000000000000');assert.equal(readBody.softwareTransfer.status,'COMPLETED');assert.equal(readBody.softwareTransfer.clearingStatus,'CLEARED');assert.equal(readBody.softwareTransfer.clearedDate,'2026-08-31');assert.equal(readBody.softwareTransfer.amount,'500000000000000');assert.equal(readBody.softwareTransfer.confirmation,'8000750550');
     const legacy=await worker.fetch(req('treasury-attestation'),env);assert.equal(legacy.status,308);assert.equal(legacy.headers.get('Location'),'/api/control/v1/treasury');
     const alternate=await worker.fetch(req('commands',{id:'wrong-route',expectedRevision:1,type:'treasury',data:{}}),env);assert.equal(alternate.status,409);assert.equal((await alternate.json()).error,'CANONICAL_TREASURY_ROUTE_REQUIRED');

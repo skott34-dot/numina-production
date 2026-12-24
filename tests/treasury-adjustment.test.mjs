@@ -50,7 +50,7 @@ test('500T to 1500T commits the reviewed native adjustment with preserved reques
   for (const value of [draft, draft.event, draft.event.Intent]) assert.ok(Object.isFrozen(value));
   assert.equal(draft.canonicalBody, stable(draft.event));
   const result = await client.submit(draft);
-  assert.equal(result.status, 'FINAL');
+  assert.equal(result.status, 'MODELED_ONLY');
   assert.equal(result.projection.balance, draft.afterBalance);
   assert.deepEqual(result.projection.transaction_requests, before.projection.transaction_requests);
   for (const field of ['transaction_request', 'mint_event', 'bank_transaction']) assert.equal(result[field], null);
@@ -175,7 +175,7 @@ test('submission binds response command, balance, requests, authority and head e
   const draft = await client.prepare(input());
   const valid = await api.writeTreasury(draft.event);
   const mutations = [
-    ['not FINAL', r => { r.status = 'READY'; }],
+    ['not MODELED_ONLY', r => { r.status = 'READY'; }],
     ['wrong route', r => { r.route = 'other'; }],
     ['external execution scope', r => { r.execution_scope = 'provider'; }],
     ['invalid replay flag', r => { r.replayed = 'false'; }],
@@ -214,7 +214,7 @@ test('submission binds response command, balance, requests, authority and head e
     await assert.rejects(client.submit(draft), {code: 'TREASURY_ADJUSTMENT_PROOF_INVALID'});
   }
   response = valid;
-  assert.equal((await client.submit(draft)).status, 'FINAL');
+  assert.equal((await client.submit(draft)).status, 'MODELED_ONLY');
 });
 
 test('submission captures response before hashing yields and accepts exact replay after later activity', async t => {

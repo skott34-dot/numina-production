@@ -6,7 +6,7 @@ export function renderTreasuryReconciliation(receipt,treasury){
     canonical?.revision!==payload.revision||canonical?.head!==payload.head||canonical?.id!==(treasury?.canonicalTreasury?.id??null)||record.depositReadiness?.status!=='NOT_READY'||
     record.depositReadiness.externalSubmissionImplemented!==false||record.depositReadiness.submissionPerformed!==false||record.depositReadiness.receipt!==null)throw Error('Reconciliation does not match this treasury snapshot. Refresh the treasury and try again.');
   const panel=node('section','');panel.className='treasury-reconciliation';
-  const status=value=>({VERIFIED:'Native record checked',AUTHENTICATED_OBSERVATION:'Provider observation available',UNAVAILABLE:'Unavailable',NOT_REPORTED:'Not reported',NOT_VERIFIED:'Unverified',BANK_PROVIDER_NOT_CONNECTED:'Bank connection unavailable',ASSET_NOT_VERIFIED:'Asset identity unverified'}[value]??'Unverified');
+  const status=value=>({VERIFIED:'Native record checked',JOURNAL_VERIFIED_MODELED_ONLY:'Native journal checked, modeled only',AUTHENTICATED_OBSERVATION:'Provider observation available',UNAVAILABLE:'Unavailable',NOT_REPORTED:'Not reported',NOT_VERIFIED:'Unverified',BANK_PROVIDER_NOT_CONNECTED:'Bank connection unavailable',ASSET_NOT_VERIFIED:'Asset identity unverified'}[value]??'Unverified');
   panel.append(node('h4','Treasury reconciliation'),node('p','One native treasury reference · journal revision '+payload.revision),node('p','Snapshot captured '+record.capturedAt));
   const list=node('dl',''),row=(label,value)=>{const group=node('div','');group.append(node('dt',label),node('dd',value));list.append(group);};
   row('Numina-native record',status(record.records?.nativeTreasury?.status));

@@ -45,7 +45,7 @@ test('mint then bank use fresh heads, preserve balance, append exact requests an
   assert.equal(a.transaction_request.amount, '1500000000000000');
   assert.equal(b.transaction_request.amount_minor, '50000000000000000');
   for (const result of [a, b]) {
-    assert.equal(result.status, 'FINAL');
+    assert.equal(result.status, 'MODELED_ONLY');
     assert.equal(result.transaction_request.status, 'PREPARED');
     assert.equal(result.transaction_request.submission_performed, false);
     assert.equal(result.transaction_request.receipt, null);

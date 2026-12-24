@@ -774,7 +774,7 @@
     {
       "path": "distribution.json",
       "bytes": 32291,
-      "sha256": "209294a9573e0b87b96ddecf4b67e033636b5831205d51c8e1c14ae112cf3fcd"
+      "sha256": "e6e883561efa1454f00e1ac70b71d717438280dbfe3fc007cd997bd58ffab81f"
     },
     {
       "path": "examples/NVIDIA.md",
@@ -968,8 +968,8 @@
     },
     {
       "path": "src/treasury-proof.js",
-      "bytes": 34218,
-      "sha256": "6cea3628671a8ed8aa00a82537cbe6bb165b0bff765e0f10ad3f1dcf36fcb1e6"
+      "bytes": 35669,
+      "sha256": "031f61a64793966460782e4b27e5347bfa76707c4b651d78a289919a3f76c166"
     },
     {
       "path": "src/treasury-valuation.js",

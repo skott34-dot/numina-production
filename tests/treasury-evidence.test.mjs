@@ -35,10 +35,10 @@ test('owner-only evidence is signed, snapshot-bound and preserves the original j
     assert.equal(p.source.nativeTreasury.projection.balance,'500000000000000');assert.equal(p.source.providerObservation.record.balances.available.usd.value,12500);
     assert.equal(p.source.canonicalTreasury.id,'numina:treasury:NUMINA');assert.equal(p.source.canonicalTreasury.root,'NUMINA');
     assert.equal(p.reconciliation.schema,'numina.treasury.reconciliation.v1');assert.equal(p.reconciliation.status,'NOT_RECONCILED');
-    assert.deepEqual(p.reconciliation.canonicalTreasury,{source:'/source/canonicalTreasury',id:p.source.canonicalTreasury.id,route:'/api/control/v1/treasury',revision:p.revision,head:p.head,status:'VERIFIED'});
+    assert.deepEqual(p.reconciliation.canonicalTreasury,{source:'/source/canonicalTreasury',id:p.source.canonicalTreasury.id,route:'/api/control/v1/treasury',revision:p.revision,head:p.head,status:'JOURNAL_VERIFIED_MODELED_ONLY'});
     assert.equal(p.reconciliation.capturedAt,p.capturedAt);assert.equal(p.reconciliation.depositReadiness.status,'NOT_READY');
     assert.equal(p.reconciliation.depositReadiness.submissionPerformed,false);assert.equal(p.reconciliation.depositReadiness.receipt,null);
-    assert.equal(p.records.nativeTreasury.verification.status,'VERIFIED');assert.equal(p.records.providerBalances.verification.status,'AUTHENTICATED_OBSERVATION');
+    assert.equal(p.records.nativeTreasury.verification.status,'JOURNAL_VERIFIED_MODELED_ONLY');assert.equal(p.records.providerBalances.verification.status,'AUTHENTICATED_OBSERVATION');
     assert.equal(p.records.providerBalances.source,'/source/providerObservation');assert.equal(p.records.bankFunding.verification.status,'BANK_PROVIDER_NOT_CONNECTED');
     const currencies=p.records.providerBalances.currencies;
     assert.equal(currencies.usd.precision,2);assert.equal(currencies.usdc.precision,6);assert.equal(currencies.nusd.precision,null);
@@ -118,11 +118,11 @@ test('owner claims and uploaded-document metadata cannot promote actual funding'
 });
 
 test('native settlement records remain captured internal state without proving external settlement',async()=>{
-  const treasury={root:owner,status:'READY',revision:4,head:'a'.repeat(64),projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'},
+  const treasury={root:owner,status:'MODELED_ONLY',revision:4,head:'a'.repeat(64),projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'},
     aggregateSettlement:{status:'SETTLED',evidenceScope:'NUMINA_MANIFEST_FINAL',receiptId:'native-settlement-fixture',submissionPerformed:true,settlementPerformed:true}};
   const payload=await treasuryEvidencePayload({treasury,frontier:{},providerObservation:{status:'UNAVAILABLE',record:null},supportingDocuments:null,capturedAt:'2026-09-19T00:00:00Z'});
   assert.deepEqual(payload.source.nativeTreasury.aggregateSettlement,treasury.aggregateSettlement);
-  assert.equal(payload.records.nativeTreasury.verification.status,'VERIFIED');
+  assert.equal(payload.records.nativeTreasury.verification.status,'JOURNAL_VERIFIED_MODELED_ONLY');
   assert.equal(payload.fundingVerification.actual_funding,false);assert.equal(payload.fundingVerification.bankConfirmation.verified,false);
   assert.equal(payload.fundingVerification.submissionPerformed,false);assert.equal(payload.fundingVerification.settlementPerformed,false);
   assert.equal(payload.reconciliation.depositReadiness.status,'NOT_READY');assert.equal(payload.reconciliation.depositReadiness.receipt,null);
@@ -158,7 +158,7 @@ test('an observation label alone cannot authenticate currency or balance records
 });
 
 test('reconciliation preserves each captured provider status without aggregating amounts or granting deposit readiness',async()=>{
-  const input={treasury:{root:owner,status:'READY',revision:4,head:'a'.repeat(64),projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'}},
+  const input={treasury:{root:owner,status:'MODELED_ONLY',revision:4,head:'a'.repeat(64),projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'}},
     frontier:{fundingDeclaration:{FUNDED_PLAN:true,bankFundingVerified:true},fundingPlan:{confirmedFunding:{amount:'500000000000000',unit:'USDC'},externalReceipt:{id:'owner-claim'}}},
     providerObservation:{status:'OBSERVED',authentication:'server_held_stripe_read_credential',record:{schema:'numina.stripe.treasury.v1',identity:'NUMINA',treasuryIdentity:'NUMINA',provider:'NUMINA',transportProvider:'NUMINA',connection:'read_only',
       account:{id:STRIPE_TREASURY_FINANCIAL_ACCOUNT,livemode:true,status:'open'},reported_currencies:['usd','usdc','nusd'],
@@ -167,7 +167,7 @@ test('reconciliation preserves each captured provider status without aggregating
     supportingDocuments:{status:'OBSERVED',record:{documents:[{bank_issuer_verified:true}]}},capturedAt:'2026-09-15T12:00:00Z'};
   const before=structuredClone(input),payload=await treasuryEvidencePayload(input),r=payload.reconciliation;
   assert.deepEqual(input,before);assert.equal(payload.evidenceHash,await controlHash(payload.source));
-  assert.equal(r.records.nativeTreasury.source,'/records/nativeTreasury');assert.equal(r.records.nativeTreasury.status,'VERIFIED');
+  assert.equal(r.records.nativeTreasury.source,'/records/nativeTreasury');assert.equal(r.records.nativeTreasury.status,'JOURNAL_VERIFIED_MODELED_ONLY');
   assert.equal(r.records.stripe.source,'/records/providerBalances');assert.equal(r.records.stripe.status,'AUTHENTICATED_OBSERVATION');
   assert.deepEqual(r.records.stripe.currencies,payload.records.providerBalances.currencies);
   assert.equal(r.records.stripe.currencies.usd.balances.available.verification.status,'AUTHENTICATED_OBSERVATION');
@@ -189,7 +189,7 @@ test('reconciliation preserves each captured provider status without aggregating
 });
 
 test('reconciliation fails closed without an initialized canonical projection or authenticated provider record',async()=>{
-  const valid={root:owner,status:'READY',revision:4,head:'a'.repeat(64),projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'}};
+  const valid={root:owner,status:'MODELED_ONLY',revision:4,head:'a'.repeat(64),projection:{balance:'500000000000000',unit:'NUSD',verification:'VERIFIED'}};
   const missingStatus={...valid};delete missingStatus.status;
   for(const treasury of [{...valid,status:'NOT_INITIALIZED',projection:null},{...valid,projection:null},missingStatus,{...valid,root:''},{...valid,head:'invalid'}]){
     const payload=await treasuryEvidencePayload({treasury,frontier:{fundingDeclaration:{FUNDED_PLAN:true}},providerObservation:{status:'UNAVAILABLE',record:null},supportingDocuments:null,capturedAt:'2026-09-15T12:00:00Z'});

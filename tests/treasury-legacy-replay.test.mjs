@@ -47,8 +47,8 @@ function diagnostics(t){const captured=[];t.mock.method(console,'error',value=>c
 test('legacy initialize, adjustment, mint and bank preparation replay exact stored bytes without upgrading metadata',async t=>{
   const DB=await fixture(t),before=await snapshot(DB);
   const record=await treasury(DB).readTreasury();
-  assert.equal(record.status,'READY');assert.equal(record.identity,'NUMINA');
-  assert.deepEqual(record.projection,{...legacyModel,balance:sequence.at(-1).balance,last_event_id:sequence.at(-1).id,transaction_requests:[mint,bank]});
+  assert.equal(record.status,'MODELED_ONLY');assert.equal(record.identity,'NUMINA');
+  assert.deepEqual(record.projection,{...legacyModel,balance:sequence.at(-1).balance,last_event_id:sequence.at(-1).id,transaction_requests:[mint,bank],evidence_status:'MODELED_ONLY',provider_verification:false,nativeBackingVerified:false,externalSettlementVerified:false,externalReceiptRecorded:false,onChainObserved:false,settlementStatus:'NOT_VERIFIED'});
   assert.equal(record.canonical_proof.event.result.projection.identity,undefined);
   assert.equal(record.canonical_proof.hash,before.manifest.results[0].head_hash);
   assert.deepEqual(await snapshot(DB),before);

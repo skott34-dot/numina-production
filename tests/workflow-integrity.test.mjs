@@ -10,7 +10,7 @@ const providerWorkflow=()=>readFileSync(new URL('verify-provider-observations.ym
 
 test('CI runner checker accepts the preserved execution substrates and singular NUMINA identity',()=>{
   const result=execFileSync(process.execPath,['scripts/check-runner-policy.mjs'],{cwd:fileURLToPath(root),encoding:'utf8'});
-  assert.match(result,/NUMINA runner policy verified: 44 preserved hosted declarations; self-hosted execution denied; future runners denied\./);
+  assert.match(result,/NUMINA runner policy verified: 45 preserved hosted declarations; self-hosted execution denied; new runner declarations explicitly allowlisted\./);
 });
 
 test('all external workflow dependencies satisfy the immutable action policy',()=>{
@@ -29,10 +29,9 @@ test('all external workflow dependencies satisfy the immutable action policy',()
 
 test('deployment workflow maintenance cannot initiate an on-chain deployment',()=>{
   const workflow=readFileSync(new URL('deploy-nusd-contracts.yml',workflowDirectory),'utf8');
-  const push=workflow.slice(workflow.indexOf('  push:'),workflow.indexOf('  workflow_dispatch:'));
-  assert.doesNotMatch(push,/^\s*-\s*['"]?\.github\/workflows\//m);
-  assert.match(push,/runtime\/nusd\/contracts\/\*\*/);
+  assert.doesNotMatch(workflow,/^  push:/m);
   assert.match(workflow,/^  workflow_dispatch:/m);
+  assert.match(workflow,/EXECUTE_NUSD_PRODUCTION_DEPLOYMENT/);
 });
 
 test('provider verification workflow invokes existing local verification entrypoints',()=>{
