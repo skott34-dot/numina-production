@@ -23,11 +23,11 @@ function tokenFor(claims,privateKey,kid='numina-test'){
 function claimsFor(now,extra={}){
   return {
     iss:GITHUB_OIDC_ISSUER,aud:MCP_RESOURCE,scope:MCP_SCOPE,
-    sub:'repo:skott34-dot/numina-production:environment:production',
-    repository:'skott34-dot/numina-production',repository_id:'1367647143',
-    repository_owner:'skott34-dot',repository_owner_id:'269050000',
+    sub:'repo:Numina-Enterprise/numina-production:environment:production',
+    repository:'Numina-Enterprise/numina-production',repository_id:'1367647143',
+    repository_owner:'Numina-Enterprise',repository_owner_id:'269050000',
     ref:'refs/heads/main',environment:'production',event_name:'workflow_dispatch',
-    workflow_ref:'skott34-dot/numina-production/.github/workflows/settle-numina-aggregate-model.yml@refs/heads/main',
+    workflow_ref:'Numina-Enterprise/numina-production/.github/workflows/settle-numina-aggregate-model.yml@refs/heads/main',
     runner_environment:'github-hosted',iat:now-5,nbf:now-5,exp:now+300,
     ...extra
   };

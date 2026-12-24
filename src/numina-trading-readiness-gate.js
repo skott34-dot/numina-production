@@ -119,10 +119,8 @@ export class TradingReadinessGate {
     return receipt;
   }
 
-  // Live path: default deny. Even with exact approval this returns an
-  // unexecuted intent only. Approval must bind every exact term, expire,
-  // and be single use. approval: { approvedBy:"Samuel J. Kott",
-  // approvedAtMs, termsHash } where termsHash = sha256Hex(intent terms).
+  // Live path: default deny until a cryptographic owner-approval verifier
+  // and an independently reviewed executor are configured.
   requestLiveIntent(terms, _approval) {
     // Caller-supplied identity strings are forgeable, not owner authorization.
     // No cryptographic owner-approval verifier or live executor is configured.

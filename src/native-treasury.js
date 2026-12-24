@@ -47,7 +47,7 @@ export function createNuminaTreasury({db,principal,root,now=()=>Math.floor(Date.
     const projection=structuredClone(validateTreasuryProjection(row.manifest.nativeTreasury));
     const proof=await proofFor(projection.last_event_id);
     if(!treasuryProjectionEquals(projection,proof.event.result.projection))controlError('TREASURY_PROJECTION_MISMATCH',503);
-    return {...base,status:'MODELED_ONLY',projection,canonical_proof:proof};
+    return {...base,status:'MODELED_ONLY',projection:{...projection,evidence_status:'MODELED_ONLY',provider_verification:false,nativeBackingVerified:false,externalSettlementVerified:false,externalReceiptRecorded:false,onChainObserved:false,settlementStatus:'NOT_VERIFIED'},canonical_proof:proof};
   }
   async function writeTreasury(event){
     treasuryExact(event,['id','expectedRevision','expectedHead','Principal','Authority','Objective','Intent']);
@@ -59,7 +59,7 @@ export function createNuminaTreasury({db,principal,root,now=()=>Math.floor(Date.
     const command={id:event.id,expectedRevision:event.expectedRevision,type:'treasury',data:{Principal:event.Principal,Authority:event.Authority,Objective:event.Objective,Intent:event.Intent,expectedHead:event.expectedHead}};
     const result=await commitTreasuryControl(db,command,principal,now());
     const current=await context(),proof=await proofFor(result.event.id);
-    return {status:'MODELED_ONLY',evidence_status:'MODELED_ONLY',provider_verification:false,nativeBackingVerified:false,route:NUMINA_TREASURY_ROUTE,execution_scope:'Numina-native journal only',singular:true,treasuryCount:1,accountCount:1,componentCount:3,componentsAreSeparateTreasuries:false,settlementStatus:'NOT_VERIFIED',settlementPerformed:false,externalSettlementVerified:false,externalReceiptRecorded:false,onChainObserved:false,singularSettlementReceiptId:null,singularSettlementReceipt:null,mintEvidence:null,replayed:result.replayed,projection:proof.event.result.projection,transaction_request:proof.event.result.transaction_request,canonical_proof:proof,head_advancement:{advanced:!result.replayed,previous:proof.event.previous,head:proof.hash,revision:proof.event.revision},current_head:{head:current.head_hash,revision:current.revision},mint_event:null,bank_transaction:null};
+    return {status:'MODELED_ONLY',evidence_status:'MODELED_ONLY',provider_verification:false,nativeBackingVerified:false,route:NUMINA_TREASURY_ROUTE,execution_scope:'Numina-native journal only',singular:true,treasuryCount:1,accountCount:1,componentCount:3,componentsAreSeparateTreasuries:false,settlementStatus:'NOT_VERIFIED',settlementPerformed:false,externalSettlementVerified:false,externalReceiptRecorded:false,onChainObserved:false,singularSettlementReceiptId:null,singularSettlementReceipt:null,mintEvidence:null,replayed:result.replayed,projection:{...proof.event.result.projection,evidence_status:'MODELED_ONLY',provider_verification:false,nativeBackingVerified:false,externalSettlementVerified:false,externalReceiptRecorded:false,onChainObserved:false,settlementStatus:'NOT_VERIFIED'},transaction_request:proof.event.result.transaction_request,canonical_proof:proof,head_advancement:{advanced:!result.replayed,previous:proof.event.previous,head:proof.hash,revision:proof.event.revision},current_head:{head:current.head_hash,revision:current.revision},mint_event:null,bank_transaction:null};
   }
   // P/A/O/I execution has the same write path and proof as the treasury event API.
   async function execute(Principal,Authority,Objective,Intent){

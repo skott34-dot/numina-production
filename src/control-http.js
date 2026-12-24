@@ -29,7 +29,7 @@ export const GITHUB_OIDC_REPOSITORY_ID='1367647143';
 export const GITHUB_OIDC_OWNER_ID='269050000';
 export const GITHUB_OIDC_REF='refs/heads/main';
 export const GITHUB_OIDC_ENVIRONMENT='production';
-export const GITHUB_OIDC_WORKFLOW_REF='Numina-Enterprise/numina-production/.github/workflows/settle-numina-aggregate-model.yml@refs/heads/main';
+export const GITHUB_OIDC_WORKFLOW_REF='skott34-dot/numina-production/.github/workflows/settle-numina-aggregate-model.yml@refs/heads/main';
 export const GITHUB_OIDC_WORKFLOW_REFS=Object.freeze([
   'skott34-dot/numina-production/.github/workflows/settle-numina-aggregate-model.yml@refs/heads/main',
   'skott34-dot/numina-production/.github/workflows/deploy-nusd-contracts.yml@refs/heads/main'
