@@ -15,6 +15,18 @@ test("paper fill passes gate with signed receipt chain", () => {
   assert.equal(r.type, "paper_fill_gated"); assert.equal(r.liveOrderPlaced, false);
   assert.equal(g.verifyChain().ok, true); assert.equal(g.account.verifyChain().ok, true);
 });
+test("portfolio marks include other held symbols in daily loss checks", () => {
+  const g = gate();
+  const ethOrder = { idempotencyKey: "eth-1", symbol: "ETH-USD", side: "buy", qtyUnits: 990_000_000, dayKey: "2026-12-24" };
+  const ethQuote = { symbol: "ETH-USD", priceCents: 10_000, quotedAtMs: T0, source: "test-mock" };
+  assert.equal(g.submitPaperOrder(ethOrder, ethQuote).type, "paper_fill_gated");
+  assert.equal(g.submitPaperOrder({ ...ethOrder, idempotencyKey: "eth-2" }, ethQuote).type, "paper_fill_gated");
+  const btcQuote = { symbol: "BTC-USD", priceCents: 10_000, quotedAtMs: T0, source: "test-mock", markPrices: { "ETH-USD": 8_000 } };
+  const blocked = g.submitPaperOrder({ idempotencyKey: "btc-after-loss", symbol: "BTC-USD", side: "buy", qtyUnits: 100_000_000, dayKey: "2026-12-24" }, btcQuote);
+  assert.equal(blocked.type, "paper_rejected_gated");
+  assert.match(blocked.innerReason, /daily loss limit/);
+});
+
 test("duplicate idempotency key refused", () => {
   const g = gate(); g.submitPaperOrder(order(), quote());
   assert.match(g.submitPaperOrder(order(), quote()).reason, /duplicate/);

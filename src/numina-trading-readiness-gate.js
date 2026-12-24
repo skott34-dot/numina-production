@@ -1,11 +1,9 @@
 // Numina trading agents readiness gate. Dec 24, 2026.
 // PAPER AND SCANNING ONLY. Default deny live mode. This module contains
 // no order execution path, no network calls, no credential handling.
-// A live order can never be placed here. At most, an exact Samuel
-// approval produces a single-use, expiring, unexecuted intent record
-// for the parent agent to preview and read back. Robinhood perpetual
-// futures are refused. Samuel's Coinbase SHIB perp is never touched:
-// derivative symbols are refused outright.
+// A live order or live intent is refused. A caller-supplied identity string
+// is not authorization; enabling live intents requires a cryptographic owner
+// approval verifier and a separately reviewed execution boundary.
 import { createHash, generateKeyPairSync, sign as edSign, verify as edVerify } from "node:crypto";
 import { PaperTradingAccount } from "./numina-trading-paper.js";
 
@@ -139,7 +137,7 @@ export class TradingReadinessGate {
       mode: this.config.mode, liveExecutionPath: false, killSwitch: this.killSwitch,
       chain: this.verifyChain(), paperChain: this.account.verifyChain(),
       idempotencyKeysSeen: this.seenIdempotencyKeys.size,
-      approvalsUsed: this.usedApprovalHashes.size,
+      approvalsUsed: 0,
       snapshot: this.account.snapshot(),
     };
   }
