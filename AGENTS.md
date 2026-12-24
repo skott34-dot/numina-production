@@ -99,7 +99,7 @@ All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint
   - AI Compute vs. Financial Isolation: AI compute floating-point operations (FP8/BF16/FP32) are strictly isolated from financial arithmetic. All treasury balances, reserves, allocations, and fees must execute in integer BigInt (atomic units 10^-6 or 10^-18) with zero floating-point math.
 
 ## 9. Apple, Microsoft & Google Multiplatform & OS Optimization (Release 4.0.0)
-- Unified Application Release: Pinned to hosted application version 4.0.0 (xyz.numinalabs.app).
+- Unified Application Release: Pinned to hosted application version 5.0.0 (xyz.numinalabs.app).
 - Apple Ecosystem:
   - Managed via division numina-apple-team (Channel: numina-apple-deployment).
   - Xcode Cloud CI/CD automation, APNs token authentication (ES256), Swift strict concurrency (Sendable, @MainActor), Metal compute shaders.
