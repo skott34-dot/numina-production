@@ -501,7 +501,7 @@ Most jobs use `runs-on: ubuntu-24.04`. iOS signing and parts of the mobile workf
 | `publish-sites-control-source.yml` | Build and verify Numina Sites source | `numina` | ubuntu-24.04 | `.nvmrc` |
 | `numina-ci-start.yml` | NUMINA CI start | `release-artifacts` | ubuntu-24.04 | 26.13.0 |
 | `numina-release.yml` | Numina GitHub Release | `publish` | ubuntu-24.04 | 26.13.0 |
-| `numina-site-builder.yml` | Numina Site 4.0 trusted build and provenance | `build`, `attest` | ubuntu-24.04 | 26.13.0 (`workflow_call`) |
+| `numina-site-builder.yml` | Numina Site 5.0 trusted build and provenance | `build`, `attest` | ubuntu-24.04 | 26.13.0 (`workflow_call`) |
 | `deploy-cloudflare.yml` | Deploy Numina to Cloudflare Edge | `deploy-edge` | ubuntu-24.04 | 26.13.0, then `npm test` |
 | `check-sites-control-origin.yml` | Check canonical Sites control origin | (see file) | ubuntu-24.04 | — |
 | `diagnose-control-auth.yml` | Diagnose production control auth | (see file) | ubuntu-24.04 | — |
@@ -608,7 +608,7 @@ Recorded so the next agent does not “fix” one side by guessing:
 
 ### Source index
 
-Governance and identity: [AGENTS.md](AGENTS.md), [GEMINI.md](GEMINI.md), [FRONTIER.md](FRONTIER.md), [README.md](README.md), [SECURITY.md](SECURITY.md), [RC26-ALIGNMENT.md](RC26-ALIGNMENT.md), [sources.md](sources.md), [CHANGELOG.md](CHANGELOG.md), [LOCAL-ADMIN.md](LOCAL-ADMIN.md).
+Governance and identity (RC26-ALIGNMENT.md is historical): [AGENTS.md](AGENTS.md), [GEMINI.md](GEMINI.md), [FRONTIER.md](FRONTIER.md), [README.md](README.md), [SECURITY.md](SECURITY.md), [RC26-ALIGNMENT.md](RC26-ALIGNMENT.md), [sources.md](sources.md), [CHANGELOG.md](CHANGELOG.md), [LOCAL-ADMIN.md](LOCAL-ADMIN.md).
 
 Pins and build: [.nvmrc](.nvmrc), [package.json](package.json), [Dockerfile](Dockerfile), [.gitattributes](.gitattributes), [.gitignore](.gitignore), [.gcloudignore](.gcloudignore), [.env.example](.env.example), [action-pins.json](action-pins.json), [numina-multi-cloud-topology.yaml](numina-multi-cloud-topology.yaml), [wrangler.jsonc](wrangler.jsonc), [verify_release.py](verify_release.py).
 
