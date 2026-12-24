@@ -54,7 +54,7 @@ test("derivatives and SHIB refused", () => {
 });
 test("live intent refused without exact Samuel approval", () => {
   const r = gate().requestLiveIntent({ venue: "coinbase", symbol: "BTC-USD", side: "buy", dollarAmountCents: 500, orderType: "limit", limitPriceCents: 4_700_000 }, null);
-  assert.equal(r.type, "live_intent_refused"); assert.match(r.reason, /default deny/);
+  assert.equal(r.type, "live_intent_refused"); assert.match(r.reason, /live intents disabled/);
 });
 test("live intent always refused: caller-supplied owner identity is not authenticated", () => {
   const g = gate();
