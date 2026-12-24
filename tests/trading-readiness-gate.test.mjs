@@ -44,21 +44,13 @@ test("live intent refused without exact Samuel approval", () => {
   const r = gate().requestLiveIntent({ venue: "coinbase", symbol: "BTC-USD", side: "buy", dollarAmountCents: 500, orderType: "limit", limitPriceCents: 4_700_000 }, null);
   assert.equal(r.type, "live_intent_refused"); assert.match(r.reason, /default deny/);
 });
-test("live intent with bound approval is unexecuted and single use", () => {
+test("live intent always refused: caller-supplied owner identity is not authenticated", () => {
   const g = gate();
   const terms = { venue: "coinbase", symbol: "BTC-USD", side: "buy", dollarAmountCents: 500, orderType: "limit", limitPriceCents: 4_700_000 };
-  const termsHash = sha256Hex({ ...terms, qtyUnits: null });
-  const approval = { approvedBy: "Samuel J. Kott", approvedAtMs: T0 - 1000, termsHash };
-  const r = g.requestLiveIntent(terms, approval);
-  assert.equal(r.type, "live_intent_unexecuted"); assert.equal(r.executed, false);
-  assert.match(g.requestLiveIntent(terms, approval).reason, /already used/);
-});
-test("approval for different terms refused, expired refused", () => {
-  const g = gate();
-  const terms = { venue: "robinhood", symbol: "ETH-USD", side: "buy", dollarAmountCents: 500, orderType: "market" };
-  assert.match(g.requestLiveIntent(terms, { approvedBy: "Samuel J. Kott", approvedAtMs: T0, termsHash: "nope" }).reason, /does not bind/);
-  const termsHash = sha256Hex({ venue: "robinhood", symbol: "ETH-USD", side: "buy", qtyUnits: null, dollarAmountCents: 500, orderType: "market", limitPriceCents: null });
-  assert.match(g.requestLiveIntent(terms, { approvedBy: "Samuel J. Kott", approvedAtMs: T0 - 999_999, termsHash }).reason, /expired/);
+  const forgedApproval = { approvedBy: "Samuel J. Kott", approvedAtMs: T0, termsHash: sha256Hex(terms) };
+  const r = g.requestLiveIntent(terms, forgedApproval);
+  assert.equal(r.type, "live_intent_refused");
+  assert.match(r.reason, /cryptographically authenticated owner-approval verifier/);
 });
 test("receipt tampering breaks chain and signature", () => {
   const g = gate(); g.submitPaperOrder(order(), quote());

@@ -54,6 +54,12 @@ jobs:
           node --check runtime/nusd/scripts/deploy-production.mjs
           python3 -m py_compile scripts/sign-ios-release.py scripts/sign-android-release.py
 
+      - name: NUMINA tests
+        run: npm test
+
+      - name: NUMINA treasury tests
+        run: npm run test:treasury
+
       - name: NUMINA exact artifact pins
         run: node scripts/sync-application-release-pin.mjs
 

@@ -116,7 +116,7 @@ export class PaperTradingAccount {
 
   // order: { symbol, side: "buy"|"sell", qtyUnits, priceCents, dayKey, rationale }
   // Returns a receipt. Rejections are receipts too, never silent.
-  submitPaperOrder(order) {
+  submitPaperOrder(order, priceCentsBySymbol = {}) {
     const { symbol, side, qtyUnits, priceCents, dayKey, rationale = "" } = order ?? {};
     const reject = (reason) =>
       this.#receipt("paper_order_rejected", { symbol, side, qtyUnits, priceCents, dayKey, rationale, reason });
@@ -130,7 +130,11 @@ export class PaperTradingAccount {
     if (!Number.isInteger(priceCents) || priceCents <= 0) return reject("priceCents must be a positive integer");
     if (typeof dayKey !== "string" || !dayKey) return reject("dayKey (YYYY-MM-DD) required for daily risk limits");
 
-    const marks = { [symbol]: priceCents };
+    if (!priceCentsBySymbol || typeof priceCentsBySymbol !== "object" || Array.isArray(priceCentsBySymbol)) return reject("priceCentsBySymbol must be a symbol-to-price object");
+    const marks = { ...priceCentsBySymbol, [symbol]: priceCents };
+    for (const [markSymbol, markPrice] of Object.entries(marks)) {
+      if (!this.risk.allowedSymbols.includes(markSymbol) || !Number.isInteger(markPrice) || markPrice <= 0) return reject(`invalid portfolio mark for ${markSymbol}`);
+    }
     this.#rollDay(dayKey, marks);
     const { equity } = this.#checkHalts(marks);
     if (this.halted) return reject(`halted: ${this.halted}`);
