@@ -1,0 +1,422 @@
+{
+  "source": "shlomoyuckenfutz/attache",
+  "pin": "5ad5f25f6dc67e3af00b45734843c789c31d8d7a",
+  "permission": "Samuel stated Dec 24 2026 Everett is his friend and welcomed use; no license file at pin",
+  "imported": [
+    {
+      "path": "trading/attache/pipeline/desk/apply_overrides.py",
+      "bytes": 5185,
+      "sha256": "a1a31d985a6587dce44f85a2dc13b7e011313bff4fd45261e9726330bbaa97d4"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/auto_session.py",
+      "bytes": 55277,
+      "sha256": "fe997cbbe82230b36130520271c9c37c25f0594a1af36b2a19337e59d255c95b"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/bias_flip_post.py",
+      "bytes": 16636,
+      "sha256": "3ad747f139e5b458e3df791ae773bedc53e5f33abf96d7371cef841fdc3d75a2"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/bias_gauge.py",
+      "bytes": 19079,
+      "sha256": "f81b598ea78210a70a2d29f6b8a08bbe925675be30eb031f27845e6ea85e8dc1"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/btc_chart.py",
+      "bytes": 12230,
+      "sha256": "997fdc9cedffb30786f26102e5c4b27ee938334b2e3f992af6e8745d28d8ea50"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/build_daily.py",
+      "bytes": 29983,
+      "sha256": "6c2fae19af38b0874874ff207570fe45d0967236835fd59b3154f807d8764be8"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/build_overnight.py",
+      "bytes": 8830,
+      "sha256": "e7df257a481033d965b32a9e6e1ff2dba7a38a00764542723e44df10f57e2e87"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/build_weekly.py",
+      "bytes": 13038,
+      "sha256": "01b828ca449fb1dd9d9daf71f03105527f27c501b836c8504e86e258fd2a5625"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/cc_bars_full.py",
+      "bytes": 17872,
+      "sha256": "e61b15f200561c866fdefb0bf59590dda12bacd292d959ee08b3bb7bddb97f98"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/cc_plans.py",
+      "bytes": 42965,
+      "sha256": "5212ad05fb3c3df7b2ccc8f8cfa8e5a23ec0010c14bc4c53bd4df7796a5f12f4"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_center.css",
+      "bytes": 29369,
+      "sha256": "6b50b8c6ea0951403633488ce5a5b44f4f7694f5f7b4ed7c1937e08d0f6100b0"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_center.py",
+      "bytes": 89545,
+      "sha256": "e1ec71c67a97adf4a7d85818b4db68dc7b07207a51d6b41a1ca29b4a4d0cf248"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_center_chart.js",
+      "bytes": 141048,
+      "sha256": "c36771954f9928a3cecc73ed1dc1494c70c6bb5ed13e43f82ecb2943718b6acf"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_center_esmap.js",
+      "bytes": 23856,
+      "sha256": "836cb3c0012e37ec4f54b4e34debdce832a3a6683d096db7cb90d2888e136f59"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_center_orb.js",
+      "bytes": 6694,
+      "sha256": "2d099e5db9da8ce5b241d5cfc3baea6e34cc2fce5f01816b62fe8151b1edbff4"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_center_sig.js",
+      "bytes": 11867,
+      "sha256": "671326cad11a1dc3b7cfe745b2eefee9534a1ad691e3a08dedbc9e7b7d42f0ae"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/command_live.py",
+      "bytes": 6088,
+      "sha256": "9906bed851213569d119ff34f71164ff599354e09489794f8b57b721672a1dee"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/dark_pool_html.py",
+      "bytes": 6086,
+      "sha256": "0659206eae4b53a0bfa9964fc6d112bceb0b464de3f4670e02940f57392d243e"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/darkpool_src/encrypt_page.js",
+      "bytes": 353,
+      "sha256": "f64f92a7cc1ab8ed567b5c4bd68a25749f24f24f33e6f82bf1544757de0c29fd"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/desk_adapters.js",
+      "bytes": 35216,
+      "sha256": "44286ccbd7dc502a8c002de9aefadae06f70d6134ef98b5a15069ee0c8faf633"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/desk_app.js",
+      "bytes": 115682,
+      "sha256": "3233283314ddd95d2c8cc2e8d9a543dcb7bef009625f8f1b15c20b1def703675"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/desk_bands.py",
+      "bytes": 20965,
+      "sha256": "179ee7565eec7e672858394871feb986799640649597f048a32d54c21023fa12"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/desk_build.py",
+      "bytes": 15939,
+      "sha256": "9a085341766ba1b7e156775963f3ffbfef08f4d9bbbcc464d28ecbc57e3a2fe0"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/desk_style.css",
+      "bytes": 33461,
+      "sha256": "a1db25909310a39093dc243c10f9f3e0d2d62b98c3c9fb8c7865aefd3f7f2f10"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/dp_bars.py",
+      "bytes": 5764,
+      "sha256": "69091d77bfa2945384123dcbf1d1f075a95fa0fc9193505ddef92cbd880979e1"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/dp_lines.py",
+      "bytes": 17378,
+      "sha256": "ee92ac37fae7b002cd6d85cba5a898f269a2808c88d55f0ffe82a4fd9f8dd73b"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/equity_orb15/append_today.py",
+      "bytes": 1524,
+      "sha256": "8a0d16b83dc95b44766a77f626b1aaf2f556812e688d5eb684c831e4233cfbdd"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/equity_orb15/bars_rolling.py",
+      "bytes": 3232,
+      "sha256": "47bb9bcbc0abad6d2c71b991839d65e453c3925fa490601fad9592a3af630a1a"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/es_levels/convert_es.py",
+      "bytes": 3941,
+      "sha256": "03063209a343dea5a028281740bd53f9f5d68ce2177220ca0f8686a1ced41288"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/es_levels/overnight_details.py",
+      "bytes": 10828,
+      "sha256": "85e6790c7e2d74754f1d82f5fc25e1ec25e78242dae2cea706f8f2ecf21a1300"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/es_levels/overnight_fetch.py",
+      "bytes": 10503,
+      "sha256": "158757051f85fcad824e4a3b3c126b9c3c1fd52ffd6a4b1129aa0bb86a17573e"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/es_price.py",
+      "bytes": 1457,
+      "sha256": "927a0e1a02cd06dcc4cc6daf0849fba876d736570f2d307b36358c65b901c9a1"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/exposure_src/encrypt_page.js",
+      "bytes": 1888,
+      "sha256": "3c0ec1a8f3ff61cb1306ca8e1cf822d2c9a308e0a0a1211f568e1918c40c75ef"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/first_blade.py",
+      "bytes": 2923,
+      "sha256": "5ad8696553103d1d9bc1bed94640ff2019bcc5ac982ce8a5dcd01c4d3772a122"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/free_gex.py",
+      "bytes": 15330,
+      "sha256": "64b32ac26b217cae9ec4d65196b4365c2343eadc0a945c83aed2d3e5f853380f"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/fut_conv.py",
+      "bytes": 2460,
+      "sha256": "f6657f0c339ac7db2222958eab958f0df91b87b0877353daf81e206edff82cb3"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/gamma_board.py",
+      "bytes": 34097,
+      "sha256": "845948dd295208fc7679d4550c4ff5fa93fd41f15836f5129f74e0d531d87123"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/gex_push.py",
+      "bytes": 7331,
+      "sha256": "3ef7222cc7234b17807ab552bc67b04a62ed925ff4b853a0a52fc35fa55f7c63"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/implied_sourced.py",
+      "bytes": 3446,
+      "sha256": "47a14d88d7635c8624bf3f0a81d5ee3bfc5bf453f0dbead97e8e7ce6037d1517"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/indicative_basis.js",
+      "bytes": 7050,
+      "sha256": "0f4180d25e7d5ffe992db1130e27aad844c640d4aa8c9fc3311986f5333c33f5"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/journal_export.py",
+      "bytes": 3631,
+      "sha256": "9677128e831e66ba1b2f846b1048577e5ced0f2606562192a5bfbea22f4df72c"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/keep_newest_im.py",
+      "bytes": 1232,
+      "sha256": "9737e640013097258c47c3d914116ba48442ec54e2f4db79dda2f9ae42d906d6"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/live_conv.py",
+      "bytes": 6537,
+      "sha256": "e7d4a68090092becd71990296f96caa56d737857d4ed738eb68756488cc5a46d"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/live_trades.py",
+      "bytes": 10935,
+      "sha256": "7bc15a0b2c6c4d875b90d4a080acf5421eef84dc7b43d443f6822d6d36005931"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/live_trades_board.css",
+      "bytes": 4435,
+      "sha256": "10ade468d8ed30d4f398304006c1509bc1f1033c566e4a98fb2c606b400c5dde"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/live_trades_board.js",
+      "bytes": 15091,
+      "sha256": "68c5cfb5372dfafba13901767783167c4312952106db67a122b4e324a85e5c06"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/make_daily_charts.py",
+      "bytes": 42881,
+      "sha256": "ba8a959cf8c82048b60a776bba614da683a016c50bf3e456387cbe0babe64397"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/manual_levels.py",
+      "bytes": 17061,
+      "sha256": "b6bb55887489c1e585210e2ed35c349c630de2ef719e8dc118ba55b6f1c60b72"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/market_calendar.py",
+      "bytes": 1403,
+      "sha256": "fd3c2cdccae2980192c931980df93e1313d48a80c3cf01bb9bf58fbd145d6ce4"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/name_guard.py",
+      "bytes": 7061,
+      "sha256": "2c3a2f2fb4f2813f38072ee830490ce0d57a1dbf246f8b1e345fab623354ba39"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/newswire_render.py",
+      "bytes": 4307,
+      "sha256": "53f55f4f542adb710977c25aba419c44635ea9d4c0b835d3bf10fc488955c5f0"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/orb_live.py",
+      "bytes": 8536,
+      "sha256": "917fda287ea6f55b4dbf7d1f88328ba02f3901d314eeb1041f8155018503ef0f"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/orb_status.py",
+      "bytes": 4795,
+      "sha256": "8e9d63628663ca1e11eceaf5a9a9d71f50c1924e5182447d3b4adedc8f5e11d2"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/overnight_night.py",
+      "bytes": 23292,
+      "sha256": "1215fb7d7803e9456da9489f758a5e121b9627ec854aadd15e7587e640744982"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/overnight_panels.py",
+      "bytes": 20031,
+      "sha256": "e9bd60654e25c5914f81219b7d338cee5be384d2eaa1c8d46bcfc75588f2ec00"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/patch_newswire.py",
+      "bytes": 1202,
+      "sha256": "e73286458079c6973132c3634c00c232d0987b3070d3390b50da1219e86adaf0"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/plan_addenda.py",
+      "bytes": 6903,
+      "sha256": "c274dcbe73bc0f6b36a7b6a0069a646f7ecf40671b7e7d6b95fe5ab934b5d3b1"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/plan_bars.py",
+      "bytes": 6661,
+      "sha256": "bd7e523977e2a2153f2d5fa4af66ea8062ae987b5923a117cfb80d7571e10cf1"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/plan_parse.py",
+      "bytes": 21861,
+      "sha256": "da4161db0cff7160d1abbb1aeb6be6eabcefd600266e39da0194cfb778134e67"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/plan_quotes.py",
+      "bytes": 8457,
+      "sha256": "49a2620b110bd8ceafdb8011f4a4e23ff884d5aa6f6250c145ec3c6b004b1275"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/publish_guard.py",
+      "bytes": 5922,
+      "sha256": "bbe3e4607f49fca377a66ddd529056105723b0770304a14441ee229fa0ae7de9"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/python/fetch.py",
+      "bytes": 2410,
+      "sha256": "f99d2dfc49b1aae21484833c58f075ff479bc0a9a91fd5438d7991d209c7ed86"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/scripts/exposure_collector.py",
+      "bytes": 34324,
+      "sha256": "c34b42751a1e6e90a5dbcbe5039897f92ee43f9d98869fcbe9f46996637b32c7"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/study_src/encrypt_page.js",
+      "bytes": 1971,
+      "sha256": "926a6c41ca058f9e05488539d26854e89f601d2aa2f09e76755b807b8661c291"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/study_src/lib/codec.js",
+      "bytes": 3960,
+      "sha256": "a14e919087d195419887c79b9c6059c10e78d25c1bbce3f458adf0052811ce9d"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/study_src/lib/cryptoEngine.js",
+      "bytes": 7776,
+      "sha256": "728e7eb6ed1aecd363fee79fe5c1d6b305ac3bf4a5bad1c17d5092d3ba07d807"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/study_src/reencrypt.js",
+      "bytes": 887,
+      "sha256": "7f9d4a9b11a811611b9ecbb113b73093a05b5afb1d993afb4d30e0435742f245"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/tab_live.js",
+      "bytes": 8128,
+      "sha256": "c4fb204999ab13cac90397b90e19b798b4c47eba78a824b8f3c9fff4fcd52bc0"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_build.py",
+      "bytes": 45698,
+      "sha256": "e34e3a86e31ddac22b59705b6e6648d310d9b66975d39b205bafd5605e206133"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_calc.py",
+      "bytes": 31987,
+      "sha256": "56e4e73ba28e69048060b5fdbf5d11726aaa4aa353ab03c693ff8b0f7360bb35"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_crypto.py",
+      "bytes": 24600,
+      "sha256": "3fcfb71fd0cdee47bfeb3691644ac695bd54db0a9569f3cd21be2e2b3a39e196"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_extra.py",
+      "bytes": 10194,
+      "sha256": "a0790678fd8ebea5ee8fb12ad8b9735e659ba5fb684e18ae84b9b4a8029692cc"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_live.js",
+      "bytes": 17426,
+      "sha256": "8758c52a57cb7d927a5ba077e8ea51f9c0a95706acfcab2bc5ed70561427e138"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_pc.py",
+      "bytes": 14216,
+      "sha256": "caf4fc7e15cea51f29f563dd7db17caadf7ec1bf781e92da81f461591af0b6e3"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_phase1.js",
+      "bytes": 25439,
+      "sha256": "8946196c1faa6ee1571b101784196faa72beebd1a1a80f45296160c732b57435"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_univ.py",
+      "bytes": 28578,
+      "sha256": "2cc7c66dd653fd4062316c36f6b205f1a14df741f1c8117374658ca733cec93b"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/terminal_universe.py",
+      "bytes": 11114,
+      "sha256": "842b4814b9abd70e450d836ade33259b1f59ce19bc84b30f6fde2c0cafbcfe2a"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/ui_shell.py",
+      "bytes": 11914,
+      "sha256": "e01ed495b8c45d7160c576e0665cda85e46b002ce3159632d05cb7d9443d4d43"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/weekly_ranges.py",
+      "bytes": 4040,
+      "sha256": "a16b26c003ce194e19e59d39b52c22b3573d5176a9f9bbf116c1c64c51eb732e"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/xnews/implied_move/calc_im.py",
+      "bytes": 8904,
+      "sha256": "93cedff8ee19404033792971ab17fea0281ae596c9fa78a39367930ae03b58d9"
+    },
+    {
+      "path": "trading/attache/pipeline/desk/xnews/ledger/ledger_parse.py",
+      "bytes": 9406,
+      "sha256": "8802593176eb773c9f9b0d968649500c69b6b885cc54473cb39692bcb4518d44"
+    }
+  ],
+  "excluded": [
+    "encrypted attache envelopes including all tests",
+    "pipeline/private",
+    "pipeline/desk/secrets",
+    "pipeline/desk/boot sitecustomize",
+    ".github workflows",
+    "terminal exposure daily weekly generated data",
+    "PNG JSON HTML Markdown data",
+    "secret named paths"
+  ]
+}
