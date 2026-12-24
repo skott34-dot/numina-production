@@ -1,4 +1,4 @@
-name: Numina Site 4.0 trusted build and provenance
+name: Numina Site 5.0 trusted build and provenance
 
 # NUMINA is the provenance identity. GitHub/Sigstore attestations are evidence channels for exact build bytes.
 # No caller-supplied commands, source refs, artifact paths, runner labels or secrets.
