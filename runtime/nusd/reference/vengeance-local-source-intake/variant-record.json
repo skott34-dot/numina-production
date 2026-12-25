@@ -54,7 +54,7 @@
     {"path": "runtime/nusd/history/6d/contracts/NuminaUSDCConversion.sol", "sha256": "14bd8f0bdc76f8cff9b26a4d0972d45becb55f47c027db9fb5e4e9d7707fdc5c", "bytes": 8333},
     {"path": "runtime/nusd/history/6d/contracts/NuminaUSDRedemption.sol", "sha256": "b26d5b0a69ca06d83ec3541e50a673e6a7f7f550a1fa0f0054aea890f6e3559f", "bytes": 12981},
     {"path": "runtime/nusd/contracts/NuminaBaseBridgeEscrow.sol", "sha256": "2245053c5ba9e642cb5507df26f0af311bcf4a96f10fddb10d6ea2c91ef461d1", "bytes": 5776},
-    {"path": "runtime/nusd/contracts/NuminaBaseUSDCVault.sol", "sha256": "eb4e4bcbd5fb5e89ee4e16ae75038c7e0c60cfcb7517c74e0854ad58ab7cfd88", "bytes": 3755}
+    {"path": "runtime/nusd/contracts/NuminaBaseUSDCVault.sol", "sha256": "56bf74ce3acf5b71db550e3664dbeb6db48ff9e8855712027fa751ca10ac82e3", "bytes": 3881}
   ],
   "preservedEighteenDecimalCopies": [
     {"path": "runtime/nusd/history/18d/contracts/NuminaUSD.sol", "sha256": "08fdd4e87e7ca336edc3cf7958a035feca73e4275968bee04d30d5d217e18238", "bytes": 8562},

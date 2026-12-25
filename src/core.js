@@ -323,7 +323,11 @@ export function decodeJwkPublicKey(jwk) {
 // Infinity, so signed payloads arriving as raw text must go through
 // this parser, never JSON.parse. Rejects duplicate object members at
 // any depth, lone UTF-16 surrogates (raw or \u-escaped), non-finite
-// numbers, trailing data, and nesting past the depth bound.
+// numbers, trailing data, and nesting past the depth bound. Integer
+// values past Number.MAX_SAFE_INTEGER are refused outright: Number()
+// would collapse adjacent integers above 2^53 into one identity, so
+// exact amounts and identifiers must arrive as decimal strings and be
+// parsed with BigInt by the consumer (BigInt audit P1, Dec 15 2026).
 // Mirror of parseStrictJson in src/numina-protocol-verify.js.
 const STRICT_JSON_MAX_DEPTH = 200;
 
@@ -367,8 +371,17 @@ export function parseStrictJson(text) {
       if (!isDigit(text[i])) fail('invalid number: digit expected in exponent');
       while (i < n && isDigit(text[i])) i++;
     }
-    const value = Number(text.slice(start, i));
+    const token = text.slice(start, i);
+    const value = Number(token);
     if (!Number.isFinite(value)) fail('number is not finite');
+    if (!/[.eE]/.test(token)) {
+      const exact = BigInt(token);
+      if (exact > BigInt(Number.MAX_SAFE_INTEGER) || exact < -BigInt(Number.MAX_SAFE_INTEGER)) {
+        fail('integer exceeds safe range; use a decimal string');
+      }
+    } else if (Number.isInteger(value) && Math.abs(value) > Number.MAX_SAFE_INTEGER) {
+      fail('integer exceeds safe range; use a decimal string');
+    }
     return value;
   };
   const parseHex4 = () => {

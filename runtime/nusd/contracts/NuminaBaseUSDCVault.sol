@@ -9,7 +9,9 @@ import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 /// Releases pre-funded native Base USDC after an authorized Numina lock attestation.
-/// This vault never mints USDC and is dedicated to the Stripe Treasury recipient.
+/// This vault never mints USDC. The recipient is an immutable
+/// constructor parameter chosen by the owner at deployment; no
+/// payment provider is hardcoded (Stripe removed Dec 24, 2026).
 contract NuminaBaseUSDCVault is AccessControlDefaultAdminRules, Pausable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -17,9 +19,8 @@ contract NuminaBaseUSDCVault is AccessControlDefaultAdminRules, Pausable, Reentr
     bytes32 public constant PAUSER_ROLE = keccak256("PAUSER_ROLE");
     uint256 public constant REQUIRED_CHAIN_ID = 8453;
     address public constant NATIVE_BASE_USDC = 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913;
-    address public constant STRIPE_TREASURY = 0x736BD8F274DCE00a8bB374EDd85DF0d2e631018e;
-
     IERC20 public immutable usdc;
+    address public immutable recipient;
 
     struct Release {
         bytes32 sourceTxHash;
@@ -36,14 +37,16 @@ contract NuminaBaseUSDCVault is AccessControlDefaultAdminRules, Pausable, Reentr
 
     event Released(bytes32 indexed operationId, bytes32 indexed sourceTxHash,
         address indexed recipient, uint256 usdcAmount);
-    constructor(address admin, address releaser, address pauser, uint48 adminDelaySeconds)
+    constructor(address admin, address releaser, address pauser, address recipient_, uint48 adminDelaySeconds)
         AccessControlDefaultAdminRules(adminDelaySeconds, admin) {
         if (block.chainid != REQUIRED_CHAIN_ID || NATIVE_BASE_USDC.code.length == 0 ||
             IERC20Metadata(NATIVE_BASE_USDC).decimals() != 6 ||
-            admin == address(0) || releaser == address(0) || pauser == address(0)) {
+            admin == address(0) || releaser == address(0) || pauser == address(0) ||
+            recipient_ == address(0)) {
             revert InvalidConfiguration();
         }
         usdc = IERC20(NATIVE_BASE_USDC);
+        recipient = recipient_;
         _grantRole(RELEASER_ROLE, releaser);
         _grantRole(PAUSER_ROLE, pauser);
         _pause();
@@ -63,16 +66,16 @@ contract NuminaBaseUSDCVault is AccessControlDefaultAdminRules, Pausable, Reentr
         }
         if (usdc.balanceOf(address(this)) < usdcAmount) revert InsufficientLiquidity();
 
-        uint256 beforeBalance = usdc.balanceOf(STRIPE_TREASURY);
+        uint256 beforeBalance = usdc.balanceOf(recipient);
         previous.sourceTxHash = sourceTxHash;
         previous.usdcAmount = usdcAmount;
         previous.completed = true;
-        usdc.safeTransfer(STRIPE_TREASURY, usdcAmount);
-        uint256 afterBalance = usdc.balanceOf(STRIPE_TREASURY);
+        usdc.safeTransfer(recipient, usdcAmount);
+        uint256 afterBalance = usdc.balanceOf(recipient);
         if (afterBalance < beforeBalance || afterBalance - beforeBalance != usdcAmount) {
             revert InexactTransfer();
         }
-        emit Released(operationId, sourceTxHash, STRIPE_TREASURY, usdcAmount);
+        emit Released(operationId, sourceTxHash, recipient, usdcAmount);
         return previous;
     }
 
