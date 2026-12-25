@@ -85,7 +85,7 @@ jobs:
               operation:'SETTLE_AGGREGATE_MODEL',
               aggregateAmount:'1500000000000000',
               bankAmount:'500000000000000',
-              stripeAmount:'500000000000000',
+              providerAmount:'500000000000000',
               nativeAmount:'500000000000000',
               numinaAttestedExternalFundsMoved:false,
               numinaAttestedExternalFundsVerified:false,
