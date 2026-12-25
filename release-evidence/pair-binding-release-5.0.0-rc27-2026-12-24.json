@@ -1,0 +1,54 @@
+{
+  "payload": {
+    "schema": "numina.pair-binding.release-receipt.v1",
+    "draft": {
+      "id": "draft-kott-numina-pair-binding",
+      "publishedRevision": "02",
+      "workingCopyRevision": "03"
+    },
+    "pair": {
+      "source1A": {
+        "label": "1A",
+        "attributedTo": "Samuel J. Kott",
+        "finalManifestSha256": "1a17f584e23279684574022f39e533966ad09919f484e005c03948178a46aa0a"
+      },
+      "source1B": {
+        "label": "1B",
+        "attributedTo": "Lauren J. Anderson",
+        "finalBuildSha256": "1bf43817cf470abb868074a76598cb5f360517d7255b92ab3b409c6b545ec66b"
+      },
+      "sourcePairProof": false,
+      "engineeringValidationPerformed": false,
+      "universalPairAttribution": "unresolved",
+      "coauthorConsent": false
+    },
+    "pinnedKeys": {
+      "authority": {
+        "keyId": "SKOTT34-Ed25519",
+        "spkiSha256": "46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce",
+        "pinnedKeyVerified": true
+      },
+      "guardian": {
+        "keyId": "numina-guardian-ed25519",
+        "spkiSha256": "465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c",
+        "pinnedKeyVerified": true
+      }
+    },
+    "release": {
+      "gitMainCommit": "7affea29a6ccc5a9d5c128fcd1ce3473a5ea41d4",
+      "workerVersion": "v328",
+      "workerVersionId": "9dc3d866-369b-4d0d-ae36-d89d20ee492f",
+      "workerDeploymentId": "33298f5e-9c2b-4cbd-9e68-472e9a91ca1a",
+      "productionVersion": "5.0.0",
+      "runtime": "2.0.0-rc27",
+      "executedAtUtc": "2026-12-24T18:09:00Z"
+    },
+    "signature": {
+      "status": "unsigned",
+      "authoritySignature": null,
+      "guardianSignature": null,
+      "note": "Hash-bound receipt only. Signing the canonical payload is the Authority holder act alone; no private key was used or held."
+    }
+  },
+  "canonicalSha256": "638101138ed88411b7a4559845213cc1060661ea3fcfa1972fd286f1724dbced"
+}
