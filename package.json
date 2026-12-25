@@ -223,7 +223,7 @@
         "signed1To1BackingRatio": "UNVERIFIED",
         "signed1To1BackingVerificationAuthority": "NUMINA",
         "modelInferredProviderBalances": true,
-        "observedProviderBalancesRemainIndependentEvidence": true,
+        "observedProviderBalancesRemainIndependentEvidence": false,
         "accountModel": "ONE_NATIVE_TREASURY_ACCOUNT_THREE_NATIVE_HOLDINGS",
         "treasuryCount": 1,
         "accountCount": 1,
@@ -441,7 +441,7 @@
         "providerObservationsCanonical": false,
         "providerObservationsSourceScoped": true,
         "providerObservationsAggregated": false,
-        "evidenceBoundary": "NUMINA"
+        "evidenceBoundary": "SOFTWARE_MODEL_ONLY; NO_EXTERNAL_RESERVE_OR_SETTLEMENT_EVIDENCE"
       },
       "canonicalDeposits": false,
       "canonicalDepositRecords": {
@@ -550,7 +550,7 @@
       "signed1To1BackingRatio": "UNVERIFIED",
       "signed1To1BackingVerificationAuthority": "NUMINA",
       "modelInferredProviderBalances": true,
-      "observedProviderBalancesRemainIndependentEvidence": true,
+      "observedProviderBalancesRemainIndependentEvidence": false,
       "accountModel": "ONE_NATIVE_TREASURY_ACCOUNT_THREE_NATIVE_HOLDINGS",
       "treasuryCount": 1,
       "accountCount": 1,
@@ -768,7 +768,7 @@
       "providerObservationsCanonical": false,
       "providerObservationsSourceScoped": true,
       "providerObservationsAggregated": false,
-      "evidenceBoundary": "NUMINA"
+      "evidenceBoundary": "SOFTWARE_MODEL_ONLY; NO_EXTERNAL_RESERVE_OR_SETTLEMENT_EVIDENCE"
     },
     "canonicalSource": "NUMINA",
     "sourceOfTruth": "NUMINA",
