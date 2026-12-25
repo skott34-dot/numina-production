@@ -17,11 +17,18 @@ promotion, redemption, or a reserve claim.
 Testnet plan and exact-terms checklist:
 `docs/NUSD-Base-Sepolia-Testnet-Plan-2026-12-24.md`.
 
-Current code limit: `NuminaBaseUSDCVault` is pinned to Base mainnet
-chain ID `8453` and native Base USDC. A separate Base Sepolia profile
-or testnet variant, cross-profile negative tests, recompiled artifact,
-and re-pinned hashes are required before any testnet deployment. Do not
-weaken the mainnet profile to make a test pass.
+Code profiles: `NuminaBaseUSDCVault` stays pinned to Base mainnet
+chain ID `8453` and native Base USDC, unchanged. The separate testnet
+variant `NuminaBaseSepoliaUSDCVault` is implemented December 24, 2026,
+pinned only to Base Sepolia `84532` and Circle test USDC
+`0x036CbD53842c5426634e7929541eC2318f3dCF7e`, `IS_TESTNET = true`,
+starts paused, artifact compiled and hash-pinned, cross-profile
+negative tests pass. Source SHA-256
+`9cacc835f62826eccf5246052be64248410c44c3452e349b52d3608b83ad232e`;
+artifact SHA-256
+`d9873fc36effd6bb10fdc16ddce34db47e66e02a3d88376ef46bc4f0ade1a843`.
+Not deployed. Testnet deployment still needs Samuel naming the exact
+terms in the Base Sepolia plan and signing himself.
 
 ## Finished in code
 
@@ -52,9 +59,10 @@ weaken the mainnet profile to make a test pass.
 ## Blocked, exact
 
 - Vault deployment: not deployed. Chain route is Base, testnet first on
-  Base Sepolia `84532`. Blocked on the separate testnet profile,
-  Samuel naming exact testnet terms in the Base Sepolia plan, and his
-  signing method. Mainnet remains a separate later decision. The
+  Base Sepolia `84532`. Testnet variant implemented and tested.
+  Blocked on Samuel naming exact testnet terms in the Base Sepolia
+  plan and his signing method. Mainnet remains a separate later
+  decision. The
   deployer wallet recorded November 5, 2026 was unfunded with 0 ETH.
 - Escrow lock of the full NUSD supply: directed November 6, 2026, not
   executed. Blocked on a signing method for the source treasury
