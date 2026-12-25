@@ -1,12 +1,29 @@
 # NUSD and NUM open items, December 24, 2026
 
-Status at GitHub main `7affea29` plus the `nusd/finish-items-20261224`
-branch. This document states what is finished in code and what remains
+Status at GitHub main `f9d104fd` after PR 252, plus the Base decision
+recorded December 24, 2026. This document states what is finished in code and what remains
 blocked, and on what. Nothing here authorizes moving funds, signing,
 deploying contracts, or promoting a token. Each of those needs Samuel
 naming the exact action and terms.
 
-## Finished in code on this branch
+## Chain decision, December 24, 2026
+
+Samuel J. Kott decided: "Let's use base" for NUSD. Current route is
+Base first, beginning with Base Sepolia testnet, chain ID `84532`.
+Solana is not the first NUSD route. This records the chain choice only.
+It does not authorize mainnet deployment, moving funds, signing, token
+promotion, redemption, or a reserve claim.
+
+Testnet plan and exact-terms checklist:
+`docs/NUSD-Base-Sepolia-Testnet-Plan-2026-12-24.md`.
+
+Current code limit: `NuminaBaseUSDCVault` is pinned to Base mainnet
+chain ID `8453` and native Base USDC. A separate Base Sepolia profile
+or testnet variant, cross-profile negative tests, recompiled artifact,
+and re-pinned hashes are required before any testnet deployment. Do not
+weaken the mainnet profile to make a test pass.
+
+## Finished in code
 
 - NUM companion token imported to GitHub main from local canonical:
   schema, ledger, simulation, offline verifier, Solidity
@@ -34,10 +51,11 @@ naming the exact action and terms.
 
 ## Blocked, exact
 
-- Vault deployment: not deployed. Blocked on Samuel naming the exact
-  deployment: chain, admin, releaser, pauser, recipient, admin delay,
-  funding amount and source, and the signing method. The deployer
-  wallet recorded November 5, 2026 was unfunded with 0 ETH.
+- Vault deployment: not deployed. Chain route is Base, testnet first on
+  Base Sepolia `84532`. Blocked on the separate testnet profile,
+  Samuel naming exact testnet terms in the Base Sepolia plan, and his
+  signing method. Mainnet remains a separate later decision. The
+  deployer wallet recorded November 5, 2026 was unfunded with 0 ETH.
 - Escrow lock of the full NUSD supply: directed November 6, 2026, not
   executed. Blocked on a signing method for the source treasury
   wallet and Samuel naming the exact lock transaction.
@@ -58,7 +76,8 @@ naming the exact action and terms.
   verification, operator attestation design, vault funding, and
   Samuel naming exact deployment terms.
 - NUM deployment: not deployed, no price claims, no promotion.
-  Blocked on Samuel choosing testnet chain, parameters (supply cap,
+  Blocked on Samuel confirming whether NUM follows the Base route,
+  parameters (supply cap,
   fee burn, minimum bond, unbonding period are placeholder owner
   decisions), four role addresses, audit, and counsel before any
   mainnet, offering, or promotion.
