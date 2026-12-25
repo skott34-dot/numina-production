@@ -80,6 +80,8 @@ test('all mutable treasury metadata surfaces share one evidence-gated software m
   assert.deepEqual(NUSD_CONTRACT_RECORD.canonicalTreasuryValues,canonical);
   assert.equal(NUMINA_NATIVE_TREASURY_SYNC.operatorState,'UNKNOWN_FAIL_CLOSED');
   assert.equal(NUMINA_NATIVE_TREASURY_SYNC.paused,null);
+  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.nusdLive,null);
+  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.contractsActive,null);
   assert.equal(NUMINA_NATIVE_TREASURY_SYNC.transfersEnabled,false);
   const aligned=alignTreasuryAccounts({projection:{unit:'NUSD',balance:'500000000000000'}},{accounts:[]});
   assert.deepEqual(aligned.fundableTargets.targets.map(({amount,unit})=>({amount,unit})),[
