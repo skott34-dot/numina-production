@@ -75,9 +75,14 @@ the exact terms in the Base Sepolia plan and signing himself.
 - Vault deployment: not deployed. Production route is Base mainnet
   `8453`; testnet rehearsal pivoted December 24, 2026 to Robinhood
   Chain testnet `46630`, variant implemented and tested in code.
-  Blocked on Samuel naming exact testnet terms in the Robinhood
-  Chain testnet plan, including the test token choice, and his
-  signing method. Mainnet remains a separate later decision. The
+  Test token chosen December 24, 2026: Mock USDC
+  `0x5B6C7cAF7F99f99154fD8375ec935Fcf03F326f5`, a rehearsal token
+  only, not Circle-issued USDC. Prepared deploy terms are in the
+  Robinhood Chain testnet plan, pending Samuel confirming
+  single-address role sharing on his connected wallet
+  `0xC61439240aed13684Ec8de5b4abf7A41b7598918`, admin delay,
+  and amounts. Blocked on that confirmation and his signing
+  method. Mainnet remains a separate later decision. The
   deployer wallet recorded November 5, 2026 was unfunded with 0 ETH.
 - Escrow lock of the full NUSD supply: directed November 6, 2026, not
   executed. Blocked on a signing method for the source treasury

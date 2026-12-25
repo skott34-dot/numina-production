@@ -29,6 +29,30 @@ and terms.
 - On-chain testnet reads found a Mock USDC and a test USDG, both 6
   decimals with code present. Neither is an official canonical
   testnet dollar, so neither is hardcoded in the contract.
+- Samuel confirmed the network from his Robinhood wallet December
+  24, 2026: Robinhood Chain Testnet, chain ID `46630`, currency
+  ETH, RPC `https://rpc.testnet.chain.robinhood.com/rpc`, explorer
+  `https://explorer.testnet.chain.robinhood.com`. This matches the
+  verified facts above.
+
+## Test token choice, December 24, 2026
+
+Samuel chose Mock USDC for the rehearsal: "Let's do it," after the
+Mock USDC versus test USDG tradeoff was laid out. Mock USDC matches
+the NUSD rehearsal on symbol and 6 decimals. Test USDG remains the
+choice only for a Paxos-dollar-specific test.
+
+- Token: Mock USDC, `0x5B6C7cAF7F99f99154fD8375ec935Fcf03F326f5`,
+  name "Mock USDC", symbol USDC, 6 decimals, open mint, code
+  present on Robinhood Chain testnet, per December 24, 2026
+  on-chain reads.
+- It is not Circle-issued USDC and not an official canonical
+  testnet dollar. No official USDC exists on Robinhood Chain. It
+  is a rehearsal token only, passed as the immutable constructor
+  parameter at deployment, never hardcoded in the contract and
+  never presented as canonical USDC.
+- This records the token choice only. It authorizes no deployment,
+  signing, faucet claim, mint, or funds movement.
 
 ## Implemented in code
 
@@ -56,25 +80,52 @@ and terms.
   file as the earlier route; Robinhood Chain testnet supersedes it
   as the rehearsal route only.
 
+## Prepared deploy terms, pending Samuel confirmation
+
+Prepared December 24, 2026. None of these is confirmed or
+authorized until Samuel says so; deployment, signing, faucet claim,
+and minting each still need his exact go.
+
+- Chain: Robinhood Chain testnet `46630`, RPC
+  `https://rpc.testnet.chain.robinhood.com/rpc`, explorer
+  `https://explorer.testnet.chain.robinhood.com`, verify the
+  contract on the explorer.
+- Contract: `NuminaRobinhoodTestnetVault`, starts paused.
+- Test token constructor parameter: Mock USDC
+  `0x5B6C7cAF7F99f99154fD8375ec935Fcf03F326f5`, chosen above.
+- Proposed single-address testnet roles, all Samuel's connected
+  wallet public address
+  `0xC61439240aed13684Ec8de5b4abf7A41b7598918`, supplied by Samuel
+  December 24, 2026 for these deploy terms (public address only,
+  no key held): deployer, admin, releaser, pauser, recipient, and
+  faucet receiving address. Role sharing is testnet-only;
+  production Base roles stay separate. Samuel still confirms
+  whether role sharing is acceptable.
+- Proposed admin delay: 60 seconds for rehearsal speed, or Samuel
+  names another value.
+- Faucet: claim test ETH to Samuel's address from
+  `faucet.testnet.chain.robinhood.com`; amount and cooldown are
+  unpublished.
+- Proposed amounts: mint 10,000 Mock USDC to the vault funding
+  address, first release 100, then duplicate-release,
+  mutation-refusal, pause, and insufficient-liquidity checks.
+- Signing: Samuel only, in his Robinhood wallet. No private key,
+  seed phrase, or wallet secret in chat, GitHub, or this
+  repository, ever.
+- Unpause: only after constructor parameters are read back
+  on-chain and Samuel approves.
+
 ## Exact terms still needed before any testnet deployment
 
-Samuel names each of these; none is assumed:
+Samuel confirms or replaces each prepared term above:
 
-1. Deployer, admin, releaser, pauser, and recipient public
-   addresses, and whether roles may share an address on testnet.
-2. Test token choice: the exact token contract address to pass to
-   the constructor, chosen knowing no official canonical test
-   dollar exists on this chain.
-3. Admin delay seconds for AccessControlDefaultAdminRules.
-4. Faucet receiving address and test ETH amount for gas, plus test
-   token amount to pre-fund the vault.
-5. Signing method Samuel controls. No private key, seed phrase, or
-   wallet secret in chat, GitHub, or this repository, ever.
-6. RPC choice: public testnet RPC or a provider endpoint, with any
-   key kept outside chat and GitHub.
-7. Explorer verification choice, unpause approver and condition,
-   and the first release, duplicate, mutation, pause, and
-   insufficient-liquidity test amounts.
+1. Single-address role sharing yes or no for the connected wallet
+   address above.
+2. Admin delay seconds.
+3. Mint and first-release amounts, and the duplicate, mutation,
+   pause, and insufficient-liquidity test amounts.
+4. Faucet claim go, and the test ETH amount if the faucet offers
+   a choice.
 
 ## Honest limits
 
