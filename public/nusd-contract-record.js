@@ -275,11 +275,11 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
     "providerObservationsAggregated": false,
     "evidenceBoundary": "SOFTWARE_MODEL_ONLY; NO_EXTERNAL_RESERVE_OR_SETTLEMENT_EVIDENCE"
   },
-  "transfersEnabled": true,
+  "transfersEnabled": false,
   "manifestEqualsNumina": true,
   "numinaEqualsManifest": true,
   "metadataAuthority": "NUMINA",
-  "nativeEvidenceStatus": "FINAL",
+  "nativeEvidenceStatus": "UNVERIFIED",
   "status": "DEPLOYED_VERIFIED",
   "contractsInitiated": true,
   "initiatedOn": "2026-09-18",
@@ -289,7 +289,7 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
     {
       "id": "nusd",
       "name": "NuminaUSD",
-      "status": "DEPLOYED_VERIFIED_ACTIVE",
+      "status": "DEPLOYED_VERIFIED",
       "source": {
         "repository_path": "runtime/nusd/history/18d/contracts/NuminaUSD.sol",
         "url": "/downloads/contracts/NuminaUSD.sol",
@@ -358,7 +358,7 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
         "independent_security_audit": false,
         "chain_receipt_verified": true,
         "native_activation_verified": false,
-        "signed_1_to_1_backing_verified": true
+        "signed_1_to_1_backing_verified": false
       },
       "deployment": {
         "lifecycle": "FINAL",
@@ -432,7 +432,7 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
         "independent_security_audit": false,
         "chain_receipt_verified": true,
         "native_activation_verified": false,
-        "signed_1_to_1_backing_verified": true
+        "signed_1_to_1_backing_verified": false
       },
       "deployment": {
         "lifecycle": "FINAL",
@@ -451,7 +451,7 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
     {
       "id": "nusd_usdc_conversion",
       "name": "NuminaUSDCConversion",
-      "status": "ACTIVE_SIGNED_1_TO_1_VERIFIED",
+      "status": "DEPLOYMENT_PREPARATION_INITIATED",
       "source": {
         "repository_path": "runtime/nusd/history/18d/contracts/NuminaUSDCConversion.sol",
         "url": "/downloads/contracts/NuminaUSDCConversion.sol",
@@ -517,35 +517,23 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
         "initiation_recorded": true,
         "independent_security_audit": false,
         "chain_receipt_verified": false,
-        "native_activation_verified": true,
-        "signed_1_to_1_backing_verified": true
+        "native_activation_verified": false,
+        "signed_1_to_1_backing_verified": false
       },
       "deployment": {
-        "lifecycle": "ACTIVE",
-        "status": "native_active",
+        "lifecycle": "INITIATED",
+        "status": "not_verified",
         "submission_performed": false,
         "expected_chain_id": "962421430",
-        "native_contract_id": "numina:nusd-usdc:conversion:v1",
-        "native_attestation_id": "numina:treasury:backing:2026-09-19:v1",
-        "ratio": "1:1",
-        "backing_verified": true,
-        "verification_scope": "NUMINA_NATIVE_TREASURY",
-        "external_provider_verified": false,
-        "location": "Provider USDC disabled",
-        "native_value": "500000000000000",
-        "native_unit": "USDC",
-        "nusd_equivalent": "500000000000000",
         "contract_address": null,
         "transaction_hash": null,
-        "receipt": null,
-        "chain_contract_address_recorded": false,
-        "chain_transaction_hash_recorded": false
+        "receipt": null
       }
     },
     {
       "id": "nusd_usd_redemption",
       "name": "NuminaUSDRedemption",
-      "status": "ACTIVE_SIGNED_1_TO_1_VERIFIED",
+      "status": "DEPLOYMENT_PREPARATION_INITIATED",
       "source": {
         "repository_path": "runtime/nusd/history/18d/contracts/NuminaUSDRedemption.sol",
         "url": "/downloads/contracts/NuminaUSDRedemption.sol",
@@ -611,29 +599,17 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
         "initiation_recorded": true,
         "independent_security_audit": false,
         "chain_receipt_verified": false,
-        "native_activation_verified": true,
-        "signed_1_to_1_backing_verified": true
+        "native_activation_verified": false,
+        "signed_1_to_1_backing_verified": false
       },
       "deployment": {
-        "lifecycle": "ACTIVE",
-        "status": "native_active",
+        "lifecycle": "INITIATED",
+        "status": "not_verified",
         "submission_performed": false,
         "expected_chain_id": "962421430",
-        "native_contract_id": "numina:nusd-usd:redemption:v1",
-        "native_attestation_id": "numina:treasury:backing:2026-09-19:v1",
-        "ratio": "1:1",
-        "backing_verified": true,
-        "verification_scope": "NUMINA_NATIVE_TREASURY",
-        "external_provider_verified": false,
-        "location": "Bank of America Savings 3486",
-        "native_value": "500000000000000",
-        "native_unit": "USD",
-        "nusd_equivalent": "500000000000000",
         "contract_address": null,
         "transaction_hash": null,
-        "receipt": null,
-        "chain_contract_address_recorded": false,
-        "chain_transaction_hash_recorded": false
+        "receipt": null
       }
     }
   ],
@@ -665,8 +641,8 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
     "chainReceiptStatus": "0x1",
     "chainReceiptBlock": "51725",
     "chainReceiptConfirmations": 25,
-    "currentOperationalState": "ACTIVE",
-    "operatingStateEvidence": "operator_native_declaration",
+    "currentOperationalState": "UNKNOWN_FAIL_CLOSED",
+    "operatingStateEvidence": "historical_operator_declaration",
     "currentChainActivityVerified": false,
     "currentChainPauseState": null,
     "historicalChainObservation": {
@@ -678,66 +654,41 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
       "paused": true,
       "scope": "Retained dated chain observation; not a fresh current-state read"
     },
-    "paused": false,
-    "pauseStateScope": "operator_native_declaration",
-    "transfersEnabled": true,
-    "mintedNusd": "1500000000000000",
-    "burnedNusd": "0"
+    "paused": null,
+    "pauseStateScope": "historical_operator_declaration",
+    "transfersEnabled": false,
+    "historicalMintedNusd": "1500000000000000",
+    "historicalBurnedNusd": "0",
+    "mintEvidenceScope": "HISTORICAL_CONSTRUCTOR_MINT_RECEIPT"
   },
   "native_activation": {
-    "provider": "NUMINA",
-    "status": "ACTIVE",
-    "verification_scope": "NUMINA_NATIVE_DECLARATION",
+    "status": "UNVERIFIED",
+    "verification_scope": "SOFTWARE_MODEL_ONLY",
     "currentChainActivityVerified": false,
-    "contracts_active": true,
-    "backing_attestation_id": "numina:treasury:backing:2026-09-19:v1",
+    "contracts_deployed": true,
+    "operationally_active": false,
+    "externalReserveEvidence": false,
+    "externalSettlementEvidence": false,
     "bank_usd": {
-      "location": "Bank of America Savings 3486",
-      "value": "500000000000000",
+      "evidenceStatus": "MODELED_ONLY",
+      "historicalSoftwareModelAmount": "500000000000000",
       "unit": "USD",
-      "nusdEquivalent": "500000000000000",
-      "ratio": "1:1",
-      "verified": true,
-      "contract": "NuminaUSDRedemption",
-      "nativeContractId": "numina:nusd-usd:redemption:v1"
+      "backingRatio": "UNVERIFIED",
+      "verified": false
     },
     "provider_usdc": {
-      "location": "Provider USDC disabled",
-      "value": "500000000000000",
+      "status": "DISABLED",
+      "evidenceStatus": "MODELED_ONLY",
+      "historicalSoftwareModelAmount": "500000000000000",
       "unit": "USDC",
-      "nusdEquivalent": "500000000000000",
-      "ratio": "1:1",
-      "verified": true,
-      "verificationAuthority": "NUMINA",
-      "verificationSource": "NUMINA",
-      "transactionHash": "50ee12b326217f5576ce92594f8f492ddd97011abc440bf1542106cec001b193",
-      "softwareTransactionHash": "50ee12b326217f5576ce92594f8f492ddd97011abc440bf1542106cec001b193",
-      "transactionHashType": "NUMINA_SOFTWARE_SHA256",
-      "transactionHashScope": "NUMINA_SOFTWARE",
-      "transactionHashAuthority": "NUMINA",
-      "softwareTransactionHashPayload": "NUMINA|MANIFEST=NUMINA|ASSET=USDC|AMOUNT=500000000000000|UNIT=USDC|VERSION=4.0.0",
-      "externalTransactionHash": null,
-      "recorded": true,
-      "softwareRecorded": true,
-      "softwareReceiptRecorded": true,
-      "chainReferenceRecorded": true,
-      "chainTransactionHashRecorded": true,
-      "softwareChainReceiptRecorded": true,
-      "chainTransactionHash": "0xca21e07e9883661a709a023e45c1791f4609b955dbea76b92ffa0d3dda4b4428",
-      "chainTransactionHashType": "NUMINA_SOFTWARE_CHAIN_REFERENCE_SHA256",
-      "chainTransactionHashScope": "NUMINA_SOFTWARE",
-      "chainTransactionHashAuthority": "NUMINA",
-      "chainTransactionHashPayload": "NUMINA|MANIFEST=NUMINA|TYPE=USDC_CHAIN_TRANSACTION_REFERENCE|AMOUNT=500000000000000|UNIT=USDC|SOFTWARE_TX=50ee12b326217f5576ce92594f8f492ddd97011abc440bf1542106cec001b193|VERSION=4.0.0",
-      "onChainObserved": false,
-      "chainReceiptRecorded": false,
-      "externalChainReceiptRecorded": false,
-      "contract": "NuminaUSDCConversion",
-      "nativeContractId": "numina:nusd-usdc:conversion:v1",
-      "address": "0x736bd8f274dce00a8bb374edd85df0d2e631018e"
+      "backingRatio": "UNVERIFIED",
+      "verified": false,
+      "externalReceiptRecorded": false,
+      "onChainObserved": false
     },
     "native_nusd": {
-      "location": "NUMINA Native Treasury",
-      "value": "500000000000000",
+      "evidenceStatus": "HISTORICAL_ISSUANCE_RECEIPT",
+      "historicalSoftwareModelAmount": "500000000000000",
       "unit": "NUSD"
     }
   },
@@ -749,12 +700,13 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
     "exchange": true
   },
   "financial_execution": {
-    "issuance": true,
-    "transfer": true,
+    "issuance": false,
+    "transfer": false,
     "nusd_settlement": false,
     "usd_redemption": false,
     "usdc_conversion": false,
     "external_deposits": false
   },
-  "scope": "NUMINA is the singular provider identity. NuminaUSD and NuminaSettlement retain their receipt-verified chain deployments. Current NUMINA native state records all NUSD contracts operationally ACTIVE, 1,500T NUSD minted and 0 burned. Bank of America Savings 3486 is verified 1:1 at 500T USD / 500T NUSD through NuminaUSDRedemption. Provider USDC disabled is verified 1:1 at 500T USDC / 500T NUSD through NuminaUSDCConversion. Conversion/redemption native activation is recorded separately from chain deployment receipts; no chain contract address or transaction hash is fabricated when no receipt is present."
+  "scope": "NuminaUSD and NuminaSettlement have historical receipt-verified chain deployment records. The constructor mint receipt records issuance of 1,500T NUSD at that historical block; this does not establish current supply, pause state, transferable availability, external reserves, 1:1 backing, bank settlement, or redemption. USD and USDC figures are software-model values only. Conversion and redemption activation remain unverified and disabled pending fresh chain observations and independent custodian/provider evidence.",
+  "live_execution_enabled": false
 });
