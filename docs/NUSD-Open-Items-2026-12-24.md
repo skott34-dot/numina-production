@@ -8,20 +8,29 @@ naming the exact action and terms.
 
 ## Chain decision, December 24, 2026
 
-Samuel J. Kott decided: "Let's use base" for NUSD. Current route is
-Base first, beginning with Base Sepolia testnet, chain ID `84532`.
-Solana is not the first NUSD route. This records the chain choice only.
-It does not authorize mainnet deployment, moving funds, signing, token
-promotion, redemption, or a reserve claim.
+Samuel J. Kott decided: "Let's use base" for NUSD. Production route
+is Base mainnet, chain ID `8453`. Solana is not the first NUSD
+route. Later December 24, 2026 Samuel pivoted the testnet rehearsal
+to Robinhood Chain testnet, chain ID `46630`, where his Robinhood
+wallet already has testnet wallet and faucet access. The Base
+Sepolia route, chain ID `84532`, is superseded as the rehearsal
+route only and remains on file. This records the chain choices
+only. It does not authorize mainnet deployment, moving funds,
+signing, token promotion, redemption, or a reserve claim.
 
 Testnet plan and exact-terms checklist:
+`docs/NUSD-Robinhood-Chain-Testnet-Plan-2026-12-24.md`. Earlier
+Base Sepolia plan:
 `docs/NUSD-Base-Sepolia-Testnet-Plan-2026-12-24.md`.
 
-Current code limit: `NuminaBaseUSDCVault` is pinned to Base mainnet
-chain ID `8453` and native Base USDC. A separate Base Sepolia profile
-or testnet variant, cross-profile negative tests, recompiled artifact,
-and re-pinned hashes are required before any testnet deployment. Do not
-weaken the mainnet profile to make a test pass.
+`NuminaBaseUSDCVault` stays pinned to Base mainnet chain ID `8453`
+and native Base USDC, unchanged. `NuminaRobinhoodTestnetVault` is
+the separate testnet variant pinned to chain `46630`, with the test
+token as an immutable constructor parameter because no
+Circle-issued USDC exists on Robinhood Chain. Cross-profile
+negative tests reject `8453`, `84532`, and `4663` for the testnet
+vault, and `46630` for the Base vault. Do not weaken either profile
+to make a test pass.
 
 ## Finished in code
 
@@ -51,9 +60,11 @@ weaken the mainnet profile to make a test pass.
 
 ## Blocked, exact
 
-- Vault deployment: not deployed. Chain route is Base, testnet first on
-  Base Sepolia `84532`. Blocked on the separate testnet profile,
-  Samuel naming exact testnet terms in the Base Sepolia plan, and his
+- Vault deployment: not deployed. Production route is Base mainnet
+  `8453`; testnet rehearsal pivoted December 24, 2026 to Robinhood
+  Chain testnet `46630`, variant implemented and tested in code.
+  Blocked on Samuel naming exact testnet terms in the Robinhood
+  Chain testnet plan, including the test token choice, and his
   signing method. Mainnet remains a separate later decision. The
   deployer wallet recorded November 5, 2026 was unfunded with 0 ETH.
 - Escrow lock of the full NUSD supply: directed November 6, 2026, not
