@@ -2875,13 +2875,13 @@ export function createMoqSession(config = {}) {
         if (option.value < BigInt(MOQ_MIN_MAX_CONTROL_MESSAGE_SIZE)) {
           fail('INVALID_FIELD', `MAX_CONTROL_MESSAGE_SIZE ${option.value} is below the ${MOQ_MIN_MAX_CONTROL_MESSAGE_SIZE} minimum`);
         }
-        applied.maxControlMessageSize = Number(option.value);
+        applied.maxControlMessageSize = checkU32(option.value, 'MAX_CONTROL_MESSAGE_SIZE');
       } else if (type === MOQ_SETUP_OPTIONS.MAX_FILTER_RANGES) {
-        applied.maxFilterRanges = Number(option.value);
+        applied.maxFilterRanges = checkU32(option.value, 'MAX_FILTER_RANGES');
       } else if (type === MOQ_SETUP_OPTIONS.MAX_REQUEST_UPDATES) {
-        applied.maxRequestUpdates = Number(option.value);
+        applied.maxRequestUpdates = checkU32(option.value, 'MAX_REQUEST_UPDATES');
       } else if (type === MOQ_SETUP_OPTIONS.MAX_AUTH_TOKEN_CACHE_SIZE) {
-        applied.maxAuthTokenCacheSize = Number(option.value);
+        applied.maxAuthTokenCacheSize = checkU32(option.value, 'MAX_AUTH_TOKEN_CACHE_SIZE');
       } else if (type === MOQ_SETUP_OPTIONS.AUTHORITY) {
         if (fromPeer && role === 'client') {
           fail('INVALID_AUTHORITY', 'AUTHORITY option received from the server');

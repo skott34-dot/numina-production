@@ -44,7 +44,7 @@ test('Numina escrow maps 18-decimal NUSD to 6-decimal USDC exactly and prevents 
  await assert.rejects(bridge.connect(s[4]).lock.staticCall(id('deposit-1'),1_400_000n*NUSD,PROVIDER_USDC_RECIPIENT));
 });
 
-test('Base vault pins chain 8453, native USDC and provider USDC recipient and releases pre-funded USDC idempotently',async t=>{
+test('Base vault pins chain 8453 and native USDC, recipient is a constructor parameter and releases pre-funded USDC idempotently',async t=>{
  const engine=ganache.provider({logging:{quiet:true},chain:{chainId:8453,hardfork:'london'},wallet:{deterministic:true,totalAccounts:6}});
  t.after(()=>engine.disconnect());
  const provider=new BrowserProvider(engine,undefined,{cacheTimeout:-1});
@@ -56,7 +56,9 @@ test('Base vault pins chain 8453, native USDC and provider USDC recipient and re
  assert.notEqual(ok,false);
  const usdc=new (await import('../runtime/nusd/development/node_modules/ethers/lib.esm/index.js')).Contract(BASE_USDC,mock.abi,s[0]);
  await sent(usdc.seed(a[0],2_000_000n*USDC));
- const v=await new ContractFactory(vault.abi,vault.bytecode,s[0]).deploy(a[0],a[1],a[2],0); await v.waitForDeployment();
+ await assert.rejects(new ContractFactory(vault.abi,vault.bytecode,s[0]).deploy(a[0],a[1],a[2],'0x0000000000000000000000000000000000000000',0));
+ const v=await new ContractFactory(vault.abi,vault.bytecode,s[0]).deploy(a[0],a[1],a[2],PROVIDER_USDC_RECIPIENT,0); await v.waitForDeployment();
+ assert.equal(await v.recipient(),PROVIDER_USDC_RECIPIENT);
  await sent(usdc.transfer(await v.getAddress(),1_500_000n*USDC));
  await sent(v.unpause());
  const source=id('numina-lock-tx');

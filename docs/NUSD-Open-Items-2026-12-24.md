@@ -1,0 +1,80 @@
+# NUSD and NUM open items, December 24, 2026
+
+Status at GitHub main `7affea29` plus the `nusd/finish-items-20261224`
+branch. This document states what is finished in code and what remains
+blocked, and on what. Nothing here authorizes moving funds, signing,
+deploying contracts, or promoting a token. Each of those needs Samuel
+naming the exact action and terms.
+
+## Finished in code on this branch
+
+- NUM companion token imported to GitHub main from local canonical:
+  schema, ledger, simulation, offline verifier, Solidity
+  `NuminaNUM.sol` with pinned artifact, compile script, and guarded
+  deploy script. The deploy script is dry-run by default, refuses
+  mainnet chain IDs outright, refuses private keys, mnemonics, and
+  seeds, and executes only against local Ganache. NUM is not deployed.
+- NUSD exact-amount, bridge, redemption, and reserve modules imported
+  to GitHub main from local canonical, with their tests. All amounts
+  are BigInt base units; Number amounts are rejected.
+- Action-receipts module and NUM verification fixture imported, the
+  dependencies the NUM ledger and verifier need.
+- BigInt audit P1 closed: `parseStrictJson` refuses integer values
+  past `Number.MAX_SAFE_INTEGER` instead of collapsing adjacent
+  integers above 2^53. Exact amounts travel as decimal strings.
+- BigInt audit P1 closed: MoQ peer setup option values are bounded to
+  u32, the same bound as local configuration, instead of converting
+  unbounded u64 varints through `Number()`.
+- Vault recipient made provider-neutral: `NuminaBaseUSDCVault` no
+  longer hardcodes a Stripe Treasury recipient. The recipient is an
+  immutable constructor parameter, zero address refused, artifact
+  recompiled and re-pinned. The JS bridge store likewise has no
+  default recipient; vault release refuses with
+  `RECIPIENT_NOT_CONFIGURED` until Samuel configures one.
+
+## Blocked, exact
+
+- Vault deployment: not deployed. Blocked on Samuel naming the exact
+  deployment: chain, admin, releaser, pauser, recipient, admin delay,
+  funding amount and source, and the signing method. The deployer
+  wallet recorded November 5, 2026 was unfunded with 0 ETH.
+- Escrow lock of the full NUSD supply: directed November 6, 2026, not
+  executed. Blocked on a signing method for the source treasury
+  wallet and Samuel naming the exact lock transaction.
+- Redemption: unavailable. The redemption policy record states
+  `redemption_available: false`, reserves unverified, holder agreement
+  not activated, issuer eligibility unverified. Blocked on eligible
+  issuer authorization, segregated reserve evidence, signed holder
+  terms, supported banking rails, and independently tested payout
+  operations.
+- Reserves: unverified. No custodian, no verified USD value, no holder
+  allocation is recorded. Owner attestation is recorded as an owner
+  statement only and does not qualify as verified reserves. Blocked on
+  custodian evidence and independent verification.
+- Bridge: not implemented as a live route. Contracts exist as
+  candidates, escrow and vault, and the JS bridge refuses while the
+  recorded workflow says `bridgeImplemented: false`. Blocked on
+  deployed contract identity on both chains, canonical USDC identity
+  verification, operator attestation design, vault funding, and
+  Samuel naming exact deployment terms.
+- NUM deployment: not deployed, no price claims, no promotion.
+  Blocked on Samuel choosing testnet chain, parameters (supply cap,
+  fee burn, minimum bond, unbonding period are placeholder owner
+  decisions), four role addresses, audit, and counsel before any
+  mainnet, offering, or promotion.
+- BigInt audit P2, PairLink certificate serial safe-integer check:
+  PairLink code is not in GitHub main, it exists only in the divergent
+  local canonical tree. Blocked on importing PairLink or reconciling
+  the local divergence; out of scope for this branch.
+- Chain identity: chain ID 962421430 names two different chains, the
+  Kaleido archive and the Mac Anvil chain. Current chain activity is
+  unobserved; the retained deployment record is historical. Blocked
+  on a fresh matching observation before any current-state claim.
+- Independent security audit of the NUSD contracts: outstanding,
+  recorded in the deployment request with owner-authorized risk.
+
+## Honest limits
+
+NUSD redemption is unavailable, reserves are unverified, the bridge is
+not a live route, NUM is not deployed, and no token value is claimed.
+Token issuance is not cash and not guaranteed value.
