@@ -76,11 +76,15 @@ the exact terms in the Base Sepolia plan and signing himself.
   balance with outstanding redemptions counting against the cap,
   burn-redeem 1:1 settled only against a completed vault release
   of exactly the burned amount. Artifact hash-pinned, tests pass.
-  Design: `docs/NUSD-Testnet-Token-Design-2026-12-24.md`. Not
-  deployed; deployment needs Samuel naming exact role addresses,
-  admin delay, and first mint and burn amounts, and signing in
-  his own wallet. tNUSD is not NUSD and carries no reserve,
-  redemption, price, or value claim.
+  Design: `docs/NUSD-Testnet-Token-Design-2026-12-24.md`.
+  Deployed and rehearsed end to end December 24, 2026 at
+  `0x0ee2b38d0cd7d4c100a3e6cd713700d9314d7916`, Samuel signing
+  every transaction: mint 100, burn 100, vault release 100,
+  redemption marked paid, final supply 0, vault 9,800 Mock USDC,
+  wallet 200 Mock USDC, both contracts paused. Full proof:
+  `docs/NUSD-tNUSD-Testnet-Proof-2026-12-24.md`. tNUSD is not
+  NUSD and carries no production reserve, redemption, price, or
+  value claim.
 
 ## Blocked, exact
 
