@@ -74,9 +74,13 @@ test('all mutable treasury metadata surfaces share one evidence-gated software m
     'runtime/nusd/treasury-write-request.json','runtime/nusd/policies/issuer-policy-1500t-6d.json','runtime/nusd/policies/issuer-policy-1500t-18d.json'
   ]){
     const value=JSON.parse(read(path));
-    assert.deepEqual(value.canonicalTreasuryValues,canonical,path);\n    assert.equal(value.canonicalDeposits,false,path);
+    assert.deepEqual(value.canonicalTreasuryValues,canonical,path);
+    assert.equal(value.canonicalDeposits,false,path);
   }
-  assert.deepEqual(NUSD_CONTRACT_RECORD.canonicalTreasuryValues,canonical);\n  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.operatorState,'UNKNOWN_FAIL_CLOSED');\n  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.paused,null);\n  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.transfersEnabled,false);
+  assert.deepEqual(NUSD_CONTRACT_RECORD.canonicalTreasuryValues,canonical);
+  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.operatorState,'UNKNOWN_FAIL_CLOSED');
+  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.paused,null);
+  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.transfersEnabled,false);
   const aligned=alignTreasuryAccounts({projection:{unit:'NUSD',balance:'500000000000000'}},{accounts:[]});
   assert.deepEqual(aligned.fundableTargets.targets.map(({amount,unit})=>({amount,unit})),[
     {amount:canonical.components.USD.current,unit:'USD'},
