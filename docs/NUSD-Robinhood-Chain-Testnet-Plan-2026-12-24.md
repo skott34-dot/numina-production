@@ -135,3 +135,7 @@ remains unavailable and reserves unverified, per
 `docs/NUSD-Open-Items-2026-12-24.md`. Base mainnet deployment
 remains a separate later decision after audit, reserve evidence,
 and Samuel naming exact terms.
+
+## Executed December 24, 2026
+
+Samuel deployed and ran the full rehearsal himself, signing in his Robinhood wallet from `0xb1590de7fa68b4d9fa4109d1ae0e4accb589daed` (the faucet-funded Robinhood wallet, chosen over the connected `0xC61439240aed13684Ec8de5b4abf7A41b7598918`). Single-address testnet roles, admin delay 60 seconds, mint 10,000, release 100, duplicate moved 0, final pause. Final verified state: vault `0x85988363c78250e444b268d436dca31c6f5832c5` holds 9,900 Mock USDC, wallet 100, paused true, release completed true. Full proof with every transaction hash: `docs/NUSD-Robinhood-Testnet-Proof-2026-12-24.md`.
