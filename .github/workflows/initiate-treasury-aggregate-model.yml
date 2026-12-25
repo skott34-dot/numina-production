@@ -78,8 +78,8 @@ jobs:
                 preparation:{kind:'bank_transaction_request',operation:'PREPARE_BANK_TRANSACTION',amount_minor:'50000000000000000',currency:'USD',destination_reference:'boa-savings',status:'PREPARED_MODEL_ONLY',submission_performed:false,receipt:null}
               },
               {
-                id:'stripe-treasury-usdc',provider:'stripe',amount:'500000000000000',unit:'USDC',classification:'MODEL_UNIT',provider_balance:false,external_balance_verified:false,
-                preparation:{kind:'provider_conversion_target',operation:'MODEL_USDC_PREPARATION',amount:'500000000000000',unit:'USDC',destination_reference:'stripe-treasury',status:'PREPARED_MODEL_ONLY',submission_performed:false,receipt:null}
+                id:'provider-treasury-usdc',provider:'provider',amount:'500000000000000',unit:'USDC',classification:'MODEL_UNIT',provider_balance:false,external_balance_verified:false,
+                preparation:{kind:'provider_conversion_target',operation:'MODEL_USDC_PREPARATION',amount:'500000000000000',unit:'USDC',destination_reference:'provider-treasury',status:'PREPARED_MODEL_ONLY',submission_performed:false,receipt:null}
               },
               {
                 id:'numina-native-treasury',provider:'NUMINA',amount:'500000000000000',unit:'NUSD',classification:'VERIFIED_NATIVE_MODEL',provider_balance:false,external_balance_verified:false,
