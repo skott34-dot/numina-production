@@ -103,6 +103,14 @@ test('one shared backing statement preserves its declared policy and verificatio
   assert.equal(NUMINA_DENOMINATION_POLICY.verificationBasis,'owner_declaration');
   assert.equal(NUSD_CONTRACT_RECORD.issuance.decimals,18);
   assert.equal(NUSD_CONTRACT_RECORD.issuance.amountNusd,'1500000000000000');
+  assert.equal(NUSD_CONTRACT_RECORD.issuance.currentOperationalState,'UNKNOWN_FAIL_CLOSED');
+  assert.equal(NUSD_CONTRACT_RECORD.issuance.transfersEnabled,false);
+  assert.equal(NUSD_CONTRACT_RECORD.transfersEnabled,false);
+  assert.equal(NUSD_CONTRACT_RECORD.live_execution_enabled,false);
+  assert.equal(NUSD_CONTRACT_RECORD.native_activation.status,'UNVERIFIED');
+  assert.equal(NUSD_CONTRACT_RECORD.native_activation.bank_usd.verified,false);
+  assert.equal(NUSD_CONTRACT_RECORD.native_activation.provider_usdc.verified,false);
+  assert.ok(NUSD_CONTRACT_RECORD.contracts.filter(item=>item.id==='nusd_usdc_conversion'||item.id==='nusd_usd_redemption').every(item=>item.verification.native_activation_verified===false));
 });
 
 test('historical simulation is labeled separately without changing either treasury model',()=>{
