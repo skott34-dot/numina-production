@@ -143,7 +143,8 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
           "verificationAuthority": "NUMINA",
           "verificationScope": "NUMINA",
           "softwareRecord": "release-evidence/numina-bofa-software-transfer-2026-08-31.json"
-        }
+        },
+        "evidenceStatus": "MODELED_ONLY"
       },
       "USDC": {
         "current": "500000000000000",
@@ -216,7 +217,8 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
         "chainReceiptRecorded": false,
         "externalChainReceiptRecorded": false,
         "externalTransactionHashStatus": "NOT_RECORDED_USDC_CHAIN_RECEIPT",
-        "externalTransactionHashSource": null
+        "externalTransactionHashSource": null,
+        "evidenceStatus": "MODELED_ONLY"
       },
       "NUSD": {
         "current": "500000000000000",
@@ -242,7 +244,8 @@ export const NUSD_CONTRACT_RECORD=freezeNusdContractRecord({
           "sourceOfRecord": "NUMINA_NATIVE_TREASURY",
           "externalReceiptRecorded": false,
           "onChainObserved": false
-        }
+        },
+        "evidenceStatus": "MODELED_ONLY"
       }
     },
     "aggregate": {
