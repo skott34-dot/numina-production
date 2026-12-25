@@ -1,0 +1,110 @@
+{
+  "payload": {
+    "schema": "numina.pair-binding.release-receipt.v1",
+    "draft": {
+      "id": "draft-kott-numina-pair-binding",
+      "publishedRevision": "02",
+      "workingCopyRevision": "03"
+    },
+    "pair": {
+      "source1A": {
+        "label": "1A",
+        "attributedTo": "Samuel J. Kott",
+        "finalManifestSha256": "1a17f584e23279684574022f39e533966ad09919f484e005c03948178a46aa0a"
+      },
+      "source1B": {
+        "label": "1B",
+        "attributedTo": "Lauren J. Anderson",
+        "finalBuildSha256": "1bf43817cf470abb868074a76598cb5f360517d7255b92ab3b409c6b545ec66b"
+      },
+      "sourcePairProof": false,
+      "engineeringValidationPerformed": false,
+      "universalPairAttribution": "resolved",
+      "universalPair": {
+        "status": "resolved",
+        "resolvedBy": "Samuel J. Kott",
+        "resolvedAtUtc": "2026-12-25T00:11:35Z",
+        "statement": "It's Lauren",
+        "person": "Lauren J. Anderson",
+        "label": "1B",
+        "sourceId": "source_1",
+        "alias": "UNIVERSAL_PAIR_1",
+        "counterpart": {
+          "person": "Samuel J. Kott",
+          "label": "1A",
+          "sourceId": "source_2",
+          "alias": "UNIVERSAL_PAIR_2"
+        },
+        "proof": {
+          "document": "draft-kott-numina-pair-binding-02",
+          "title": "Singularity: Skott34-Ed25519, Universal Companion Model",
+          "published": "2026-10-18",
+          "sections": [
+            "3",
+            "14",
+            "Appendix B.1",
+            "Appendix P.2"
+          ],
+          "source1": {
+            "sourceId": "source_1",
+            "alias": "UNIVERSAL_PAIR_1",
+            "label": "1B",
+            "attributedTo": "Lauren J. Anderson",
+            "artifact": "public/final-build.json",
+            "commitment": "final-build normalized SHA-256",
+            "sha256": "1bf43817cf470abb868074a76598cb5f360517d7255b92ab3b409c6b545ec66b"
+          },
+          "source2": {
+            "sourceId": "source_2",
+            "alias": "UNIVERSAL_PAIR_2",
+            "label": "1A",
+            "attributedTo": "Samuel J. Kott",
+            "artifact": "public/final-manifest.json",
+            "commitment": "final-manifest SHA-256",
+            "sha256": "1a17f584e23279684574022f39e533966ad09919f484e005c03948178a46aa0a"
+          },
+          "canonicalV155CommitClaimed": "17cc00cb87647a531f116f0894741005909c359c",
+          "sourcePairProof": false,
+          "engineeringValidationPerformed": false,
+          "coauthorConsent": false,
+          "note": "Descriptive attribution only. Rev 02 does not establish discovery priority, signing authority, or coauthor consent, and source-pair records are attribution inputs, not a proved mechanism."
+        },
+        "supersedes": {
+          "receipt": "release-evidence/pair-binding-release-5.0.0-rc27-2026-12-24.json",
+          "canonicalSha256": "638101138ed88411b7a4559845213cc1060661ea3fcfa1972fd286f1724dbced",
+          "universalPairAttribution": "unresolved",
+          "status": "historical-superseded"
+        }
+      },
+      "coauthorConsent": false
+    },
+    "pinnedKeys": {
+      "authority": {
+        "keyId": "SKOTT34-Ed25519",
+        "spkiSha256": "46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce",
+        "pinnedKeyVerified": true
+      },
+      "guardian": {
+        "keyId": "numina-guardian-ed25519",
+        "spkiSha256": "465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c",
+        "pinnedKeyVerified": true
+      }
+    },
+    "release": {
+      "gitMainCommit": "7affea29a6ccc5a9d5c128fcd1ce3473a5ea41d4",
+      "workerVersion": "v328",
+      "workerVersionId": "9dc3d866-369b-4d0d-ae36-d89d20ee492f",
+      "workerDeploymentId": "33298f5e-9c2b-4cbd-9e68-472e9a91ca1a",
+      "productionVersion": "5.0.0",
+      "runtime": "2.0.0-rc27",
+      "executedAtUtc": "2026-12-24T18:09:00Z"
+    },
+    "signature": {
+      "status": "unsigned",
+      "authoritySignature": null,
+      "guardianSignature": null,
+      "note": "Hash-bound receipt only. Signing the canonical payload is the Authority holder act alone; no private key was used or held."
+    }
+  },
+  "canonicalSha256": "bf40d78cf76d67f2618ba3aa42d601f3fb0c74f1a219ea0941cb5f042d1f2a35"
+}

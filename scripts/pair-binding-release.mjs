@@ -15,7 +15,7 @@ import {
 import { loadProtocol } from '../src/numina-protocol-verify.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const receiptPath = join(root, 'release-evidence', 'pair-binding-release-5.0.0-rc27-2026-12-24.json');
+const receiptPath = join(root, 'release-evidence', 'pair-binding-release-5.0.0-rc27-lauren-resolved-2026-12-24.json');
 
 const RELEASE = {
   gitMainCommit: '7affea29a6ccc5a9d5c128fcd1ce3473a5ea41d4',
@@ -48,7 +48,7 @@ if (mode === 'generate') {
     process.exit(1);
   }
   console.log(`receipt verifies: canonicalSha256 ${receipt.canonicalSha256}`);
-  console.log('status: unsigned hash-bound receipt; sourcePairProof=false; engineeringValidationPerformed=false');
+  console.log('status: unsigned hash-bound receipt; universal pair resolved by Samuel to Lauren J. Anderson; sourcePairProof=false; engineeringValidationPerformed=false; coauthorConsent=false');
 } else {
   console.error(`unknown mode: ${mode}`);
   process.exit(2);
