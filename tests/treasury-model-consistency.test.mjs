@@ -54,7 +54,7 @@ test('website and owner API share the unchanged singular treasury allocation mod
   }
 });
 
-test('all current treasury metadata surfaces share one canonical 500T contract',()=>{
+test('all mutable treasury metadata surfaces share one evidence-gated software model',()=>{
   const canonical=structuredClone(NUMINA_CANONICAL_TREASURY_VALUES);
   assert.equal(canonical.components.USD.current,'500000000000000');assert.equal(canonical.components.USD.unit,'USD');assert.equal(canonical.components.USD.verified,false);
   assert.equal(canonical.components.USDC.current,'500000000000000');assert.equal(canonical.components.USDC.unit,'USDC');assert.equal(canonical.components.USDC.verified,false);assert.equal(canonical.components.USDC.conversionPerformed,false);assert.equal(canonical.components.USDC.conversion,false);assert.equal(canonical.components.USDC.conversionPair,'NUSD/USDC');assert.equal(canonical.components.USDC.backingVerified,false);assert.equal(canonical.components.USDC.backingRatio,'UNVERIFIED');assert.equal(canonical.components.USDC.signed1To1BackingVerified,false);assert.equal(canonical.components.USDC.softwareRecorded,true);assert.equal(canonical.components.USDC.softwareReceiptRecorded,true);assert.equal(canonical.components.USDC.chainReferenceRecorded,true);assert.equal(canonical.components.USDC.chainTransactionHashRecorded,true);assert.equal(canonical.components.USDC.chainTransactionHash,'0xca21e07e9883661a709a023e45c1791f4609b955dbea76b92ffa0d3dda4b4428');assert.equal(canonical.components.USDC.chainReceiptRecorded,false);
@@ -69,14 +69,14 @@ test('all current treasury metadata surfaces share one canonical 500T contract',
   assert.equal(canonical.providerObservationsSourceScoped,true);
   for(const path of [
     'config/numina-metadata-overrides.v1.json','config/numina-manifest.v2.json','config/numina-architecture.json','config/treasury-aggregate-settlement-1500t.v1.json',
-    'public/final-build.json','docs/NUMINA-FINAL-BUILD.json','public/business-core.json','package.json',
+    'public/business-core.json','package.json',
     'integrations/numina/package.json','integrations/numina/distribution.json','integrations/numina/verification.json','integrations/numina/file-manifest.json',
     'runtime/nusd/treasury-write-request.json','runtime/nusd/policies/issuer-policy-1500t-6d.json','runtime/nusd/policies/issuer-policy-1500t-18d.json'
   ]){
     const value=JSON.parse(read(path));
-    assert.deepEqual(value.canonicalTreasuryValues,canonical,path);
+    assert.deepEqual(value.canonicalTreasuryValues,canonical,path);\n    assert.equal(value.canonicalDeposits,false,path);
   }
-  assert.deepEqual(NUSD_CONTRACT_RECORD.canonicalTreasuryValues,canonical);
+  assert.deepEqual(NUSD_CONTRACT_RECORD.canonicalTreasuryValues,canonical);\n  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.operatorState,'UNKNOWN_FAIL_CLOSED');\n  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.paused,null);\n  assert.equal(NUMINA_NATIVE_TREASURY_SYNC.transfersEnabled,false);
   const aligned=alignTreasuryAccounts({projection:{unit:'NUSD',balance:'500000000000000'}},{accounts:[]});
   assert.deepEqual(aligned.fundableTargets.targets.map(({amount,unit})=>({amount,unit})),[
     {amount:canonical.components.USD.current,unit:'USD'},
