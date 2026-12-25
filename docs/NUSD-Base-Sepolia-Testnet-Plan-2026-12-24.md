@@ -28,35 +28,39 @@ Re-verify the chain ID, RPC, explorer, and Circle test USDC address from
 official Base and Circle documentation immediately before any deployment
 approval. Search results and this plan are not execution proof.
 
-## Current code limit
+## Code status, implemented December 24, 2026
 
-`runtime/nusd/contracts/NuminaBaseUSDCVault.sol` at GitHub main
-`f9d104fd` is mainnet-pinned:
+Mainnet profile unchanged: `runtime/nusd/contracts/NuminaBaseUSDCVault.sol`
+stays pinned to `REQUIRED_CHAIN_ID = 8453` and native Base USDC
+`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`.
 
-- `REQUIRED_CHAIN_ID = 8453`
-- `NATIVE_BASE_USDC = 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
+Testnet variant implemented:
+`runtime/nusd/contracts/NuminaBaseSepoliaUSDCVault.sol`
+
+- `IS_TESTNET = true`, `PROFILE = "base-sepolia-testnet"`
+- `REQUIRED_CHAIN_ID = 84532`
+- `TEST_USDC = 0x036CbD53842c5426634e7929541eC2318f3dCF7e`
 - Constructor arguments: `admin`, `releaser`, `pauser`, `recipient_`,
-  `adminDelaySeconds`
-- Constructor starts paused and refuses zero role or recipient addresses
+  `adminDelaySeconds`; starts paused; zero role or recipient refused;
+  wrong chain, missing token code, or decimals other than 6 refused
+- Release is idempotent per operation ID, mutation refused,
+  insufficient liquidity refused, exact recipient balance change checked
+- Artifact: `runtime/nusd/artifacts/NuminaBaseSepoliaUSDCVault.json`,
+  schema `numina.nusd.base-sepolia-vault-testnet-candidate.v1`,
+  compiler `0.8.37+commit.f401782d.Emscripten.clang`, optimizer 200
+  runs, London EVM, OpenZeppelin 5.4.0
+- Source SHA-256
+  `9cacc835f62826eccf5246052be64248410c44c3452e349b52d3608b83ad232e`
+- Artifact SHA-256
+  `d9873fc36effd6bb10fdc16ddce34db47e66e02a3d88376ef46bc4f0ade1a843`
+- Compile: `runtime/nusd/development/compile-base-sepolia-vault.mjs`
+- Tests: `tests/numina-base-sepolia-vault.test.mjs` covers deployment
+  on 84532, paused start, release, duplicate, mutation, pause,
+  insufficient liquidity, zero roles, cross-profile failure both ways,
+  wrong decimals, and missing token code
 
-That contract cannot deploy correctly on Base Sepolia as written. Do not
-weaken the mainnet profile to make a test pass.
-
-Required code step before testnet deployment:
-
-1. Add a separate Base Sepolia deployment profile or testnet contract
-   variant that accepts only chain ID `84532` and Circle test USDC
-   `0x036CbD53842c5426634e7929541eC2318f3dCF7e`.
-2. Keep the Base mainnet profile pinned only to chain ID `8453` and
-   native Base USDC.
-3. Add negative tests proving cross-profile deployment fails: mainnet
-   profile on Base Sepolia, testnet profile on Base mainnet, wrong token,
-   wrong decimals, zero admin, zero releaser, zero pauser, and zero
-   recipient.
-4. Recompile, re-pin source and artifact hashes, and record compiler
-   version and settings.
-5. Run the NUSD targeted tests and build on Node 26 before deployment
-   approval.
+Not deployed. No funds moved, nothing signed. Deployment still needs
+every exact term below named by Samuel.
 
 ## Exact terms Samuel must name before testnet deployment
 
