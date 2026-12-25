@@ -32,6 +32,18 @@ negative tests reject `8453`, `84532`, and `4663` for the testnet
 vault, and `46630` for the Base vault. Do not weaken either profile
 to make a test pass.
 
+The Base Sepolia variant `NuminaBaseSepoliaUSDCVault` is also
+implemented December 24, 2026, pinned only to chain `84532` and
+Circle test USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e`,
+`IS_TESTNET = true`, starts paused, artifact compiled and
+hash-pinned, cross-profile negative tests pass. Source SHA-256
+`9cacc835f62826eccf5246052be64248410c44c3452e349b52d3608b83ad232e`;
+artifact SHA-256
+`d9873fc36effd6bb10fdc16ddce34db47e66e02a3d88376ef46bc4f0ade1a843`.
+Not deployed; superseded as the rehearsal route by Robinhood Chain
+testnet, kept on file. Deployment would still need Samuel naming
+the exact terms in the Base Sepolia plan and signing himself.
+
 ## Finished in code
 
 - NUM companion token imported to GitHub main from local canonical:
