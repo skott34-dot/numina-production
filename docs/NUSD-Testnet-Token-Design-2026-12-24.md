@@ -2,9 +2,11 @@
 
 Samuel directed December 24, 2026: design the NUSD test token mint
 against the Robinhood Chain testnet vault. Implemented in code and
-tests only. Nothing deployed, signed, minted, or funded by this
-change. Deployment still needs Samuel naming exact terms and
-signing in his own wallet, same as the vault.
+tests, then deployed and rehearsed December 24, 2026 with Samuel
+signing every transaction in his own wallet. Full proof:
+`docs/NUSD-tNUSD-Testnet-Proof-2026-12-24.md`. Final state: supply
+0, vault 9,800 Mock USDC, wallet 200 Mock USDC, redemption paid,
+both contracts paused.
 
 ## What exists
 
@@ -73,17 +75,17 @@ vault release settles at most one redemption. Marking paid is
 allowed while paused because it records a settled payout; it
 moves no tokens.
 
-Rehearsal sequence once Samuel names terms and signs each step:
-deploy paused, verify constructor read-back, unpause token, mint
-a first amount well under the 9,900 cap, verify supply against
-reserve, burn a small amount, unpause vault, release the same
-amount, mark redemption paid against that release, duplicate
-checks move 0, pause both contracts.
+Rehearsal sequence completed December 24, 2026, Samuel signing
+each step: deploy paused, verify constructor read-back, unpause
+token, mint 100 under the 9,900 cap, verify supply against
+reserve, burn 100, unpause vault, release 100, mark redemption
+paid against that release, pause both contracts. Proof:
+`docs/NUSD-tNUSD-Testnet-Proof-2026-12-24.md`.
 
 ## Honest limits
 
 Testnet rehearsal only. Mock USDC has no value and is not Circle
-USDC. tNUSD is not NUSD, is not deployed, and carries no reserve,
+USDC. tNUSD is not NUSD and carries no production reserve,
 redemption, price, or value claim. Production NUSD remains Base
 mainnet after independent audit, reserve evidence, issuer and
 redemption terms, counsel, and Samuel signed approval. This
