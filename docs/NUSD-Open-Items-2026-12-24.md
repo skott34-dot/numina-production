@@ -69,6 +69,18 @@ the exact terms in the Base Sepolia plan and signing himself.
   recompiled and re-pinned. The JS bridge store likewise has no
   default recipient; vault release refuses with
   `RECIPIENT_NOT_CONFIGURED` until Samuel configures one.
+- tNUSD test token implemented December 24, 2026 at Samuel
+  direction: `NuminaUSDTestnet`, symbol `tNUSD`, 6 decimals,
+  pinned to Robinhood Chain testnet `46630`, starts paused,
+  reserve-capped mint against the deployed vault Mock USDC
+  balance with outstanding redemptions counting against the cap,
+  burn-redeem 1:1 settled only against a completed vault release
+  of exactly the burned amount. Artifact hash-pinned, tests pass.
+  Design: `docs/NUSD-Testnet-Token-Design-2026-12-24.md`. Not
+  deployed; deployment needs Samuel naming exact role addresses,
+  admin delay, and first mint and burn amounts, and signing in
+  his own wallet. tNUSD is not NUSD and carries no reserve,
+  redemption, price, or value claim.
 
 ## Blocked, exact
 
