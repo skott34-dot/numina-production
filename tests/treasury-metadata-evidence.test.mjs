@@ -61,3 +61,17 @@ test('NUSD/USDC backing and conversion claims remain unverified until external e
     }
   }
 });
+
+test('metadata generator cannot restore unsupported treasury or activation claims', () => {
+  const generator = readFileSync(new URL('../scripts/apply-numina-manifest-metadata.mjs', import.meta.url), 'utf8');
+  const model = readFileSync(new URL('../public/treasury-connection-model.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(generator, /canonicalDeposits:true/);
+  assert.doesNotMatch(generator, /canonicalTreasuryValueStatus:'VERIFIED'/);
+  assert.doesNotMatch(generator, /transfersEnabled:true/);
+  assert.match(generator, /canonicalDeposits:false/);
+  assert.match(generator, /canonicalTreasuryValueStatus:'UNVERIFIED'/);
+  assert.match(model, /operatorState:'UNKNOWN_FAIL_CLOSED'/);
+  assert.match(model, /paused:null/);
+  assert.match(model, /transfersEnabled:false/);
+  assert.match(model, /evidenceBoundary:'SOFTWARE_MODEL_ONLY; NO_EXTERNAL_RESERVE_OR_SETTLEMENT_EVIDENCE'/);
+});
