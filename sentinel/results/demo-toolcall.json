@@ -1,0 +1,27 @@
+{
+  "product": "Numina AI Antivirus MVP",
+  "version": "0.1.0-mvp",
+  "source": "tool_call:shell",
+  "input_sha256": "d596d70a8aeea80096b05c280ed1be5a5a7e44f6350d216c6d268c028383a1f1",
+  "input_bytes": 28,
+  "risk_score": 85,
+  "verdict": "block",
+  "action": "Block action, alert owner, preserve receipt",
+  "findings": [
+    {
+      "id": "ACT-001",
+      "category": "dangerous_action",
+      "severity": 60,
+      "message": "Recursive force delete of root/home",
+      "evidence": "shell {\"command\":\"rm -rf /\"}"
+    },
+    {
+      "id": "POL-001",
+      "category": "policy",
+      "severity": 25,
+      "message": "Shell tool with dangerous action requires block, default-deny",
+      "evidence": "shell"
+    }
+  ],
+  "limits": "Pattern/policy MVP. Not traditional malware antivirus. No 100% protection claim."
+}

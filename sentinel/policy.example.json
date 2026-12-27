@@ -1,0 +1,28 @@
+{
+  "approval_poll_ms": 50,
+  "approval_required_patterns": [
+    "payment",
+    "transfer",
+    "send_email",
+    "delete",
+    "deploy",
+    "publish"
+  ],
+  "approval_wait_ms": 0,
+  "kill_switch": false,
+  "kill_switch_file": "sentinel-kill-switch",
+  "limits": {
+    "currency_field_names": [
+      "amount",
+      "value",
+      "total",
+      "price",
+      "spend"
+    ],
+    "max_cumulative_amount": 5000,
+    "max_single_amount": 1000
+  },
+  "tool_allowlist": [],
+  "tool_blocklist": [],
+  "version": 1
+}
