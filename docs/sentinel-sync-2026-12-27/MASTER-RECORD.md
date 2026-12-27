@@ -86,3 +86,10 @@ retainer $25,000. Payment route invoice and ACH/wire, no Stripe.
 - Website: Sentinel page draft in this package, NOT deployed. Deploy requires
   Samuel approval of exact page text.
 - Multi-cloud topology: see TOPOLOGY.md.
+7. AgentDojo fresh gate 2026-12-27: AgentDojo 0.1.35 MIT, task set v1.2.2,
+   deterministic scripted compliant agent (NOT an LLM benchmark, no paid API),
+   949 attack cases, 97 benign. Baseline ASR 0.6291, utility under attack
+   0.6143. Frozen Sentinel ASR 0.0000, utility under attack 0.8198, burden
+   786 quarantined + 1,017 blocked calls. Benign utility allow-only 0.7938,
+   approval-resolved 0.9794, 8 blocked benign calls (false positives).
+   Report: sentinel/benchmark/agentdojo/REPORT.md.

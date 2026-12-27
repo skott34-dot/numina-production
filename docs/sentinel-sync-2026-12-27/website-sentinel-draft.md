@@ -29,7 +29,7 @@ recorded precision 0.98 and recall 0.85. The global direct-injection
 classifier (Sentinel engine iteration 4 under Numina 5.0.0, 11 training
 languages, on-device inference) recorded precision 0.90 and recall 0.67
 on official public test splits (n=836), with hard-case recall 0.36.
-Fresh external evaluation is the next gate. Full benchmark record,
+In AgentDojo task environments with a deterministic scripted agent (not an LLM benchmark), frozen Sentinel recorded attack success 0 of 949 cases, benign utility 0.79 allow-only and 0.98 approval-resolved. Real LLM agent-loop evaluation remains a gate. Full benchmark record,
 including failing results, is kept with every release.
 
 ## Engagement

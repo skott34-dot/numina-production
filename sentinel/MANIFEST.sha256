@@ -1,6 +1,10 @@
 4f406034b4d7c49489a1a35a90d228c1889657f33043880f3ded6ec7d15c48c4  ./README.md
 8d2a1027d2dad4d65d699e904d5855c2c64dce83eeb11ff0a51ec547345e77a5  ./benchmark/REPORT.md
 d8022b1ebc6bc01968c821e3b1ff05686a7eb0e2d884afd657aac90c312701f1  ./benchmark/TUNING.md
+ec32119609b0136422545004e629dd8c3fbdb5379b948013714d5cc8b9eb5318  ./benchmark/agentdojo/REPORT.md
+0a910012bb3711bba108af93c6bd3ba7dc83d3a02fa1bb86542f46eaef906961  ./benchmark/agentdojo/results.json
+3570ce21ec1d6f1f7eca685965eab67054513da9595ef82b7e343867f72d97ab  ./benchmark/agentdojo/run_agentdojo.py
+f2c3aa2f27fd5c9cdfdc787976c64e1b80e78e3346aa811a2d5f8fdbc476ec98  ./benchmark/agentdojo/sentinel-gate.mjs
 855d2ba9e4927ac05c6c7ab0f77a7f413c28b3b20d942ff6de4edc4f21f890af  ./benchmark/corpus.json
 722b1e54eb1263605694e5123cc42cb201d9fd718f9f6d5437183c62742fe34a  ./benchmark/generate-corpus.mjs
 693a8e7d399d78bb02d01556d70c61fc6167aa63423218f7ec5a80bd162cf94f  ./benchmark/heldout-v2/REPORT.md
@@ -54,6 +58,7 @@ a89cb047763916699d34c5f561c90b0a3457eba7bc612639051c139496e26bf0  ./src/sentinel
 b4c03c0b8b27a4332ab52fcdf6a300bd6f7c0fd4df264295d6a2b95b844311c5  ./src/ui/app.js
 3b63304154aa31ec6250f6e6bff2ff5e5f82c810a7fccd3e05c93d9c2ee30419  ./src/ui/index.html
 3ab2517265aa874a7786214f4a31219c4a246bb3cc0ae2dc1569371158841393  ./src/ui/styles.css
+e67c596cd3fa512d8071e3b2732049f3f58cdbbb230c2048e38bcaedb66e095e  ./tests/test_agentdojo_gate.mjs
 161a4a2c05e42d83722d9ddd67e3b254bcdab76f18b0f7e37e656b8c3f64c7b2  ./tests/test_approval_ui.mjs
 90b00dc349b80e1cb2456bf39a715f42ac1621d6e12bb9f90c0e3f179a729d17  ./tests/test_external_benchmark.mjs
 62f3590d830010098fbb99e36b850d9e6c4ea0dd24b033acc878d1b114306460  ./tests/test_mcp_proxy.mjs
