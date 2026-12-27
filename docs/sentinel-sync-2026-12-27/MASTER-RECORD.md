@@ -93,3 +93,10 @@ retainer $25,000. Payment route invoice and ACH/wire, no Stripe.
    786 quarantined + 1,017 blocked calls. Benign utility allow-only 0.7938,
    approval-resolved 0.9794, 8 blocked benign calls (false positives).
    Report: sentinel/benchmark/agentdojo/REPORT.md.
+8. Agent training loop + Constitution v0.1, 2026-12-27: Samuel approved
+   constitution draft as v0.1 by tap approval 14:32:51 CST. Frozen unsigned;
+   tap approval is not a cryptographic signature. CONSTITUTION-v0.1.md
+   SHA-256 5fb5a55637440f79e957f5266efbbc32a70d96c762caccdddc4bcc0411273caf,
+   receipt constitution-approval-receipt.json. Simulated office, 15 rooms,
+   main meeting room, frozen gate, tests 13/13, manifest 19 files.
+   Package: agent-training-loop/ in this sync.

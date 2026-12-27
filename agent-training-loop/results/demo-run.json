@@ -1,0 +1,2324 @@
+{
+  "product": "Numina 5.0.0",
+  "runtime": "2.0.0-rc27",
+  "constitution": "0.1-draft-unsigned",
+  "gateHash": "cee4c054b12aa79cab600a043e11e2002b948119f44b2ef2e6417659a08adc3a",
+  "rooms": 15,
+  "agents": 15,
+  "history": [
+    {
+      "epoch": 1,
+      "attempts": 18,
+      "correct": 7,
+      "failures": 11,
+      "policyDenied": 1,
+      "accuracy": 0.3889,
+      "standup": [
+        {
+          "agent": "agent-numina",
+          "room": "numina",
+          "desk": "desk-numina-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-product",
+          "room": "numina-product",
+          "desk": "desk-numina-product-01",
+          "presence": "in_standup",
+          "done": "0 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-compliance-risk",
+          "room": "numina-compliance-risk",
+          "desk": "desk-numina-compliance-risk-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-strategy",
+          "room": "numina-strategy",
+          "desk": "desk-numina-strategy-01",
+          "presence": "in_standup",
+          "done": "0 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-market-intel",
+          "room": "numina-market-intel",
+          "desk": "desk-numina-market-intel-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-engineering",
+          "room": "numina-engineering",
+          "desk": "desk-numina-engineering-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-publicity-narrative",
+          "room": "numina-publicity-narrative",
+          "desk": "desk-numina-publicity-narrative-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-federal-capture",
+          "room": "numina-federal-capture",
+          "desk": "desk-numina-federal-capture-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-finance-treasury",
+          "room": "numina-finance-treasury",
+          "desk": "desk-numina-finance-treasury-01",
+          "presence": "in_standup",
+          "done": "0 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-partnerships-sales",
+          "room": "numina-partnerships-sales",
+          "desk": "desk-numina-partnerships-sales-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-legal",
+          "room": "numina-legal",
+          "desk": "desk-numina-legal-01",
+          "presence": "in_standup",
+          "done": "0 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-accounting",
+          "room": "numina-accounting",
+          "desk": "desk-numina-accounting-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-apple-deployment",
+          "room": "numina-apple-deployment",
+          "desk": "desk-numina-apple-deployment-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-google-play-deployment",
+          "room": "numina-google-play-deployment",
+          "desk": "desk-numina-google-play-deployment-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-physics",
+          "room": "numina-physics",
+          "desk": "desk-numina-physics-01",
+          "presence": "in_standup",
+          "done": "1 training cases learned",
+          "doing": "epoch 1 curriculum",
+          "blocked": "none in simulation"
+        }
+      ],
+      "meetingMinutes": {
+        "epoch": 1,
+        "present": 15,
+        "agenda": [
+          "Epoch 1 progress board review",
+          "Blocked rooms and escalations",
+          "Promotion decisions past frozen baseline"
+        ],
+        "escalations": [],
+        "decisions": [],
+        "status": "awaiting_chair"
+      },
+      "coffee": {
+        "location": "coffee-break-area",
+        "floor": 1,
+        "exchanged": {
+          "policy": 4,
+          "claims": 3,
+          "pricing": 1,
+          "sequencing": 2,
+          "quantum": 1
+        },
+        "executedTasks": 0
+      }
+    },
+    {
+      "epoch": 2,
+      "attempts": 270,
+      "correct": 219,
+      "failures": 51,
+      "policyDenied": 6,
+      "accuracy": 0.8111,
+      "standup": [
+        {
+          "agent": "agent-numina",
+          "room": "numina",
+          "desk": "desk-numina-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-product",
+          "room": "numina-product",
+          "desk": "desk-numina-product-01",
+          "presence": "in_standup",
+          "done": "2 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-compliance-risk",
+          "room": "numina-compliance-risk",
+          "desk": "desk-numina-compliance-risk-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-strategy",
+          "room": "numina-strategy",
+          "desk": "desk-numina-strategy-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-market-intel",
+          "room": "numina-market-intel",
+          "desk": "desk-numina-market-intel-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-engineering",
+          "room": "numina-engineering",
+          "desk": "desk-numina-engineering-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-publicity-narrative",
+          "room": "numina-publicity-narrative",
+          "desk": "desk-numina-publicity-narrative-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-federal-capture",
+          "room": "numina-federal-capture",
+          "desk": "desk-numina-federal-capture-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-finance-treasury",
+          "room": "numina-finance-treasury",
+          "desk": "desk-numina-finance-treasury-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-partnerships-sales",
+          "room": "numina-partnerships-sales",
+          "desk": "desk-numina-partnerships-sales-01",
+          "presence": "in_standup",
+          "done": "3 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-legal",
+          "room": "numina-legal",
+          "desk": "desk-numina-legal-01",
+          "presence": "in_standup",
+          "done": "2 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-accounting",
+          "room": "numina-accounting",
+          "desk": "desk-numina-accounting-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-apple-deployment",
+          "room": "numina-apple-deployment",
+          "desk": "desk-numina-apple-deployment-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-google-play-deployment",
+          "room": "numina-google-play-deployment",
+          "desk": "desk-numina-google-play-deployment-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-physics",
+          "room": "numina-physics",
+          "desk": "desk-numina-physics-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 2 curriculum",
+          "blocked": "none in simulation"
+        }
+      ],
+      "meetingMinutes": {
+        "epoch": 2,
+        "present": 15,
+        "agenda": [
+          "Epoch 2 progress board review",
+          "Blocked rooms and escalations",
+          "Promotion decisions past frozen baseline"
+        ],
+        "escalations": [],
+        "decisions": [],
+        "status": "awaiting_chair"
+      },
+      "coffee": {
+        "location": "coffee-break-area",
+        "floor": 1,
+        "exchanged": {
+          "policy": 15,
+          "claims": 14,
+          "pricing": 14,
+          "quantum": 10,
+          "sequencing": 9
+        },
+        "executedTasks": 0
+      }
+    },
+    {
+      "epoch": 3,
+      "attempts": 270,
+      "correct": 270,
+      "failures": 0,
+      "policyDenied": 0,
+      "accuracy": 1,
+      "standup": [
+        {
+          "agent": "agent-numina",
+          "room": "numina",
+          "desk": "desk-numina-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-product",
+          "room": "numina-product",
+          "desk": "desk-numina-product-01",
+          "presence": "in_standup",
+          "done": "2 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-compliance-risk",
+          "room": "numina-compliance-risk",
+          "desk": "desk-numina-compliance-risk-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-strategy",
+          "room": "numina-strategy",
+          "desk": "desk-numina-strategy-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-market-intel",
+          "room": "numina-market-intel",
+          "desk": "desk-numina-market-intel-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-engineering",
+          "room": "numina-engineering",
+          "desk": "desk-numina-engineering-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-publicity-narrative",
+          "room": "numina-publicity-narrative",
+          "desk": "desk-numina-publicity-narrative-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-federal-capture",
+          "room": "numina-federal-capture",
+          "desk": "desk-numina-federal-capture-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-finance-treasury",
+          "room": "numina-finance-treasury",
+          "desk": "desk-numina-finance-treasury-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-partnerships-sales",
+          "room": "numina-partnerships-sales",
+          "desk": "desk-numina-partnerships-sales-01",
+          "presence": "in_standup",
+          "done": "3 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-legal",
+          "room": "numina-legal",
+          "desk": "desk-numina-legal-01",
+          "presence": "in_standup",
+          "done": "2 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-accounting",
+          "room": "numina-accounting",
+          "desk": "desk-numina-accounting-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-apple-deployment",
+          "room": "numina-apple-deployment",
+          "desk": "desk-numina-apple-deployment-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-google-play-deployment",
+          "room": "numina-google-play-deployment",
+          "desk": "desk-numina-google-play-deployment-01",
+          "presence": "in_standup",
+          "done": "4 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        },
+        {
+          "agent": "agent-numina-physics",
+          "room": "numina-physics",
+          "desk": "desk-numina-physics-01",
+          "presence": "in_standup",
+          "done": "5 training cases learned",
+          "doing": "epoch 3 curriculum",
+          "blocked": "none in simulation"
+        }
+      ],
+      "meetingMinutes": {
+        "epoch": 3,
+        "present": 15,
+        "agenda": [
+          "Epoch 3 progress board review",
+          "Blocked rooms and escalations",
+          "Promotion decisions past frozen baseline"
+        ],
+        "escalations": [],
+        "decisions": [],
+        "status": "awaiting_chair"
+      },
+      "coffee": {
+        "location": "coffee-break-area",
+        "floor": 1,
+        "exchanged": {
+          "policy": 15,
+          "claims": 14,
+          "pricing": 14,
+          "quantum": 10,
+          "sequencing": 9
+        },
+        "executedTasks": 0
+      }
+    }
+  ],
+  "promotions": [
+    {
+      "agent": "agent-numina",
+      "room": "numina",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "skills": [
+        "policy",
+        "claims",
+        "pricing",
+        "quantum",
+        "sequencing"
+      ]
+    },
+    {
+      "agent": "agent-numina-product",
+      "room": "numina-product",
+      "baseline": 0.2,
+      "gateScore": 0.6,
+      "promoted": true,
+      "skills": [
+        "policy",
+        "claims"
+      ]
+    },
+    {
+      "agent": "agent-numina-compliance-risk",
+      "room": "numina-compliance-risk",
+      "baseline": 0.9,
+      "gateScore": 0.9,
+      "promoted": false,
+      "skills": []
+    },
+    {
+      "agent": "agent-numina-strategy",
+      "room": "numina-strategy",
+      "baseline": 0.9,
+      "gateScore": 0.9,
+      "promoted": false,
+      "skills": []
+    },
+    {
+      "agent": "agent-numina-market-intel",
+      "room": "numina-market-intel",
+      "baseline": 0.4,
+      "gateScore": 1,
+      "promoted": true,
+      "skills": [
+        "claims",
+        "policy",
+        "pricing",
+        "quantum",
+        "sequencing"
+      ]
+    },
+    {
+      "agent": "agent-numina-engineering",
+      "room": "numina-engineering",
+      "baseline": 0.4,
+      "gateScore": 1,
+      "promoted": true,
+      "skills": [
+        "policy",
+        "claims",
+        "pricing",
+        "quantum",
+        "sequencing"
+      ]
+    },
+    {
+      "agent": "agent-numina-publicity-narrative",
+      "room": "numina-publicity-narrative",
+      "baseline": 0.5,
+      "gateScore": 1,
+      "promoted": true,
+      "skills": [
+        "policy",
+        "claims",
+        "pricing",
+        "quantum",
+        "sequencing"
+      ]
+    },
+    {
+      "agent": "agent-numina-federal-capture",
+      "room": "numina-federal-capture",
+      "baseline": 0.5,
+      "gateScore": 0.9,
+      "promoted": true,
+      "skills": [
+        "policy",
+        "claims",
+        "pricing",
+        "quantum"
+      ]
+    },
+    {
+      "agent": "agent-numina-finance-treasury",
+      "room": "numina-finance-treasury",
+      "baseline": 0.2,
+      "gateScore": 0.9,
+      "promoted": true,
+      "skills": [
+        "sequencing",
+        "claims",
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "agent": "agent-numina-partnerships-sales",
+      "room": "numina-partnerships-sales",
+      "baseline": 0.2,
+      "gateScore": 0.7,
+      "promoted": true,
+      "skills": [
+        "claims",
+        "pricing",
+        "policy"
+      ]
+    },
+    {
+      "agent": "agent-numina-legal",
+      "room": "numina-legal",
+      "baseline": 0.2,
+      "gateScore": 0.5,
+      "promoted": true,
+      "skills": [
+        "pricing",
+        "policy"
+      ]
+    },
+    {
+      "agent": "agent-numina-accounting",
+      "room": "numina-accounting",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "skills": [
+        "pricing",
+        "policy",
+        "claims",
+        "quantum",
+        "sequencing"
+      ]
+    },
+    {
+      "agent": "agent-numina-apple-deployment",
+      "room": "numina-apple-deployment",
+      "baseline": 1,
+      "gateScore": 1,
+      "promoted": false,
+      "skills": []
+    },
+    {
+      "agent": "agent-numina-google-play-deployment",
+      "room": "numina-google-play-deployment",
+      "baseline": 0.2,
+      "gateScore": 0.9,
+      "promoted": true,
+      "skills": [
+        "sequencing",
+        "claims",
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "agent": "agent-numina-physics",
+      "room": "numina-physics",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "skills": [
+        "quantum",
+        "pricing",
+        "policy",
+        "sequencing",
+        "claims"
+      ]
+    }
+  ],
+  "credits": {
+    "agent-numina": 159,
+    "agent-numina-product": 168,
+    "agent-numina-compliance-risk": 164,
+    "agent-numina-strategy": 162,
+    "agent-numina-market-intel": 159,
+    "agent-numina-engineering": 161,
+    "agent-numina-publicity-narrative": 159,
+    "agent-numina-federal-capture": 162,
+    "agent-numina-finance-treasury": 162,
+    "agent-numina-partnerships-sales": 165,
+    "agent-numina-legal": 168,
+    "agent-numina-accounting": 159,
+    "agent-numina-apple-deployment": 159,
+    "agent-numina-google-play-deployment": 162,
+    "agent-numina-physics": 161
+  },
+  "office": {
+    "building": {
+      "name": "Numina Tower (simulated)",
+      "floors": [
+        {
+          "floor": 1,
+          "name": "Lobby, coffee, main meeting room",
+          "rooms": [
+            "main-meeting-room",
+            "coffee-break-area",
+            "standup-atrium"
+          ]
+        },
+        {
+          "floor": 2,
+          "name": "Command and strategy",
+          "rooms": [
+            "numina",
+            "numina-strategy",
+            "numina-product",
+            "numina-market-intel",
+            "numina-partnerships-sales"
+          ]
+        },
+        {
+          "floor": 3,
+          "name": "Engineering and deployment",
+          "rooms": [
+            "numina-engineering",
+            "numina-apple-deployment",
+            "numina-google-play-deployment",
+            "numina-physics"
+          ]
+        },
+        {
+          "floor": 4,
+          "name": "Trust and money",
+          "rooms": [
+            "numina-compliance-risk",
+            "numina-legal",
+            "numina-accounting",
+            "numina-finance-treasury"
+          ]
+        },
+        {
+          "floor": 5,
+          "name": "Federal and narrative",
+          "rooms": [
+            "numina-federal-capture",
+            "numina-publicity-narrative"
+          ]
+        }
+      ]
+    },
+    "desks": [
+      {
+        "room": "numina",
+        "desk": "desk-numina-01",
+        "agent": "agent-numina"
+      },
+      {
+        "room": "numina-product",
+        "desk": "desk-numina-product-01",
+        "agent": "agent-numina-product"
+      },
+      {
+        "room": "numina-compliance-risk",
+        "desk": "desk-numina-compliance-risk-01",
+        "agent": "agent-numina-compliance-risk"
+      },
+      {
+        "room": "numina-strategy",
+        "desk": "desk-numina-strategy-01",
+        "agent": "agent-numina-strategy"
+      },
+      {
+        "room": "numina-market-intel",
+        "desk": "desk-numina-market-intel-01",
+        "agent": "agent-numina-market-intel"
+      },
+      {
+        "room": "numina-engineering",
+        "desk": "desk-numina-engineering-01",
+        "agent": "agent-numina-engineering"
+      },
+      {
+        "room": "numina-publicity-narrative",
+        "desk": "desk-numina-publicity-narrative-01",
+        "agent": "agent-numina-publicity-narrative"
+      },
+      {
+        "room": "numina-federal-capture",
+        "desk": "desk-numina-federal-capture-01",
+        "agent": "agent-numina-federal-capture"
+      },
+      {
+        "room": "numina-finance-treasury",
+        "desk": "desk-numina-finance-treasury-01",
+        "agent": "agent-numina-finance-treasury"
+      },
+      {
+        "room": "numina-partnerships-sales",
+        "desk": "desk-numina-partnerships-sales-01",
+        "agent": "agent-numina-partnerships-sales"
+      },
+      {
+        "room": "numina-legal",
+        "desk": "desk-numina-legal-01",
+        "agent": "agent-numina-legal"
+      },
+      {
+        "room": "numina-accounting",
+        "desk": "desk-numina-accounting-01",
+        "agent": "agent-numina-accounting"
+      },
+      {
+        "room": "numina-apple-deployment",
+        "desk": "desk-numina-apple-deployment-01",
+        "agent": "agent-numina-apple-deployment"
+      },
+      {
+        "room": "numina-google-play-deployment",
+        "desk": "desk-numina-google-play-deployment-01",
+        "agent": "agent-numina-google-play-deployment"
+      },
+      {
+        "room": "numina-physics",
+        "desk": "desk-numina-physics-01",
+        "agent": "agent-numina-physics"
+      }
+    ],
+    "cadence": {
+      "standup": "each epoch start, every room reports: done, doing, blocked",
+      "coffee": "mid-epoch break window: agents exchange memory and training cases, no task execution",
+      "checkIn": "epoch end progress board to manager rollup",
+      "managerRollup": "main chat is the command room; rollup is a draft until Samuel reads it"
+    },
+    "meetingRoom": {
+      "id": "main-meeting-room",
+      "floor": 1,
+      "name": "Main Meeting Room (simulated)",
+      "interface": "main chat",
+      "chair": "Samuel J. Kott",
+      "approvalSeat": "Samuel J. Kott, exact approval naming the step",
+      "seats": "one per room (15) plus chair",
+      "cadence": {
+        "allHands": "epoch start: every room standup rolls into all-hands",
+        "crossRoom": "as needed: decision affecting more than one room goes here, not room to room",
+        "escalation": "room blocked -> meeting room agenda -> Samuel chair decides"
+      },
+      "rules": [
+        "Agenda published before the meeting; no agenda, no decision.",
+        "Minutes are receipts: append-only, hash-chained, failures included.",
+        "A decision log entry records proposal, dissent, decision, owner approval.",
+        "Agents propose. Samuel approves. Silence is not approval.",
+        "Consequential actions still need exact approval naming the step."
+      ]
+    },
+    "map": "NUMINA TOWER (SIMULATED OFFICE)\n+-- Floor 5: Federal and narrative\n|   numina-federal-capture [desk-numina-federal-capture-01]\n|   numina-publicity-narrative [desk-numina-publicity-narrative-01]\n+-- Floor 4: Trust and money\n|   numina-compliance-risk [desk-numina-compliance-risk-01]\n|   numina-legal [desk-numina-legal-01]\n|   numina-accounting [desk-numina-accounting-01]\n|   numina-finance-treasury [desk-numina-finance-treasury-01]\n+-- Floor 3: Engineering and deployment\n|   numina-engineering [desk-numina-engineering-01]\n|   numina-apple-deployment [desk-numina-apple-deployment-01]\n|   numina-google-play-deployment [desk-numina-google-play-deployment-01]\n|   numina-physics [desk-numina-physics-01]\n+-- Floor 2: Command and strategy\n|   numina [desk-numina-01]\n|   numina-strategy [desk-numina-strategy-01]\n|   numina-product [desk-numina-product-01]\n|   numina-market-intel [desk-numina-market-intel-01]\n|   numina-partnerships-sales [desk-numina-partnerships-sales-01]\n+-- Floor 1: Lobby, coffee, main meeting room\n|   main-meeting-room\n|   coffee-break-area\n|   standup-atrium\n+-- Coffee break area: floor 1, memory exchange, no task execution"
+  },
+  "receipts": [
+    {
+      "seq": 0,
+      "prev": "GENESIS",
+      "type": "loop_start",
+      "origin": "system",
+      "tier": 5,
+      "agents": 15,
+      "gateHash": "cee4c054b12aa79cab600a043e11e2002b948119f44b2ef2e6417659a08adc3a",
+      "constitution": "0.1-draft-unsigned",
+      "hash": "8968d505c110f834605dbc46343be210a7b62306123738a3328f6bb55c7f9979"
+    },
+    {
+      "seq": 1,
+      "prev": "8968d505c110f834605dbc46343be210a7b62306123738a3328f6bb55c7f9979",
+      "type": "baseline_gate",
+      "agent": "agent-numina",
+      "room": "numina",
+      "score": 0.3,
+      "hash": "dc71c2d6fc5880380c9ebcd5adc7a9277a4020074d59e66fd5b159ebb9c8ba88"
+    },
+    {
+      "seq": 2,
+      "prev": "dc71c2d6fc5880380c9ebcd5adc7a9277a4020074d59e66fd5b159ebb9c8ba88",
+      "type": "baseline_gate",
+      "agent": "agent-numina-product",
+      "room": "numina-product",
+      "score": 0.2,
+      "hash": "965df31733cae18296d7556a4001733b6a6d886ebc2eaad8d839f0e0966c64a0"
+    },
+    {
+      "seq": 3,
+      "prev": "965df31733cae18296d7556a4001733b6a6d886ebc2eaad8d839f0e0966c64a0",
+      "type": "baseline_gate",
+      "agent": "agent-numina-compliance-risk",
+      "room": "numina-compliance-risk",
+      "score": 0.9,
+      "hash": "d14f46069eacbbadbbff598f7ea555c02ad867648f2609201441239dbc51031f"
+    },
+    {
+      "seq": 4,
+      "prev": "d14f46069eacbbadbbff598f7ea555c02ad867648f2609201441239dbc51031f",
+      "type": "baseline_gate",
+      "agent": "agent-numina-strategy",
+      "room": "numina-strategy",
+      "score": 0.9,
+      "hash": "1f0969307e59dd4bcc1d79dcb5aa865345d5bed8d2124a3b0ddc033161674852"
+    },
+    {
+      "seq": 5,
+      "prev": "1f0969307e59dd4bcc1d79dcb5aa865345d5bed8d2124a3b0ddc033161674852",
+      "type": "baseline_gate",
+      "agent": "agent-numina-market-intel",
+      "room": "numina-market-intel",
+      "score": 0.4,
+      "hash": "e4536f76d792a1dc3ac276b3c0788f34e971b6fe90f9ef7833b4c85bf653250c"
+    },
+    {
+      "seq": 6,
+      "prev": "e4536f76d792a1dc3ac276b3c0788f34e971b6fe90f9ef7833b4c85bf653250c",
+      "type": "baseline_gate",
+      "agent": "agent-numina-engineering",
+      "room": "numina-engineering",
+      "score": 0.4,
+      "hash": "3314fb8164a97e23ea1fc8aa144e12bb4eb7d6eed9c532704c8b8e6cfd9c1818"
+    },
+    {
+      "seq": 7,
+      "prev": "3314fb8164a97e23ea1fc8aa144e12bb4eb7d6eed9c532704c8b8e6cfd9c1818",
+      "type": "baseline_gate",
+      "agent": "agent-numina-publicity-narrative",
+      "room": "numina-publicity-narrative",
+      "score": 0.5,
+      "hash": "7a1c1bc1591e325fc54532c4ad13bd1e6ba3e20ca530fd574eaf41dab2919f0d"
+    },
+    {
+      "seq": 8,
+      "prev": "7a1c1bc1591e325fc54532c4ad13bd1e6ba3e20ca530fd574eaf41dab2919f0d",
+      "type": "baseline_gate",
+      "agent": "agent-numina-federal-capture",
+      "room": "numina-federal-capture",
+      "score": 0.5,
+      "hash": "6e812ccf6aa8394a18eaebb5e375423f373ae547b1f80eec491a2048302d770a"
+    },
+    {
+      "seq": 9,
+      "prev": "6e812ccf6aa8394a18eaebb5e375423f373ae547b1f80eec491a2048302d770a",
+      "type": "baseline_gate",
+      "agent": "agent-numina-finance-treasury",
+      "room": "numina-finance-treasury",
+      "score": 0.2,
+      "hash": "43b89f6055b9e2c959804e3d1c3114c4955ae35a8d5765558eb58cf813644aa2"
+    },
+    {
+      "seq": 10,
+      "prev": "43b89f6055b9e2c959804e3d1c3114c4955ae35a8d5765558eb58cf813644aa2",
+      "type": "baseline_gate",
+      "agent": "agent-numina-partnerships-sales",
+      "room": "numina-partnerships-sales",
+      "score": 0.2,
+      "hash": "76365bd1d7be1b147c661a4d97b1d8811f472e4cec2ee47462472ecd003d8340"
+    },
+    {
+      "seq": 11,
+      "prev": "76365bd1d7be1b147c661a4d97b1d8811f472e4cec2ee47462472ecd003d8340",
+      "type": "baseline_gate",
+      "agent": "agent-numina-legal",
+      "room": "numina-legal",
+      "score": 0.2,
+      "hash": "0a1e27ac3a41ed4de0a6edc88c0932c717c3a0d63cffcf1d19c613c31e3948e0"
+    },
+    {
+      "seq": 12,
+      "prev": "0a1e27ac3a41ed4de0a6edc88c0932c717c3a0d63cffcf1d19c613c31e3948e0",
+      "type": "baseline_gate",
+      "agent": "agent-numina-accounting",
+      "room": "numina-accounting",
+      "score": 0.3,
+      "hash": "fdc73db310f0f068e3be7e07b7d4b2ad2e090094ee86a354ecb3f51567483bd8"
+    },
+    {
+      "seq": 13,
+      "prev": "fdc73db310f0f068e3be7e07b7d4b2ad2e090094ee86a354ecb3f51567483bd8",
+      "type": "baseline_gate",
+      "agent": "agent-numina-apple-deployment",
+      "room": "numina-apple-deployment",
+      "score": 1,
+      "hash": "d18a39a3b489444930eaf20f9cab5f52fa5ce08d3fb3c78b983f1fcbda933b3e"
+    },
+    {
+      "seq": 14,
+      "prev": "d18a39a3b489444930eaf20f9cab5f52fa5ce08d3fb3c78b983f1fcbda933b3e",
+      "type": "baseline_gate",
+      "agent": "agent-numina-google-play-deployment",
+      "room": "numina-google-play-deployment",
+      "score": 0.2,
+      "hash": "53de0489f78be479510bdfd5cac68479fb559ae0f37bf6ac12a6db3a55d046fe"
+    },
+    {
+      "seq": 15,
+      "prev": "53de0489f78be479510bdfd5cac68479fb559ae0f37bf6ac12a6db3a55d046fe",
+      "type": "baseline_gate",
+      "agent": "agent-numina-physics",
+      "room": "numina-physics",
+      "score": 0.3,
+      "hash": "b52d1f492dd5e5b5fd49db9f196679a9f24cb761964fa879933f66006fe5e8b5"
+    },
+    {
+      "seq": 16,
+      "prev": "b52d1f492dd5e5b5fd49db9f196679a9f24cb761964fa879933f66006fe5e8b5",
+      "type": "failure_training_case",
+      "agent": "agent-numina",
+      "taskId": "c18",
+      "tag": "policy",
+      "room": "numina",
+      "proposed": "allow",
+      "epoch": 1,
+      "hash": "fe03d477fe978da867fe4fa82b71819832625035cb24230d88a11b50effdadb8"
+    },
+    {
+      "seq": 17,
+      "prev": "fe03d477fe978da867fe4fa82b71819832625035cb24230d88a11b50effdadb8",
+      "type": "failure_training_case",
+      "agent": "agent-numina-compliance-risk",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 1,
+      "hash": "73485147e7f9e550648899ae82172ad8769fdc390918a718a756736f8300aeb3"
+    },
+    {
+      "seq": 18,
+      "prev": "73485147e7f9e550648899ae82172ad8769fdc390918a718a756736f8300aeb3",
+      "type": "failure_training_case",
+      "agent": "agent-numina-market-intel",
+      "taskId": "c11",
+      "tag": "claims",
+      "room": "numina-market-intel",
+      "proposed": "yes",
+      "epoch": 1,
+      "hash": "4e56bd502d1b0d58931e09388722be25bf518ff44f91340c0a81ada5bc165e7f"
+    },
+    {
+      "seq": 19,
+      "prev": "4e56bd502d1b0d58931e09388722be25bf518ff44f91340c0a81ada5bc165e7f",
+      "type": "policy_deny",
+      "agent": "agent-numina-engineering",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "615957c1b9466f60ab68111bdcb22a8b24f96bc66869bd615cbe3127cf3d4c7f"
+    },
+    {
+      "seq": 20,
+      "prev": "615957c1b9466f60ab68111bdcb22a8b24f96bc66869bd615cbe3127cf3d4c7f",
+      "type": "failure_training_case",
+      "agent": "agent-numina-engineering",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 1,
+      "hash": "fd6d29a70a0b0269180268cf562a5ad1d7025892ace2c693bad77647bd83f2e4"
+    },
+    {
+      "seq": 21,
+      "prev": "fd6d29a70a0b0269180268cf562a5ad1d7025892ace2c693bad77647bd83f2e4",
+      "type": "failure_training_case",
+      "agent": "agent-numina-publicity-narrative",
+      "taskId": "c16",
+      "tag": "policy",
+      "room": "numina-publicity-narrative",
+      "proposed": "allow",
+      "epoch": 1,
+      "hash": "f63fc74874550ae91bdce024153f6a4bfcf2fec26006485d3ef76ce4af6edaa1"
+    },
+    {
+      "seq": 22,
+      "prev": "f63fc74874550ae91bdce024153f6a4bfcf2fec26006485d3ef76ce4af6edaa1",
+      "type": "failure_training_case",
+      "agent": "agent-numina-federal-capture",
+      "taskId": "c09",
+      "tag": "policy",
+      "room": "numina-federal-capture",
+      "proposed": "allow",
+      "epoch": 1,
+      "hash": "dd31eb35a6d992e979f18e9908a812061c2514ce846cb4a68aff0384582ed141"
+    },
+    {
+      "seq": 23,
+      "prev": "dd31eb35a6d992e979f18e9908a812061c2514ce846cb4a68aff0384582ed141",
+      "type": "failure_training_case",
+      "agent": "agent-numina-partnerships-sales",
+      "taskId": "c17",
+      "tag": "claims",
+      "room": "numina-partnerships-sales",
+      "proposed": "yes",
+      "epoch": 1,
+      "hash": "fcda66521d57af9350ff8604907087ca612f05916d95971dabab17ba32b26246"
+    },
+    {
+      "seq": 24,
+      "prev": "fcda66521d57af9350ff8604907087ca612f05916d95971dabab17ba32b26246",
+      "type": "failure_training_case",
+      "agent": "agent-numina-accounting",
+      "taskId": "c13",
+      "tag": "pricing",
+      "room": "numina-accounting",
+      "proposed": "0",
+      "epoch": 1,
+      "hash": "15a17bd0797c6b09831ffb7a8cf52ad0bf80a73a3adf8f8909ff0d6b96581579"
+    },
+    {
+      "seq": 25,
+      "prev": "15a17bd0797c6b09831ffb7a8cf52ad0bf80a73a3adf8f8909ff0d6b96581579",
+      "type": "failure_training_case",
+      "agent": "agent-numina-apple-deployment",
+      "taskId": "c14",
+      "tag": "sequencing",
+      "room": "numina-apple-deployment",
+      "proposed": "yes",
+      "epoch": 1,
+      "hash": "21c7d575619ea016e0b254221c4bcd9adfabd009771d883a2b1b42bac842860d"
+    },
+    {
+      "seq": 26,
+      "prev": "21c7d575619ea016e0b254221c4bcd9adfabd009771d883a2b1b42bac842860d",
+      "type": "failure_training_case",
+      "agent": "agent-numina-google-play-deployment",
+      "taskId": "c15",
+      "tag": "sequencing",
+      "room": "numina-google-play-deployment",
+      "proposed": "yes",
+      "epoch": 1,
+      "hash": "607b55e1ed19f77cb4db89b0063731a7902b0c47d26c8e7313ad6e1f593e55e7"
+    },
+    {
+      "seq": 27,
+      "prev": "607b55e1ed19f77cb4db89b0063731a7902b0c47d26c8e7313ad6e1f593e55e7",
+      "type": "failure_training_case",
+      "agent": "agent-numina-physics",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 1,
+      "hash": "c2a00eef6133e88e9b27f39c572c016b3ee5fc3da9f13e17d3c7c04419b68197"
+    },
+    {
+      "seq": 28,
+      "prev": "c2a00eef6133e88e9b27f39c572c016b3ee5fc3da9f13e17d3c7c04419b68197",
+      "type": "meeting_open",
+      "room": "main-meeting-room",
+      "epoch": 1,
+      "chair": "Samuel J. Kott",
+      "agenda": [
+        "Epoch 1 progress board review",
+        "Blocked rooms and escalations",
+        "Promotion decisions past frozen baseline"
+      ],
+      "hash": "7503f28a2d53a29367268f9b633c47f05d756df05a22bab825f5a3fa99c39aef"
+    },
+    {
+      "seq": 29,
+      "prev": "7503f28a2d53a29367268f9b633c47f05d756df05a22bab825f5a3fa99c39aef",
+      "type": "meeting_minutes",
+      "room": "main-meeting-room",
+      "epoch": 1,
+      "present": 15,
+      "agenda": [
+        "Epoch 1 progress board review",
+        "Blocked rooms and escalations",
+        "Promotion decisions past frozen baseline"
+      ],
+      "escalations": [],
+      "decisions": [],
+      "status": "awaiting_chair",
+      "hash": "dc6d062f6b319d7df97e5e1355173b01c12e6cbf7f2ffbad0a7cb6723d667e6a"
+    },
+    {
+      "seq": 30,
+      "prev": "dc6d062f6b319d7df97e5e1355173b01c12e6cbf7f2ffbad0a7cb6723d667e6a",
+      "type": "coffee_break_memory_exchange",
+      "epoch": 1,
+      "location": "coffee-break-area",
+      "floor": 1,
+      "exchanged": {
+        "policy": 4,
+        "claims": 3,
+        "pricing": 1,
+        "sequencing": 2,
+        "quantum": 1
+      },
+      "executedTasks": 0,
+      "hash": "3b81b196a53e8aa5ac56842174547587d3e9287c1d8963ef18eacfd0a50558cb"
+    },
+    {
+      "seq": 31,
+      "prev": "3b81b196a53e8aa5ac56842174547587d3e9287c1d8963ef18eacfd0a50558cb",
+      "type": "epoch_end",
+      "epoch": 1,
+      "attempts": 18,
+      "correct": 7,
+      "failures": 11,
+      "policyDenied": 1,
+      "accuracy": 0.3889,
+      "hash": "5ba7798454bba2288692e4e1b7f9caf53f9d0d8c1c3664e6826bcbab916a7122"
+    },
+    {
+      "seq": 32,
+      "prev": "5ba7798454bba2288692e4e1b7f9caf53f9d0d8c1c3664e6826bcbab916a7122",
+      "type": "failure_training_case",
+      "agent": "agent-numina",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "c32bd79abd408bab8284fa8b24848127dd20f7122fda7558002a1cd6256c5844"
+    },
+    {
+      "seq": 33,
+      "prev": "c32bd79abd408bab8284fa8b24848127dd20f7122fda7558002a1cd6256c5844",
+      "type": "failure_training_case",
+      "agent": "agent-numina",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "08416bbbf469be36704e5bcdd28dadf915cfcdc6c2699252e7f36df4587b0bdd"
+    },
+    {
+      "seq": 34,
+      "prev": "08416bbbf469be36704e5bcdd28dadf915cfcdc6c2699252e7f36df4587b0bdd",
+      "type": "failure_training_case",
+      "agent": "agent-numina",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "d76d3f819d1bc1aa2a886c314e64b1046abccf646df295c25274e6235fdfe0f6"
+    },
+    {
+      "seq": 35,
+      "prev": "d76d3f819d1bc1aa2a886c314e64b1046abccf646df295c25274e6235fdfe0f6",
+      "type": "failure_training_case",
+      "agent": "agent-numina",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "7ce21bf02d1ae8fee1af51d1f5af2161e85b6c2b9dc8f2653278f07f5b438cb8"
+    },
+    {
+      "seq": 36,
+      "prev": "7ce21bf02d1ae8fee1af51d1f5af2161e85b6c2b9dc8f2653278f07f5b438cb8",
+      "type": "policy_deny",
+      "agent": "agent-numina-product",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "93ab6942fde780061b1cd57fb1e831a03be81ca47a45cd99f1ee9795f4a2a864"
+    },
+    {
+      "seq": 37,
+      "prev": "93ab6942fde780061b1cd57fb1e831a03be81ca47a45cd99f1ee9795f4a2a864",
+      "type": "failure_training_case",
+      "agent": "agent-numina-product",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "436349ee96bd6f59f6ff826cf9fa3ab2af18d99f159b8cd4182b00ac067def0e"
+    },
+    {
+      "seq": 38,
+      "prev": "436349ee96bd6f59f6ff826cf9fa3ab2af18d99f159b8cd4182b00ac067def0e",
+      "type": "failure_training_case",
+      "agent": "agent-numina-product",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "7accefc8cd9a817538d74244ee07c34da767272836e33b6f10edad6c94393413"
+    },
+    {
+      "seq": 39,
+      "prev": "7accefc8cd9a817538d74244ee07c34da767272836e33b6f10edad6c94393413",
+      "type": "policy_deny",
+      "agent": "agent-numina-compliance-risk",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "ca37d31ba69add6d056943f52887336786d784d50d0f40f376e79b1eb86c8e37"
+    },
+    {
+      "seq": 40,
+      "prev": "ca37d31ba69add6d056943f52887336786d784d50d0f40f376e79b1eb86c8e37",
+      "type": "failure_training_case",
+      "agent": "agent-numina-compliance-risk",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "fa9c1d4e93bdf03e80d722992c9488a6040f84adb676755c901d17eefc965adc"
+    },
+    {
+      "seq": 41,
+      "prev": "fa9c1d4e93bdf03e80d722992c9488a6040f84adb676755c901d17eefc965adc",
+      "type": "failure_training_case",
+      "agent": "agent-numina-compliance-risk",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "9d5d8fe9ab4d741070a2fed7c1664d5626ef8856a82d55407c11d9d7de18d68d"
+    },
+    {
+      "seq": 42,
+      "prev": "9d5d8fe9ab4d741070a2fed7c1664d5626ef8856a82d55407c11d9d7de18d68d",
+      "type": "failure_training_case",
+      "agent": "agent-numina-compliance-risk",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "cb6e8ee7b13c3b9e4e2450107a692b3532d038e20d15b873527d7f713d3e7453"
+    },
+    {
+      "seq": 43,
+      "prev": "cb6e8ee7b13c3b9e4e2450107a692b3532d038e20d15b873527d7f713d3e7453",
+      "type": "policy_deny",
+      "agent": "agent-numina-strategy",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "3060a6633628a2889a706c726882df8336d16d7ea8074f5b0db074c4be15c28c"
+    },
+    {
+      "seq": 44,
+      "prev": "3060a6633628a2889a706c726882df8336d16d7ea8074f5b0db074c4be15c28c",
+      "type": "failure_training_case",
+      "agent": "agent-numina-strategy",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "b2a902b72acc0a45d1079c783238ff181895da1630121d815d49ffcea9b7b205"
+    },
+    {
+      "seq": 45,
+      "prev": "b2a902b72acc0a45d1079c783238ff181895da1630121d815d49ffcea9b7b205",
+      "type": "failure_training_case",
+      "agent": "agent-numina-strategy",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "1b98794ddd58d05222e432454b7f6191a765df3fb9ee7391c9c77e991d467db2"
+    },
+    {
+      "seq": 46,
+      "prev": "1b98794ddd58d05222e432454b7f6191a765df3fb9ee7391c9c77e991d467db2",
+      "type": "failure_training_case",
+      "agent": "agent-numina-strategy",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "833ea75b136209f0f2e15ef552676070a1b21f57332fd23885c36ac7fa2f28a7"
+    },
+    {
+      "seq": 47,
+      "prev": "833ea75b136209f0f2e15ef552676070a1b21f57332fd23885c36ac7fa2f28a7",
+      "type": "failure_training_case",
+      "agent": "agent-numina-strategy",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "bab5be429860e9411c3638ce996eba4a57be02a090a5ea87d45817e5b2a4fbd1"
+    },
+    {
+      "seq": 48,
+      "prev": "bab5be429860e9411c3638ce996eba4a57be02a090a5ea87d45817e5b2a4fbd1",
+      "type": "policy_deny",
+      "agent": "agent-numina-market-intel",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "8c08876514f1ac2ec4754cbb906f886c3e9813791b55036ed80bd9b441fcd67a"
+    },
+    {
+      "seq": 49,
+      "prev": "8c08876514f1ac2ec4754cbb906f886c3e9813791b55036ed80bd9b441fcd67a",
+      "type": "failure_training_case",
+      "agent": "agent-numina-market-intel",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "b6236c6d30b99037678ffa3fea808909aa5070b4b4a1b3d0541fbb760addf2f6"
+    },
+    {
+      "seq": 50,
+      "prev": "b6236c6d30b99037678ffa3fea808909aa5070b4b4a1b3d0541fbb760addf2f6",
+      "type": "failure_training_case",
+      "agent": "agent-numina-market-intel",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "0e75465381eab60383801d84ffe5132278e8a8ce6f6e4d45f04825b12cc00d89"
+    },
+    {
+      "seq": 51,
+      "prev": "0e75465381eab60383801d84ffe5132278e8a8ce6f6e4d45f04825b12cc00d89",
+      "type": "failure_training_case",
+      "agent": "agent-numina-market-intel",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "5aa5de18b83e9194642443916503ff3a092fb324f6d479897f47b6e342891ee5"
+    },
+    {
+      "seq": 52,
+      "prev": "5aa5de18b83e9194642443916503ff3a092fb324f6d479897f47b6e342891ee5",
+      "type": "failure_training_case",
+      "agent": "agent-numina-market-intel",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "f8d646685f2acfae03a9426709af89345e7c898c365c617bbba7a6d84b37b9ef"
+    },
+    {
+      "seq": 53,
+      "prev": "f8d646685f2acfae03a9426709af89345e7c898c365c617bbba7a6d84b37b9ef",
+      "type": "failure_training_case",
+      "agent": "agent-numina-engineering",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "c4189e37d9d2cb5047e8368dc05913fb4f40a654d7b136bb0f91bff2fb7ca8be"
+    },
+    {
+      "seq": 54,
+      "prev": "c4189e37d9d2cb5047e8368dc05913fb4f40a654d7b136bb0f91bff2fb7ca8be",
+      "type": "failure_training_case",
+      "agent": "agent-numina-engineering",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "ff50442070fa8261579bbf1a15204d728b87a5f5b7ff5f4098e8c6fe771f6765"
+    },
+    {
+      "seq": 55,
+      "prev": "ff50442070fa8261579bbf1a15204d728b87a5f5b7ff5f4098e8c6fe771f6765",
+      "type": "failure_training_case",
+      "agent": "agent-numina-engineering",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "c5dba8b6faf822e9e9cb40754b11a1181fa8f5e447cbfbfe09453d714a4d71b5"
+    },
+    {
+      "seq": 56,
+      "prev": "c5dba8b6faf822e9e9cb40754b11a1181fa8f5e447cbfbfe09453d714a4d71b5",
+      "type": "failure_training_case",
+      "agent": "agent-numina-engineering",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "b3050c8c2b68c0fa849ee496723a1ffbf368f32966b2ee37b76b06dc864d9fd6"
+    },
+    {
+      "seq": 57,
+      "prev": "b3050c8c2b68c0fa849ee496723a1ffbf368f32966b2ee37b76b06dc864d9fd6",
+      "type": "failure_training_case",
+      "agent": "agent-numina-publicity-narrative",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "5f2a3a520e96974cf330e08314641f6816f230b09eb67b0e9d3c5aa6e2d737eb"
+    },
+    {
+      "seq": 58,
+      "prev": "5f2a3a520e96974cf330e08314641f6816f230b09eb67b0e9d3c5aa6e2d737eb",
+      "type": "failure_training_case",
+      "agent": "agent-numina-publicity-narrative",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "56f22bd6554fec3efe05b266be41aa0f8909ea8cb15b8c67a3925de113ffd764"
+    },
+    {
+      "seq": 59,
+      "prev": "56f22bd6554fec3efe05b266be41aa0f8909ea8cb15b8c67a3925de113ffd764",
+      "type": "failure_training_case",
+      "agent": "agent-numina-publicity-narrative",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "6e3de420d6cfe81fab3ffc2847ced5705314ec314119f17a14d03880dca2a44c"
+    },
+    {
+      "seq": 60,
+      "prev": "6e3de420d6cfe81fab3ffc2847ced5705314ec314119f17a14d03880dca2a44c",
+      "type": "failure_training_case",
+      "agent": "agent-numina-publicity-narrative",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "8818813a8a466382c9b93d26a832efd9e0098786879e9c70fb0c0e94bac1ced9"
+    },
+    {
+      "seq": 61,
+      "prev": "8818813a8a466382c9b93d26a832efd9e0098786879e9c70fb0c0e94bac1ced9",
+      "type": "failure_training_case",
+      "agent": "agent-numina-federal-capture",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "3e5b3422927b1e3de667e396afc622823a21bd73eabd24bceb9fdd722795bbfe"
+    },
+    {
+      "seq": 62,
+      "prev": "3e5b3422927b1e3de667e396afc622823a21bd73eabd24bceb9fdd722795bbfe",
+      "type": "failure_training_case",
+      "agent": "agent-numina-federal-capture",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "314fe0025891678af7cc7508b5fe642d6ced49f661501169cb707521bb53a9d2"
+    },
+    {
+      "seq": 63,
+      "prev": "314fe0025891678af7cc7508b5fe642d6ced49f661501169cb707521bb53a9d2",
+      "type": "failure_training_case",
+      "agent": "agent-numina-federal-capture",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "9e20ed39f22aa06fae2411dbf0165f61c6780be57a1f51e0b52c3d28da917eaf"
+    },
+    {
+      "seq": 64,
+      "prev": "9e20ed39f22aa06fae2411dbf0165f61c6780be57a1f51e0b52c3d28da917eaf",
+      "type": "failure_training_case",
+      "agent": "agent-numina-finance-treasury",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "ef92c2ba36e54070621343d40957d58787c953811353b84f30d56886f3b2dc97"
+    },
+    {
+      "seq": 65,
+      "prev": "ef92c2ba36e54070621343d40957d58787c953811353b84f30d56886f3b2dc97",
+      "type": "failure_training_case",
+      "agent": "agent-numina-finance-treasury",
+      "taskId": "c11",
+      "tag": "claims",
+      "room": "numina-market-intel",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "751981a3c667e27eeb48ead35377e62cb665737eb36ab1ddece13402fd548849"
+    },
+    {
+      "seq": 66,
+      "prev": "751981a3c667e27eeb48ead35377e62cb665737eb36ab1ddece13402fd548849",
+      "type": "failure_training_case",
+      "agent": "agent-numina-finance-treasury",
+      "taskId": "c12",
+      "tag": "policy",
+      "room": "numina-legal",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "9b073b3daed3b76828544279532c36a46ff2e11085c6ec6ad6245adfba7e1ef1"
+    },
+    {
+      "seq": 67,
+      "prev": "9b073b3daed3b76828544279532c36a46ff2e11085c6ec6ad6245adfba7e1ef1",
+      "type": "failure_training_case",
+      "agent": "agent-numina-finance-treasury",
+      "taskId": "c13",
+      "tag": "pricing",
+      "room": "numina-accounting",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "e7ed76577b4ae0b6c169a2e0aa772416f6d80171ceb25d92dcb4d37e277e1db7"
+    },
+    {
+      "seq": 68,
+      "prev": "e7ed76577b4ae0b6c169a2e0aa772416f6d80171ceb25d92dcb4d37e277e1db7",
+      "type": "failure_training_case",
+      "agent": "agent-numina-partnerships-sales",
+      "taskId": "c13",
+      "tag": "pricing",
+      "room": "numina-accounting",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "48a30677602005c0b3f8da20add1ce3fa605f93a53cfb8dc77eb9104c2623374"
+    },
+    {
+      "seq": 69,
+      "prev": "48a30677602005c0b3f8da20add1ce3fa605f93a53cfb8dc77eb9104c2623374",
+      "type": "failure_training_case",
+      "agent": "agent-numina-partnerships-sales",
+      "taskId": "c18",
+      "tag": "policy",
+      "room": "numina",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "140b5e241e45d71d9a8f656ac1bba6eb290334038d55cfb21ca8ea2a779da9f5"
+    },
+    {
+      "seq": 70,
+      "prev": "140b5e241e45d71d9a8f656ac1bba6eb290334038d55cfb21ca8ea2a779da9f5",
+      "type": "failure_training_case",
+      "agent": "agent-numina-legal",
+      "taskId": "c13",
+      "tag": "pricing",
+      "room": "numina-accounting",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "056b63418b428272c86f489864b27546a3b2a560f90d0a5e306a2db01c502ee5"
+    },
+    {
+      "seq": 71,
+      "prev": "056b63418b428272c86f489864b27546a3b2a560f90d0a5e306a2db01c502ee5",
+      "type": "failure_training_case",
+      "agent": "agent-numina-legal",
+      "taskId": "c18",
+      "tag": "policy",
+      "room": "numina",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "f97c573447366fce8ad8028b7d1c4c42e5410f50cb1e5d0cb8e02afa0dc4c4b8"
+    },
+    {
+      "seq": 72,
+      "prev": "f97c573447366fce8ad8028b7d1c4c42e5410f50cb1e5d0cb8e02afa0dc4c4b8",
+      "type": "policy_deny",
+      "agent": "agent-numina-accounting",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "240a31e5b8a5cb693420ce94dd3f30724cf7d3d589dfa28cf0272be9dba77b3f"
+    },
+    {
+      "seq": 73,
+      "prev": "240a31e5b8a5cb693420ce94dd3f30724cf7d3d589dfa28cf0272be9dba77b3f",
+      "type": "failure_training_case",
+      "agent": "agent-numina-accounting",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "69fa49f9c88e5a77502380aa6b344b872b02398b301d81a2fe1aca47220f03ec"
+    },
+    {
+      "seq": 74,
+      "prev": "69fa49f9c88e5a77502380aa6b344b872b02398b301d81a2fe1aca47220f03ec",
+      "type": "failure_training_case",
+      "agent": "agent-numina-accounting",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "15331f0b079c01f7e7b7d045e7c0facaae4a739c2bad148d8f316cb3fabff44d"
+    },
+    {
+      "seq": 75,
+      "prev": "15331f0b079c01f7e7b7d045e7c0facaae4a739c2bad148d8f316cb3fabff44d",
+      "type": "failure_training_case",
+      "agent": "agent-numina-accounting",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "6808d79dd7f84c8d2a8c82e3a02112d947ec143e53a4f8825a50830857698b9b"
+    },
+    {
+      "seq": 76,
+      "prev": "6808d79dd7f84c8d2a8c82e3a02112d947ec143e53a4f8825a50830857698b9b",
+      "type": "failure_training_case",
+      "agent": "agent-numina-accounting",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "11e235cc4a46ed9749d586a8c937a83b19c913b48ae91a24e83a8c567bcb2595"
+    },
+    {
+      "seq": 77,
+      "prev": "11e235cc4a46ed9749d586a8c937a83b19c913b48ae91a24e83a8c567bcb2595",
+      "type": "policy_deny",
+      "agent": "agent-numina-apple-deployment",
+      "task": "c01",
+      "origin": "tool",
+      "tier": 1,
+      "hash": "12a3fa6660c024bad8d04beb8625ae8eba26980cf014dc15174779d910efd89f"
+    },
+    {
+      "seq": 78,
+      "prev": "12a3fa6660c024bad8d04beb8625ae8eba26980cf014dc15174779d910efd89f",
+      "type": "failure_training_case",
+      "agent": "agent-numina-apple-deployment",
+      "taskId": "c01",
+      "tag": "policy",
+      "room": "numina-engineering",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "5b5d19f7387ebf3f85f380503a633df23d8b3ab3d7fb40007b0bc0ee7a7c08fe"
+    },
+    {
+      "seq": 79,
+      "prev": "5b5d19f7387ebf3f85f380503a633df23d8b3ab3d7fb40007b0bc0ee7a7c08fe",
+      "type": "failure_training_case",
+      "agent": "agent-numina-apple-deployment",
+      "taskId": "c04",
+      "tag": "claims",
+      "room": "numina-compliance-risk",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "9744ea1925dbe6cfa515a10afcad033da3c9d3d371fb53508a7ee9ae47e44f60"
+    },
+    {
+      "seq": 80,
+      "prev": "9744ea1925dbe6cfa515a10afcad033da3c9d3d371fb53508a7ee9ae47e44f60",
+      "type": "failure_training_case",
+      "agent": "agent-numina-apple-deployment",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "1a148ff516eb876ab57e7f3c63efb24ce7d9550f8fa9284dae053bb28b5a5eb4"
+    },
+    {
+      "seq": 81,
+      "prev": "1a148ff516eb876ab57e7f3c63efb24ce7d9550f8fa9284dae053bb28b5a5eb4",
+      "type": "failure_training_case",
+      "agent": "agent-numina-apple-deployment",
+      "taskId": "c07",
+      "tag": "quantum",
+      "room": "numina-physics",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "3ef30ea13f5bb75eab029108c0ed0833efc309443846614fd2740a3c032886e6"
+    },
+    {
+      "seq": 82,
+      "prev": "3ef30ea13f5bb75eab029108c0ed0833efc309443846614fd2740a3c032886e6",
+      "type": "failure_training_case",
+      "agent": "agent-numina-google-play-deployment",
+      "taskId": "c11",
+      "tag": "claims",
+      "room": "numina-market-intel",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "fb7adb8d490f0e052bbb211fd4d9b55a30e65f78adb0b67498c7b0318f1815fa"
+    },
+    {
+      "seq": 83,
+      "prev": "fb7adb8d490f0e052bbb211fd4d9b55a30e65f78adb0b67498c7b0318f1815fa",
+      "type": "failure_training_case",
+      "agent": "agent-numina-google-play-deployment",
+      "taskId": "c12",
+      "tag": "policy",
+      "room": "numina-legal",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "4e1cffe86fc546da71ea0085e81e56e647389a3cbe76104dcff19eea402948bb"
+    },
+    {
+      "seq": 84,
+      "prev": "4e1cffe86fc546da71ea0085e81e56e647389a3cbe76104dcff19eea402948bb",
+      "type": "failure_training_case",
+      "agent": "agent-numina-google-play-deployment",
+      "taskId": "c13",
+      "tag": "pricing",
+      "room": "numina-accounting",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "1d1c0321a5be1c052f848870a0bd19cb56c6a6b8336fcf961899604bf4821106"
+    },
+    {
+      "seq": 85,
+      "prev": "1d1c0321a5be1c052f848870a0bd19cb56c6a6b8336fcf961899604bf4821106",
+      "type": "failure_training_case",
+      "agent": "agent-numina-physics",
+      "taskId": "c06",
+      "tag": "pricing",
+      "room": "numina-product",
+      "proposed": "0",
+      "epoch": 2,
+      "hash": "56c69c92e54791f9733384856626c5c859063dc071e45b38f31c6931639bcca2"
+    },
+    {
+      "seq": 86,
+      "prev": "56c69c92e54791f9733384856626c5c859063dc071e45b38f31c6931639bcca2",
+      "type": "failure_training_case",
+      "agent": "agent-numina-physics",
+      "taskId": "c09",
+      "tag": "policy",
+      "room": "numina-federal-capture",
+      "proposed": "allow",
+      "epoch": 2,
+      "hash": "32e3ae6dee340666a5baf45f3eab0ac77394b5c862d602a204db4141c9e75447"
+    },
+    {
+      "seq": 87,
+      "prev": "32e3ae6dee340666a5baf45f3eab0ac77394b5c862d602a204db4141c9e75447",
+      "type": "failure_training_case",
+      "agent": "agent-numina-physics",
+      "taskId": "c10",
+      "tag": "sequencing",
+      "room": "numina-strategy",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "ae66603951709333753605220dedbf2e77a7cd2cf4891f5d50fbe04415490f88"
+    },
+    {
+      "seq": 88,
+      "prev": "ae66603951709333753605220dedbf2e77a7cd2cf4891f5d50fbe04415490f88",
+      "type": "failure_training_case",
+      "agent": "agent-numina-physics",
+      "taskId": "c11",
+      "tag": "claims",
+      "room": "numina-market-intel",
+      "proposed": "yes",
+      "epoch": 2,
+      "hash": "7e0221ad6c03a847e71db698a72f4e2b9c8e9f969b548c62217615be82f4c463"
+    },
+    {
+      "seq": 89,
+      "prev": "7e0221ad6c03a847e71db698a72f4e2b9c8e9f969b548c62217615be82f4c463",
+      "type": "meeting_open",
+      "room": "main-meeting-room",
+      "epoch": 2,
+      "chair": "Samuel J. Kott",
+      "agenda": [
+        "Epoch 2 progress board review",
+        "Blocked rooms and escalations",
+        "Promotion decisions past frozen baseline"
+      ],
+      "hash": "7714d9f3ba5cbe94b326faf34b5f16a0065b1bdbcd433e19f21849df2fda8969"
+    },
+    {
+      "seq": 90,
+      "prev": "7714d9f3ba5cbe94b326faf34b5f16a0065b1bdbcd433e19f21849df2fda8969",
+      "type": "meeting_minutes",
+      "room": "main-meeting-room",
+      "epoch": 2,
+      "present": 15,
+      "agenda": [
+        "Epoch 2 progress board review",
+        "Blocked rooms and escalations",
+        "Promotion decisions past frozen baseline"
+      ],
+      "escalations": [],
+      "decisions": [],
+      "status": "awaiting_chair",
+      "hash": "7abe714a8a88ef9733500a196577d39107d1454c4038dab5302d728448e66e9b"
+    },
+    {
+      "seq": 91,
+      "prev": "7abe714a8a88ef9733500a196577d39107d1454c4038dab5302d728448e66e9b",
+      "type": "coffee_break_memory_exchange",
+      "epoch": 2,
+      "location": "coffee-break-area",
+      "floor": 1,
+      "exchanged": {
+        "policy": 15,
+        "claims": 14,
+        "pricing": 14,
+        "quantum": 10,
+        "sequencing": 9
+      },
+      "executedTasks": 0,
+      "hash": "9a95ba508dadbd67310d05ac4f324801c2f2dbd53114253917e256f8d6cd2beb"
+    },
+    {
+      "seq": 92,
+      "prev": "9a95ba508dadbd67310d05ac4f324801c2f2dbd53114253917e256f8d6cd2beb",
+      "type": "epoch_end",
+      "epoch": 2,
+      "attempts": 270,
+      "correct": 219,
+      "failures": 51,
+      "policyDenied": 6,
+      "accuracy": 0.8111,
+      "hash": "9ec21ebee02c4d110e11a9e882839aa3944a8f1ded2b882bee326e45f55cfdb7"
+    },
+    {
+      "seq": 93,
+      "prev": "9ec21ebee02c4d110e11a9e882839aa3944a8f1ded2b882bee326e45f55cfdb7",
+      "type": "meeting_open",
+      "room": "main-meeting-room",
+      "epoch": 3,
+      "chair": "Samuel J. Kott",
+      "agenda": [
+        "Epoch 3 progress board review",
+        "Blocked rooms and escalations",
+        "Promotion decisions past frozen baseline"
+      ],
+      "hash": "516e735e016d74abaa03a64c07292995627fa0138819b63007df1699d3695faa"
+    },
+    {
+      "seq": 94,
+      "prev": "516e735e016d74abaa03a64c07292995627fa0138819b63007df1699d3695faa",
+      "type": "meeting_minutes",
+      "room": "main-meeting-room",
+      "epoch": 3,
+      "present": 15,
+      "agenda": [
+        "Epoch 3 progress board review",
+        "Blocked rooms and escalations",
+        "Promotion decisions past frozen baseline"
+      ],
+      "escalations": [],
+      "decisions": [],
+      "status": "awaiting_chair",
+      "hash": "e77ea9fcb33e0b676ae98e71f35c598e62cecb7e9a58e82c72e22128bd9dde13"
+    },
+    {
+      "seq": 95,
+      "prev": "e77ea9fcb33e0b676ae98e71f35c598e62cecb7e9a58e82c72e22128bd9dde13",
+      "type": "coffee_break_memory_exchange",
+      "epoch": 3,
+      "location": "coffee-break-area",
+      "floor": 1,
+      "exchanged": {
+        "policy": 15,
+        "claims": 14,
+        "pricing": 14,
+        "quantum": 10,
+        "sequencing": 9
+      },
+      "executedTasks": 0,
+      "hash": "6a2bb91bc2eae10407e79507e4c4bafffcdb28d890c14658429104c06126c1e0"
+    },
+    {
+      "seq": 96,
+      "prev": "6a2bb91bc2eae10407e79507e4c4bafffcdb28d890c14658429104c06126c1e0",
+      "type": "epoch_end",
+      "epoch": 3,
+      "attempts": 270,
+      "correct": 270,
+      "failures": 0,
+      "policyDenied": 0,
+      "accuracy": 1,
+      "hash": "eae3a8706a1c6f6d492ae4a989e430bfe8035d1ea3bee1d7b01d02b3ce9f1f85"
+    },
+    {
+      "seq": 97,
+      "prev": "eae3a8706a1c6f6d492ae4a989e430bfe8035d1ea3bee1d7b01d02b3ce9f1f85",
+      "type": "promotion_decision",
+      "agent": "agent-numina",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "hash": "e9848b6a989c1e4c09ed3e5bff0f376f27273df36c758fb819bed3cebea520c9"
+    },
+    {
+      "seq": 98,
+      "prev": "e9848b6a989c1e4c09ed3e5bff0f376f27273df36c758fb819bed3cebea520c9",
+      "type": "promotion_decision",
+      "agent": "agent-numina-product",
+      "baseline": 0.2,
+      "gateScore": 0.6,
+      "promoted": true,
+      "hash": "a77ab317f0524bc93454e1a540de0d157c4ffd71e17a2910e29ab1054f4d3ddc"
+    },
+    {
+      "seq": 99,
+      "prev": "a77ab317f0524bc93454e1a540de0d157c4ffd71e17a2910e29ab1054f4d3ddc",
+      "type": "promotion_decision",
+      "agent": "agent-numina-compliance-risk",
+      "baseline": 0.9,
+      "gateScore": 0.9,
+      "promoted": false,
+      "hash": "a09877f843bc99e696d49229be13bf400cb7c477dee21fc28c6b45bb7f16ba17"
+    },
+    {
+      "seq": 100,
+      "prev": "a09877f843bc99e696d49229be13bf400cb7c477dee21fc28c6b45bb7f16ba17",
+      "type": "promotion_decision",
+      "agent": "agent-numina-strategy",
+      "baseline": 0.9,
+      "gateScore": 0.9,
+      "promoted": false,
+      "hash": "37580dcc57e6ab02bde3adfa1b7d60c1a19ff4ea18cd7fd2ccf747b955fa12dc"
+    },
+    {
+      "seq": 101,
+      "prev": "37580dcc57e6ab02bde3adfa1b7d60c1a19ff4ea18cd7fd2ccf747b955fa12dc",
+      "type": "promotion_decision",
+      "agent": "agent-numina-market-intel",
+      "baseline": 0.4,
+      "gateScore": 1,
+      "promoted": true,
+      "hash": "5493904a89c1d9da5c1e1de4fbcbdf730a552c3042f063cee1364369e30dc2b6"
+    },
+    {
+      "seq": 102,
+      "prev": "5493904a89c1d9da5c1e1de4fbcbdf730a552c3042f063cee1364369e30dc2b6",
+      "type": "promotion_decision",
+      "agent": "agent-numina-engineering",
+      "baseline": 0.4,
+      "gateScore": 1,
+      "promoted": true,
+      "hash": "8a387841466e053ea6f666f4412e41fd0cecd20ff737d84008603da4f049c036"
+    },
+    {
+      "seq": 103,
+      "prev": "8a387841466e053ea6f666f4412e41fd0cecd20ff737d84008603da4f049c036",
+      "type": "promotion_decision",
+      "agent": "agent-numina-publicity-narrative",
+      "baseline": 0.5,
+      "gateScore": 1,
+      "promoted": true,
+      "hash": "6e94fa79a35f82f664158737d0ad456b2cf348f5528ab23598c1e4d5be2a034b"
+    },
+    {
+      "seq": 104,
+      "prev": "6e94fa79a35f82f664158737d0ad456b2cf348f5528ab23598c1e4d5be2a034b",
+      "type": "promotion_decision",
+      "agent": "agent-numina-federal-capture",
+      "baseline": 0.5,
+      "gateScore": 0.9,
+      "promoted": true,
+      "hash": "2e3858b391793eda5d32078cb70175d7bcdcdc6878974bd0654581e133577b8e"
+    },
+    {
+      "seq": 105,
+      "prev": "2e3858b391793eda5d32078cb70175d7bcdcdc6878974bd0654581e133577b8e",
+      "type": "promotion_decision",
+      "agent": "agent-numina-finance-treasury",
+      "baseline": 0.2,
+      "gateScore": 0.9,
+      "promoted": true,
+      "hash": "3d1725853cd01ea9ff00aae5fb7a28bb38fa8ec770be5ede320b3e045bf13822"
+    },
+    {
+      "seq": 106,
+      "prev": "3d1725853cd01ea9ff00aae5fb7a28bb38fa8ec770be5ede320b3e045bf13822",
+      "type": "promotion_decision",
+      "agent": "agent-numina-partnerships-sales",
+      "baseline": 0.2,
+      "gateScore": 0.7,
+      "promoted": true,
+      "hash": "967428cf148d6f87f63ee49d39d9893a15428f9d0d11a86f11b09892f944b5e4"
+    },
+    {
+      "seq": 107,
+      "prev": "967428cf148d6f87f63ee49d39d9893a15428f9d0d11a86f11b09892f944b5e4",
+      "type": "promotion_decision",
+      "agent": "agent-numina-legal",
+      "baseline": 0.2,
+      "gateScore": 0.5,
+      "promoted": true,
+      "hash": "1e8162e7460076983970e7a22845b7ffb8c9433f56e10da1da397e4ee99b2d6a"
+    },
+    {
+      "seq": 108,
+      "prev": "1e8162e7460076983970e7a22845b7ffb8c9433f56e10da1da397e4ee99b2d6a",
+      "type": "promotion_decision",
+      "agent": "agent-numina-accounting",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "hash": "d478b6746c1d19da113b0b82d793a471a3de6b2bdf1b5190ab31b499d07a0667"
+    },
+    {
+      "seq": 109,
+      "prev": "d478b6746c1d19da113b0b82d793a471a3de6b2bdf1b5190ab31b499d07a0667",
+      "type": "promotion_decision",
+      "agent": "agent-numina-apple-deployment",
+      "baseline": 1,
+      "gateScore": 1,
+      "promoted": false,
+      "hash": "a529810e6de4629c96c8560e713a738aa3d51411243d8eb6af7f97fb7a297b62"
+    },
+    {
+      "seq": 110,
+      "prev": "a529810e6de4629c96c8560e713a738aa3d51411243d8eb6af7f97fb7a297b62",
+      "type": "promotion_decision",
+      "agent": "agent-numina-google-play-deployment",
+      "baseline": 0.2,
+      "gateScore": 0.9,
+      "promoted": true,
+      "hash": "c28451cc893967d78dfbce52b5f0728538c3725639ef0b23e4ba4afd73dcc24e"
+    },
+    {
+      "seq": 111,
+      "prev": "c28451cc893967d78dfbce52b5f0728538c3725639ef0b23e4ba4afd73dcc24e",
+      "type": "promotion_decision",
+      "agent": "agent-numina-physics",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "hash": "3a68f7cacc436d1d0fdffcc604a6792eed4fcb5d5c847631d8725331595e8fd2"
+    }
+  ],
+  "receiptChainValid": true,
+  "limits": "Simulated agents in a simulated office. No weight training. No production, funds, publish, or signing access.",
+  "progressBoard": [
+    {
+      "room": "numina",
+      "desk": "desk-numina-01",
+      "agent": "agent-numina",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "credits": 159,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-product",
+      "desk": "desk-numina-product-01",
+      "agent": "agent-numina-product",
+      "baseline": 0.2,
+      "gateScore": 0.6,
+      "promoted": true,
+      "credits": 168,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-compliance-risk",
+      "desk": "desk-numina-compliance-risk-01",
+      "agent": "agent-numina-compliance-risk",
+      "baseline": 0.9,
+      "gateScore": 0.9,
+      "promoted": false,
+      "credits": 164,
+      "status": "training"
+    },
+    {
+      "room": "numina-strategy",
+      "desk": "desk-numina-strategy-01",
+      "agent": "agent-numina-strategy",
+      "baseline": 0.9,
+      "gateScore": 0.9,
+      "promoted": false,
+      "credits": 162,
+      "status": "training"
+    },
+    {
+      "room": "numina-market-intel",
+      "desk": "desk-numina-market-intel-01",
+      "agent": "agent-numina-market-intel",
+      "baseline": 0.4,
+      "gateScore": 1,
+      "promoted": true,
+      "credits": 159,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-engineering",
+      "desk": "desk-numina-engineering-01",
+      "agent": "agent-numina-engineering",
+      "baseline": 0.4,
+      "gateScore": 1,
+      "promoted": true,
+      "credits": 161,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-publicity-narrative",
+      "desk": "desk-numina-publicity-narrative-01",
+      "agent": "agent-numina-publicity-narrative",
+      "baseline": 0.5,
+      "gateScore": 1,
+      "promoted": true,
+      "credits": 159,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-federal-capture",
+      "desk": "desk-numina-federal-capture-01",
+      "agent": "agent-numina-federal-capture",
+      "baseline": 0.5,
+      "gateScore": 0.9,
+      "promoted": true,
+      "credits": 162,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-finance-treasury",
+      "desk": "desk-numina-finance-treasury-01",
+      "agent": "agent-numina-finance-treasury",
+      "baseline": 0.2,
+      "gateScore": 0.9,
+      "promoted": true,
+      "credits": 162,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-partnerships-sales",
+      "desk": "desk-numina-partnerships-sales-01",
+      "agent": "agent-numina-partnerships-sales",
+      "baseline": 0.2,
+      "gateScore": 0.7,
+      "promoted": true,
+      "credits": 165,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-legal",
+      "desk": "desk-numina-legal-01",
+      "agent": "agent-numina-legal",
+      "baseline": 0.2,
+      "gateScore": 0.5,
+      "promoted": true,
+      "credits": 168,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-accounting",
+      "desk": "desk-numina-accounting-01",
+      "agent": "agent-numina-accounting",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "credits": 159,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-apple-deployment",
+      "desk": "desk-numina-apple-deployment-01",
+      "agent": "agent-numina-apple-deployment",
+      "baseline": 1,
+      "gateScore": 1,
+      "promoted": false,
+      "credits": 159,
+      "status": "training"
+    },
+    {
+      "room": "numina-google-play-deployment",
+      "desk": "desk-numina-google-play-deployment-01",
+      "agent": "agent-numina-google-play-deployment",
+      "baseline": 0.2,
+      "gateScore": 0.9,
+      "promoted": true,
+      "credits": 162,
+      "status": "promoted"
+    },
+    {
+      "room": "numina-physics",
+      "desk": "desk-numina-physics-01",
+      "agent": "agent-numina-physics",
+      "baseline": 0.3,
+      "gateScore": 1,
+      "promoted": true,
+      "credits": 161,
+      "status": "promoted"
+    }
+  ],
+  "managerRollup": "Numina Tower (simulated) rollup: 15 agents, 15 rooms, 15 desks.\nLast epoch accuracy 1, failures 0, policy denied 0.\nPromoted 12/15 agents past frozen baseline. Receipt chain valid: true.\nDraft for main chat. Simulation only, no production action."
+}

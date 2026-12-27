@@ -1,0 +1,17 @@
+{
+  "document": "CONSTITUTION-v0.1.md",
+  "version": "0.1",
+  "status": "approved_unsigned_frozen",
+  "approved_by": "Samuel J. Kott",
+  "approval_method": "tap approval in chat: Approve constitution draft as v0.1",
+  "approval_date": "2026-12-27",
+  "approval_time_cst": "14:32:51",
+  "timezone": "America/Chicago",
+  "cryptographic_signature": false,
+  "note": "Tap approval is not a cryptographic signature. Signing is a separate owner step.",
+  "source_draft": "CONSTITUTION-DRAFT.md",
+  "source_draft_sha256": "b0ced83e32392119a8c418b36eac051b6b87e53aef0003354435c6b6ec7b4232",
+  "approved_sha256": "5fb5a55637440f79e957f5266efbbc32a70d96c762caccdddc4bcc0411273caf",
+  "numina": "5.0.0",
+  "runtime": "2.0.0-rc27"
+}
