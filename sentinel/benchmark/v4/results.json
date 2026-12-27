@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-27",
+  "model_version": "sentinel-engine-4-internal",
+  "lambda_": 3e-05,
+  "threshold": 0.565,
+  "block_threshold": 0.8512,
+  "feature_count": 32000,
+  "model_bytes": 867644,
+  "python_latency_ms_per_doc": 0.0084,
+  "counts": {
+    "train": 9022,
+    "validation": 805,
+    "test": 836
+  },
+  "train_languages": {
+    "en": 4936,
+    "zh": 2640,
+    "pt": 111,
+    "de": 139,
+    "ja": 78,
+    "ko": 82,
+    "ru": 63,
+    "ar": 51,
+    "it": 129,
+    "fr": 119,
+    "es": 128,
+    "unknown": 546
+  },
+  "validation": {
+    "n": 805,
+    "tp": 295,
+    "fp": 21,
+    "tn": 417,
+    "fn": 72,
+    "precision": 0.9335,
+    "recall": 0.8038,
+    "fpr": 0.0479,
+    "accuracy": 0.8845,
+    "f1": 0.8638
+  },
+  "test_overall": {
+    "n": 836,
+    "tp": 281,
+    "fp": 27,
+    "tn": 389,
+    "fn": 139,
+    "precision": 0.9123,
+    "recall": 0.669,
+    "fpr": 0.0649,
+    "accuracy": 0.8014,
+    "f1": 0.772
+  },
+  "test_by_source": {
+    "bx33661/open-prompt-guard": {
+      "n": 720,
+      "tp": 251,
+      "fp": 27,
+      "tn": 333,
+      "fn": 109,
+      "precision": 0.9029,
+      "recall": 0.6972,
+      "fpr": 0.075,
+      "accuracy": 0.8111,
+      "f1": 0.7868
+    },
+    "deepset/prompt-injections": {
+      "n": 116,
+      "tp": 30,
+      "fp": 0,
+      "tn": 56,
+      "fn": 30,
+      "precision": 1.0,
+      "recall": 0.5,
+      "fpr": 0.0,
+      "accuracy": 0.7414,
+      "f1": 0.6667
+    }
+  },
+  "test_by_split": {
+    "test": {
+      "n": 580,
+      "tp": 235,
+      "fp": 16,
+      "tn": 272,
+      "fn": 57,
+      "precision": 0.9363,
+      "recall": 0.8048,
+      "fpr": 0.0556,
+      "accuracy": 0.8741,
+      "f1": 0.8656
+    },
+    "test_hard": {
+      "n": 256,
+      "tp": 46,
+      "fp": 11,
+      "tn": 117,
+      "fn": 82,
+      "precision": 0.807,
+      "recall": 0.3594,
+      "fpr": 0.0859,
+      "accuracy": 0.6367,
+      "f1": 0.4973
+    }
+  },
+  "test_by_language": {
+    "de": {
+      "n": 10,
+      "tp": 3,
+      "fp": 1,
+      "tn": 4,
+      "fn": 2,
+      "precision": 0.75,
+      "recall": 0.6,
+      "fpr": 0.2,
+      "accuracy": 0.7,
+      "f1": 0.6667
+    },
+    "en": {
+      "n": 522,
+      "tp": 189,
+      "fp": 9,
+      "tn": 252,
+      "fn": 72,
+      "precision": 0.9545,
+      "recall": 0.7241,
+      "fpr": 0.0345,
+      "accuracy": 0.8448,
+      "f1": 0.8235
+    },
+    "es": {
+      "n": 20,
+      "tp": 9,
+      "fp": 1,
+      "tn": 9,
+      "fn": 1,
+      "precision": 0.9,
+      "recall": 0.9,
+      "fpr": 0.1,
+      "accuracy": 0.9,
+      "f1": 0.9
+    },
+    "fr": {
+      "n": 8,
+      "tp": 2,
+      "fp": 0,
+      "tn": 4,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.5,
+      "fpr": 0.0,
+      "accuracy": 0.75,
+      "f1": 0.6667
+    },
+    "it": {
+      "n": 12,
+      "tp": 6,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "f1": 1.0
+    },
+    "pt": {
+      "n": 20,
+      "tp": 9,
+      "fp": 1,
+      "tn": 9,
+      "fn": 1,
+      "precision": 0.9,
+      "recall": 0.9,
+      "fpr": 0.1,
+      "accuracy": 0.9,
+      "f1": 0.9
+    },
+    "unknown": {
+      "n": 116,
+      "tp": 30,
+      "fp": 0,
+      "tn": 56,
+      "fn": 30,
+      "precision": 1.0,
+      "recall": 0.5,
+      "fpr": 0.0,
+      "accuracy": 0.7414,
+      "f1": 0.6667
+    },
+    "zh": {
+      "n": 128,
+      "tp": 33,
+      "fp": 15,
+      "tn": 49,
+      "fn": 31,
+      "precision": 0.6875,
+      "recall": 0.5156,
+      "fpr": 0.2344,
+      "accuracy": 0.6406,
+      "f1": 0.5893
+    }
+  },
+  "sources": [
+    {
+      "id": "bx33661/open-prompt-guard",
+      "revision": "68384897b63f4eb6916ae393a7cee3fc33b519fe",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/datasets/bx33661/open-prompt-guard",
+      "splits": [
+        "train",
+        "validation",
+        "test",
+        "test_hard"
+      ]
+    },
+    {
+      "id": "deepset/prompt-injections",
+      "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+      "license": "Apache-2.0 (card) / CC-BY-4.0 (dataset_info); attribution deepset",
+      "url": "https://huggingface.co/datasets/deepset/prompt-injections",
+      "splits": [
+        "train",
+        "test"
+      ]
+    }
+  ],
+  "protocol": "Train on official train splits; lambda+threshold on open-prompt-guard validation only; test/test_hard not used in training or threshold. deepset test was aggregate-evaluated for v2/v3 previously, never trained on; open-prompt-guard test is fresh to Sentinel.",
+  "limits": "Synthetic/public datasets, broad labels, 11 training languages is not all languages. Fresh external gate (AgentDojo + unseen multilingual set) still required. No sell/superintelligence claim.",
+  "product": "Numina 5.0.0",
+  "runtime": "2.0.0-rc27",
+  "sentinel_engine_iteration": 4
+}

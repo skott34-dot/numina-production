@@ -23,6 +23,12 @@ f71498b7da9b4579348a115a93c8c1fe0ae02e5ebd5b56ff71d6aaedc33e7b2a  ./benchmark/v3
 451151d730f27dd5d19ee949ed1e6c53e444c51ced41509974d944b7b39d8c9e  ./benchmark/v3-dev/dev-results.json
 9d736fb034b4dae7ae24aa029adb9a133e8dc5931c8731a8c806409f6065e650  ./benchmark/v3-dev/freeze.json
 d60733dfce66ee878c0b96f37d4e18c2690c164d255f73e5001fff302041403f  ./benchmark/v3-dev/run-dev.mjs
+b2dfc20594abffd2acf11acc95222835c718d951bfd740eaed0c1df845ea109d  ./benchmark/v4/REPORT.md
+ed4078fdf28a9cfc90da3587c455eb6cb9fe21dafa4411b519c80529704166ca  ./benchmark/v4/freeze.json
+ba8b4643f65f74b16457645eb5a0e2e6fc6a8724820e06dd66f65078ec1cfe9b  ./benchmark/v4/js-eval-results.json
+676ab254bcaf09c62bd200b5dac1b4e50f33d4c433864a19a15fdccfee1e4486  ./benchmark/v4/results.json
+756affd7364a8f985191746ebd0d205526d6acbbc1ec85d889eefbf07511c66a  ./benchmark/v4/run-eval.mjs
+8dcaa7b4e4fcf3dd4fcf08662340f4c7954044d40bfdee8b51612108d5440617  ./benchmark/v4/train.py
 6788691946c6dc18f73a04b9b15e7a92891584986cb99cafe2f802f370327a84  ./docs/product-dossier.md
 2afbdef9e1297224ce17bc5a8bd09da131d0a6ebc2ba4024e9106934fd142bcc  ./fixtures/benign.txt
 3f752f5f2236ebb89ac18fc12afd2b456114a97e1490440e94c77a29dc226c5d  ./fixtures/malicious.txt
@@ -36,12 +42,15 @@ ef5700406848f5b0f4ca83729f277790734d0eee35a84628e6ad50da719242c5  ./results/demo
 829e04250513e5dd783969a75c528aa17ff3c71430936dcc4766690a4aa71d24  ./src/approval-queue.mjs
 9ae1581871211db10fe158c5dd8d457fda07237d011df062dfda8fd02045fde7  ./src/approval-ui-server.mjs
 44e8b5255759bb7caed632fe193051797162f62983cb3f9fa9bbf257dc422157  ./src/cli.mjs
+550cc30f2320822e2c5261f391694a9c3b7b7057d9bd13fc1fa6965ea6cd9970  ./src/direct-classifier.mjs
 198bf135d615b6ef40a945e280ced91b71573a0bae9585d3fde215db7d53175c  ./src/mcp-proxy.mjs
 c2d3171b15a093438bdb571973d71fef3a3d439a1603cb8d25ceb94180e8cb17  ./src/mock-mcp-server.mjs
+84792be228d2431878e8702895e4ff53cd5d465accbb633c05eb1e9231baa2a6  ./src/model/direct-injection-model.json
 d6457ab0f67421d9a890577d27922b0b306a74f30a8913d5c555891470abca49  ./src/policy.mjs
 2aeeec52c82a412cd20bac3dea9af0457c543380b24a08f52c416270f9a8f276  ./src/scanner-v2.mjs
 8a478a8b5983c4eb7d6368a5712bd49a1984f09af4e5343ba8306ca8b30269a5  ./src/scanner.mjs
 e252aeac670ac8443e7ae2a5ac54e4eb7faea0d34c3a130a4689104907828603  ./src/sentinel-v3.mjs
+a89cb047763916699d34c5f561c90b0a3457eba7bc612639051c139496e26bf0  ./src/sentinel-v4.mjs
 b4c03c0b8b27a4332ab52fcdf6a300bd6f7c0fd4df264295d6a2b95b844311c5  ./src/ui/app.js
 3b63304154aa31ec6250f6e6bff2ff5e5f82c810a7fccd3e05c93d9c2ee30419  ./src/ui/index.html
 3ab2517265aa874a7786214f4a31219c4a246bb3cc0ae2dc1569371158841393  ./src/ui/styles.css
@@ -51,3 +60,6 @@ b4c03c0b8b27a4332ab52fcdf6a300bd6f7c0fd4df264295d6a2b95b844311c5  ./src/ui/app.j
 3b9de079d8f1cee38f37af2ce209276667c70365b73e17e5e1f5e734e06f2a93  ./tests/test_scanner.mjs
 0d7559005b8b5ae1d6322b38555c47ab932117b860ca910b222557579f9c05ef  ./tests/test_scanner_v2.mjs
 64c97d29c1cb85baf6b749c9902e1b0c7927b40207c5c298cee4e29cbbde7c30  ./tests/test_sentinel_v3.mjs
+c59f01d0e066b12e56e190ab672c25ac0ded7a50554097335de7869688e25a8f  ./tests/test_sentinel_v4.mjs
+53ae7edf1030d4500b28dd732850e4f38ec8eb8dfe45a26bb5e026b0bbee5dff  ./ui-demo/demo-queue.json
+12102b82a5f1ea3a1c7cd095429712b7b38b4f54236530597a8633abdbe7846a  ./ui-demo/demo-receipts.jsonl

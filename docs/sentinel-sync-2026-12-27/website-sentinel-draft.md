@@ -24,10 +24,13 @@ between instruction and action. Numina Sentinel is that gate.
 ## Measured, scoped
 
 In external indirect-injection evaluation (InjecAgent attacker instructions
-framed as tool output, development set), Sentinel v3 provenance policy
-recorded precision 0.98 and recall 0.85. Direct prompt-injection detection
-is a separate layer under active development and is not claimed here.
-Full benchmark record, including failing results, is kept with every release.
+framed as tool output, development set), Sentinel provenance policy
+recorded precision 0.98 and recall 0.85. The global direct-injection
+classifier (Sentinel engine iteration 4 under Numina 5.0.0, 11 training
+languages, on-device inference) recorded precision 0.90 and recall 0.67
+on official public test splits (n=836), with hard-case recall 0.36.
+Fresh external evaluation is the next gate. Full benchmark record,
+including failing results, is kept with every release.
 
 ## Engagement
 

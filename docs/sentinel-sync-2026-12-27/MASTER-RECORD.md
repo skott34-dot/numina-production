@@ -8,24 +8,30 @@ pending Samuel approval of exact text before any deploy.
 
 ## Packages in this sync
 
-- Sentinel: `numina-ai-antivirus-2026-12-26/` (v1 scanner, v2 scanner, v3
-  provenance/policy engine, MCP proxy, approval queue UI, benchmarks).
-  Manifest: 53 files, MANIFEST.sha256 SHA-256
-  `f6fdde832d07c58463d0a5f07a23f721dde9d8c253c25b555a8dfda05c3ebf4a`, verified
+- Sentinel: `numina-ai-antivirus-2026-12-26/` (engine iterations 1-4 under
+  Numina 5.0.0: scanners, v3 provenance/policy, iteration 4 global
+  direct-injection classifier, MCP proxy, approval queue UI, benchmarks).
+  Manifest: 65 files, MANIFEST.sha256 SHA-256
+  `25e495294c0db18c7fa1d3862615ae01bc6b877278a526f890596c3317c0433b`, verified
   `sha256sum -c` clean on December 27, 2026.
 - App: `numina-app-2026-12-27/` (localhost app prototype, Tauri desktop scaffold,
   least-privilege capabilities, updater disabled, daemon sidecar not vendored).
   Manifest: 20 files, MANIFEST.sha256 SHA-256
   `553556ef53368534d910b8733691685c7d9118698ee877f1709a58f02d4aa63f`, verified clean.
-- v4 direct-injection classifier: IN PROGRESS at sync time, excluded from this
-  sync (`benchmark/v4/`, `src/model/`). Recorded as pending; sync update required
-  when v4 freezes. No v4 metrics claimed here.
+- Sentinel engine iteration 4 (internal only, not Numina v4; product Numina
+  5.0.0 runtime RC27): global direct-injection classifier frozen December 27,
+  2026, included in this update. See benchmark item 5.
 
 ## Frozen versions
 
 - Scanner v0.2.0-mvp SHA-256 `8a478a8b5983c4eb7d6368a5712bd49a1984f09af4e5343ba8306ca8b30269a5`
 - Scanner v2 0.3.0-mvp-v2 SHA-256 `2aeeec52c82a412cd20bac3dea9af0457c543380b24a08f52c416270f9a8f276`
 - Sentinel v3 0.4.0-v3-provenance SHA-256 `e252aeac670ac8443e7ae2a5ac54e4eb7faea0d34c3a130a4689104907828603`
+- Engine iteration 4 frozen: sentinel-v4.mjs
+  `a89cb047763916699d34c5f561c90b0a3457eba7bc612639051c139496e26bf0`,
+  direct-classifier.mjs
+  `550cc30f2320822e2c5261f391694a9c3b7b7057d9bd13fc1fa6965ea6cd9970`,
+  model `84792be228d2431878e8702895e4ff53cd5d465accbb633c05eb1e9231baa2a6`
 
 ## Benchmark results, honest, bad results included
 
@@ -44,14 +50,20 @@ pending Samuel approval of exact text before any deploy.
    versus frozen v2 InjecAgent recall 0.0161. Provenance is the right layer
    for indirect injection. V3 is not a direct-injection detector and must
    not be sold as one.
-5. Next gates: v4 direct-injection classifier freeze plus fresh external set;
-   AgentDojo agent-loop evaluation (attack success plus benign utility)
-   against frozen v3; quarantine/approval burden measurement.
+5. Engine iteration 4 global classifier, official test splits n=836, threshold
+   from validation only: classifier alone precision 0.9035, recall 0.6690,
+   FPR 0.0721, F1 0.7688. Standard test recall 0.8048; hard test recall
+   0.3594 (weak, stands); deepset test precision 1.0000, recall 0.5167.
+   Combined engine 4 recall 0.7452 but FPR 0.2284. 11 training languages;
+   ru/ar/ko/ja absent from test splits, no claim for them. Not a sellable
+   detection claim. Full report: sentinel/benchmark/v4/REPORT.md.
+6. Next gates: AgentDojo agent-loop plus unseen multilingual dataset incl
+   ru/ar/ko/ja against frozen iteration 4; attack success, benign utility,
+   approval burden.
 
 ## Tests at sync
 
-Sentinel suite 42/42 (scanner, v2, v3, MCP proxy, approval UI, external
-consistency). App suite 13/13 (app plus Tauri config security). Screenshot
+All 7 Sentinel test files pass, including iteration 4 tests 7/7. App suite 13/13 (app plus Tauri config security). Screenshot
 visual check unavailable on VM; Samuel open is the visual check.
 
 ## Claims limits
