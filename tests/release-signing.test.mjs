@@ -91,7 +91,8 @@ test('signing requires Ed25519 and rejects mismatched key ids',async()=>{
   try{
     writeStatement({root:fx.root});
     const pq=path.join(fx.keys,'pq');await pqKeygen({out:pq,schemes:['ML-DSA-65'],log:quiet});
-    await assert.rejects(signRelease({root:fx.root,keyDir:pq,log:quiet}),/Ed25519 key/);
+    await assert.rejects(signRelease({root:fx.root,keyDir:pq,log:quiet}),/Authority Ed25519 key/);
+    await assert.rejects(signRelease({root:fx.root,keys:[{file:fx.ed,keyid:'SKOTT34-Ed25519',role:'authority'}],log:quiet}),/Guardian Ed25519 key/);
     await assert.rejects(signRelease({root:fx.root,keys:[{file:fx.ed,keyid:'SKOTT34-ML-DSA-65'}],log:quiet}),/does not match/);
     await assert.rejects(pqKeygen({out:pq,schemes:['ML-DSA-65'],log:quiet}),/overwrite/);
     assert.ok(SCHEMES.filter(s=>s.preStandard).every(s=>s.scheme.startsWith('FN-DSA')));
