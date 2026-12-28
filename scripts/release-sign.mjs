@@ -40,8 +40,12 @@ export async function signRelease({root=ROOT,keys=[],keyDir,statementPath,outPat
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const argv=process.argv.slice(2),keys=[];
-  for(let i=0;i<argv.length;i++){if(argv[i]==='--key')keys.push({file:argv[++i]});else if(argv[i]==='--keyid'){if(!keys.length)throw Error('--keyid must follow --key');keys[keys.length-1].keyid=argv[++i];}}
-  const args=parseArgs(argv.filter((a,i)=>!['--key','--keyid'].includes(a)&&!['--key','--keyid'].includes(argv[i-1])));
+  for(let i=0;i<argv.length;i++){
+    if(argv[i]==='--key')keys.push({file:argv[++i]});
+    else if(argv[i]==='--keyid'){if(!keys.length)throw Error('--keyid must follow --key');keys[keys.length-1].keyid=argv[++i];}
+    else if(argv[i]==='--role'){if(!keys.length)throw Error('--role must follow --key');keys[keys.length-1].role=argv[++i];}
+  }
+  const args=parseArgs(argv.filter((a,i)=>!['--key','--keyid','--role'].includes(a)&&!['--key','--keyid','--role'].includes(argv[i-1])));
   signRelease({keys,keyDir:args['key-dir']?.[0],statementPath:args.statement?.[0],outPath:args.out?.[0],writePubkeys:!!args['write-pubkeys']})
     .then(r=>console.log(JSON.stringify({envelope:path.relative(ROOT,r.envelope),statementSha256:r.statementSha256,signatures:r.keyids},null,2)))
     .catch(error=>{console.error('release-sign: '+error.message);process.exit(1);});
