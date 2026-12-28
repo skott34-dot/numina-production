@@ -26,7 +26,7 @@ class StrictVerifierTests(unittest.TestCase):
     def test_bom_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "manifest.json"
-            p.write_bytes(b"\\xef\\xbb\\xbf{}")
+            p.write_bytes(b"\xef\xbb\xbf{}")
             with self.assertRaises(ValueError):
                 vm.load_manifest(p)
 
@@ -68,7 +68,7 @@ class StrictVerifierTests(unittest.TestCase):
         manifest["manifestSha256"] = root
         manifest["clusterStateRootSha256"] = root
         transcript = (
-            f"NUMINA-PROVENANCE-MANIFEST-V1\\n{root}\\n".encode("utf-8")
+            f"NUMINA-PROVENANCE-MANIFEST-V1\n{root}\n".encode("utf-8")
             + vm.canonical(vm.strip(manifest, *vm.ROOT_EXCLUDED))
         )
         trust = {"version": 1, "keys": {}}
