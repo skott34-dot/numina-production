@@ -1,8 +1,9 @@
 {
   "rootScheme": "sha256(canonical body)",
   "messageFormat": "numina-v1 signing transcript",
+  "algorithm": "ed25519",
   "requiredRoles": ["authority", "guardian"],
   "threshold": 2,
   "confirmCanonicalRoot": true,
-  "allowPendingGateEvidence": true
+  "requireGateEvidence": true
 }
