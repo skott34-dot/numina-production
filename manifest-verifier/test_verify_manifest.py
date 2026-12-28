@@ -89,7 +89,7 @@ class StrictVerifierTests(unittest.TestCase):
                 "publicKeyPem": pem,
                 "signatureHex": private.sign(transcript).hex(),
             })
-        manifest["multiSignature"] = {"algorithm": "ed25519", "signers": signers}
+        manifest["multiSignature"] = {"algorithm": "ed25519", "signedAtMs": 1000, "signers": signers}
         vm.check_signatures(manifest, None, trust, policy=policy)
         self.assertNotIn(vm.BAD, vm.results)
 
