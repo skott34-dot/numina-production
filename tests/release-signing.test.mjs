@@ -71,12 +71,12 @@ test('every supported scheme signs, verifies and detects tampering (throwaway ke
     const noEd=JSON.parse(original);noEd.signatures=noEd.signatures.filter(s=>s.keyid!=='SKOTT34-Ed25519');writeFileSync(envFile,JSON.stringify(noEd));
     assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/authority signature/i);
     const dropPq=JSON.parse(original);dropPq.signatures=dropPq.signatures.filter(s=>s.keyid!=='SKOTT34-ML-DSA-65');writeFileSync(envFile,JSON.stringify(dropPq));
-    assert.match((await verifyRelease({root:fx.root})).errors.join('\n'),/SKOTT34-ML-DSA-65\.pub\.pem has no signature/);
+    assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/SKOTT34-ML-DSA-65\.pub\.pem has no signature/);
     writeFileSync(envFile,original);
     writeFileSync(path.join(fx.root,'dist/client/index.html'),'<h1>tampered</h1>');
-    const tampered=await verifyRelease({root:fx.root});assert.equal(tampered.ok,false);assert.deepEqual(tampered.digests.differ,['dist/client/index.html']);
+    const tampered=await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath});assert.equal(tampered.ok,false);assert.deepEqual(tampered.digests.differ,['dist/client/index.html']);
     writeFileSync(path.join(fx.root,'dist/client/index.html'),'<h1>hi</h1>');writeFileSync(path.join(fx.root,'dist/client/extra.js'),'x');
-    assert.deepEqual((await verifyRelease({root:fx.root})).digests.extra,['dist/client/extra.js']);
+    assert.deepEqual((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).digests.extra,['dist/client/extra.js']);
     rmSync(path.join(fx.root,'dist/client/extra.js'));
     writeFileSync(path.join(fx.root,'src/x.js'),'2');execFileSync('git',['-c','user.name=t','-c','user.email=t@example.invalid','commit','-qam','src change'],{cwd:fx.root});
     assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/Source tree digest/);
