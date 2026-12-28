@@ -29,7 +29,7 @@ GitHub settings, treasury systems or any provider account.
   (`git status` does not track it; compare against your backup).
 
 ## 4. Release signing keys (generated on Vengeance)
-Keys: SKOTT34-Ed25519 (required), ML-DSA, SLH-DSA (FIPS 204/205) and pre-standard FN-DSA.
+Keys: separate Authority and Guardian Ed25519 keys are both mandatory for release signing; ML-DSA and SLH-DSA (FIPS 204/205) are supplemental, and FN-DSA remains pre-standard/optional.
 - **Generation**: on Vengeance only, with the signing kit
   (`vengeance-signing-kit\README.md`): `node scripts\release-pq-keygen.mjs --out
   $env:USERPROFILE\.numina-release-keys --pub-out pubkeys`. The script refuses to overwrite,
