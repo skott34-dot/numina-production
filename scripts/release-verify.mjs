@@ -84,7 +84,7 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=parseArgs(process.argv.slice(2));
-  verifyRelease({envelopePath:args.envelope?.[0],statementPath:args.statement?.[0],pubkeyDir:args.pubkeys?.[0],digestsOnly:!!args['digests-only'],signaturesOnly:!!args['signatures-only']}).then(r=>{
+  verifyRelease({envelopePath:args.envelope?.[0],statementPath:args.statement?.[0],pubkeyDir:args.pubkeys?.[0],trustPolicyPath:args['trust-policy']?.[0],digestsOnly:!!args['digests-only'],signaturesOnly:!!args['signatures-only']}).then(r=>{
     for(const s of r.signatures)console.log((s.status==='pass'?'PASS ':s.status==='skipped'?'SKIP ':'FAIL ')+s.keyid+(s.reason?' - '+s.reason:'')+(s.note?' ('+s.note+')':''));
     console.log(JSON.stringify({ok:r.ok,statementSha256:r.statementSha256,digests:r.digests&&{subjects:r.digests.subjects,differ:r.digests.differ.slice(0,50),missing:r.digests.missing.slice(0,50),extra:r.digests.extra.slice(0,50)},sourceTree:r.sourceTree,errors:r.errors},null,2));
     process.exit(r.ok?0:1);
