@@ -5,12 +5,14 @@ Verifier for the production acceptance manifest.
 Usage:
   pip install cryptography
   python verify_manifest.py manifest.json --repo-root /path/to/repo \
-      [--trusted-keys trusted.json] [--message-file signed_message.bin] \
+      --trusted-keys /secure/out-of-repo/trusted.json \
+      --policy /secure/out-of-repo/signature_policy.json \
       [--max-skew-ms 86400000] [--openssl [PATH]]
 
-trusted.json: {"skott34-ed25519": "<sha256 hex of DER public key>", ...}
-  Pin keys out of band. Keys embedded in the manifest only prove the
-  signer holds *that* key, not that it is the authority you expect.
+The external trust store is versioned and maps each keyId to exactly one role and
+  DER SPKI SHA-256 fingerprint. It must be obtained from independent key custody,
+  not copied blindly from the repository. The external policy must match the policy
+  embedded in the signed manifest.
 
 Checks:
   1. Gates: all present and VERIFIED (a status field is NOT evidence).
@@ -49,8 +51,8 @@ from pathlib import Path
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric.ed25519 import (
-    Ed25519PrivateKey, Ed25519PublicKey)
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+import rfc8785
 
 OK, BAD, WARN = "PASS", "FAIL", "WARN"
 results = []
@@ -76,18 +78,24 @@ def sha256(b: bytes) -> str:
 
 
 def canonical(obj) -> bytes:
-    """Sorted keys, no whitespace, UTF-8 (RFC 8785-like for simple data)."""
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False).encode("utf-8")
+    """RFC 8785 JSON Canonicalization Scheme; no non-conformant fallback."""
+    return rfc8785.dumps(obj)
+
+
+def _unique_object(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate JSON member: {key}")
+        out[key] = value
+    return out
 
 
 def load_manifest(path):
-    text = Path(path).read_text(encoding="utf-8").strip()
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        # Fragment without outer braces, as pasted
-        return json.loads("{" + text.rstrip(",") + "}")
+    raw = Path(path).read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raise ValueError("UTF-8 BOM is not permitted in signed JSON")
+    return json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=_unique_object)
 
 
 def body_root(m) -> str:
@@ -103,50 +111,42 @@ def public_fingerprint(pub) -> str:
 
 # ---------------------------------------------------------------- gates
 def check_gates(m, root=".", policy=None, allow_pending_gate_evidence=False):
-    gates = m.get("productionAcceptanceGates", [])
-    if not gates:
-        return report(BAD, "gates", "none found")
-    ids = [g.get("id") for g in gates]
-    if len(set(ids)) != len(ids):
-        report(BAD, "gates", "duplicate ids")
-    bad = [g["id"] for g in gates if g.get("status") != "VERIFIED"]
-    if bad:
-        report(BAD, "gates", f"not VERIFIED: {bad}")
-    else:
-        report(OK, "gate status fields", f"{len(gates)} marked VERIFIED")
-
-    # A gate only counts as evidenced if its report is on disk and matches
-    # the recorded hash and length.
-    missing = []
+    """Every production gate must have present, hash- and length-verified evidence."""
+    if allow_pending_gate_evidence:
+        report(BAD, "gate evidence policy", "pending evidence override is prohibited")
+    gates = m.get("productionAcceptanceGates")
+    if not isinstance(gates, list) or not gates:
+        return report(BAD, "gates", "missing or empty productionAcceptanceGates")
+    ids = [g.get("id") if isinstance(g, dict) else None for g in gates]
+    if any(not isinstance(i, str) or not i for i in ids) or len(set(ids)) != len(ids):
+        report(BAD, "gates", "invalid or duplicate gate ids")
     for g in gates:
-        ev = g.get("evidence")
-        if not ev:
-            missing.append(g.get("id"))
+        if not isinstance(g, dict):
+            report(BAD, "gate", "entry must be an object")
             continue
-        name = f"gate {g.get('id')} evidence"
-        rel = ev.get("path")
-        p = Path(root) / rel if rel else None
-        if p is None or not p.is_file():
-            report(BAD, name, f"report missing: {rel}")
+        gid = g.get("id", "<missing>")
+        if g.get("status") != "VERIFIED":
+            report(BAD, f"gate {gid}", "status is not VERIFIED")
+        ev = g.get("evidence")
+        if not isinstance(ev, dict):
+            report(BAD, f"gate {gid} evidence", "mandatory evidence object missing")
+            continue
+        rel, expected_hash, expected_len = ev.get("path"), ev.get("sha256"), ev.get("byteLength")
+        if not isinstance(rel, str) or not rel or not isinstance(expected_hash, str) or len(expected_hash) != 64 or not isinstance(expected_len, int) or expected_len < 0:
+            report(BAD, f"gate {gid} evidence", "path, SHA-256, or byteLength malformed")
+            continue
+        base = Path(root).resolve()
+        p = (base / rel).resolve()
+        if base not in p.parents or not p.is_file():
+            report(BAD, f"gate {gid} evidence", f"missing or unsafe path: {rel}")
             continue
         data = p.read_bytes()
-        h = sha256(data)
-        if h != ev.get("sha256"):
-            report(BAD, name, f"{rel}: expected {ev.get('sha256')} got {h}")
-        elif len(data) != ev.get("byteLength"):
-            report(BAD, name, f"{rel}: expected {ev.get('byteLength')} bytes, got {len(data)}")
+        if sha256(data) != expected_hash:
+            report(BAD, f"gate {gid} evidence", f"{rel}: SHA-256 mismatch")
+        elif len(data) != expected_len:
+            report(BAD, f"gate {gid} evidence", f"{rel}: byteLength mismatch")
         else:
-            report(OK, name, f"{rel} ({len(data)} bytes)")
-    if missing:
-        pol = policy or m.get(POLICY_KEY, {})
-        required = pol.get("requireGateEvidence", False)
-        allow_pending = allow_pending_gate_evidence or pol.get("allowPendingGateEvidence", False)
-        if allow_pending:
-            report(OK, "gate evidence",
-                   f"{len(gates)} gates verified; reports tracked out-of-band for {missing}")
-        else:
-            report(BAD if required else WARN, "gate evidence",
-                   f"status is self-asserted for {missing}; manifest contains no report hashes")
+            report(OK, f"gate {gid} evidence", f"{rel} verified ({len(data)} bytes)")
 
 
 # ------------------------------------------------------------ documents
@@ -232,7 +232,10 @@ def check_roots(m, doc_hashes, policy=None, confirm_canonical_root=False):
             else:
                 good = False
                 report(BAD, field, f"expected {expected} ({scheme}), got {val}")
-        if pol.get("confirmCanonicalRoot", True):
+        if pol.get("confirmCanonicalRoot") is not True:
+            report(BAD, "canonical root policy", "confirmCanonicalRoot must be true")
+            good = False
+        else:
             report(OK, "roots", f"manifestSha256 == clusterStateRootSha256 confirmed by design ({scheme})")
         return expected if good else None
 
@@ -314,7 +317,7 @@ def candidate_messages(m):
     can_body = canonical(body)
     # Numina Provenance V1 signing transcript format
     numina_transcript = (
-        f"NUMINA-PROVENANCE-MANIFEST-V1\n{m.get('clusterStateRootSha256', ms)}\n".encode("utf-8")
+            f"NUMINA-PROVENANCE-MANIFEST-V1\n{root}\n".encode("utf-8")
         + can_body
     )
     msgs = {
@@ -334,56 +337,76 @@ def candidate_messages(m):
 
 def check_signatures(m, message_file, trusted, ossl=None, root=None, policy=None):
     ms = m.get("multiSignature", {})
-    pol = policy or m.get(POLICY_KEY)
-    if ms.get("algorithm") != "ed25519":
-        return report(BAD, "signature algorithm", str(ms.get("algorithm")))
-    if pol and pol.get("algorithm", "ed25519") != "ed25519":
-        return report(BAD, "policy algorithm", str(pol.get("algorithm")))
+    pol = policy
+    if not isinstance(trusted, dict) or trusted.get("version") != 1 or not isinstance(trusted.get("keys"), dict):
+        return report(BAD, "key pinning", "external version-1 trust store is required")
+    if not isinstance(pol, dict):
+        return report(BAD, "signature policy", "external policy file is required")
+    if m.get(POLICY_KEY) != pol:
+        return report(BAD, "signature policy binding", "manifest policy differs from independently supplied policy")
+    if pol.get("algorithm", "ed25519") != "ed25519" or ms.get("algorithm") != "ed25519":
+        return report(BAD, "signature algorithm", "manifest and policy must both require Ed25519")
+    required_roles = pol.get("requiredRoles")
+    if required_roles != ["authority", "guardian"] or pol.get("threshold") != 2:
+        return report(BAD, "signature policy", "must require authority + guardian with threshold 2")
+    if pol.get("allowPendingGateEvidence") is True:
+        return report(BAD, "signature policy", "allowPendingGateEvidence is prohibited")
+    pin_roles = [v.get("role") for v in trusted["keys"].values() if isinstance(v, dict)]
+    if sorted(pin_roles) != sorted(required_roles):
+        return report(BAD, "trust store roles", "trust store must contain exactly one Authority and one Guardian pin")
 
-    explicit = Path(message_file).read_bytes() if message_file else None
-    if explicit is not None:
-        cands = {"--message-file": explicit}
-    elif pol:
-        fmt = pol.get("messageFormat")
-        if fmt == "numina-v1 signing transcript":
-            cands = {"numina-v1 signing transcript": candidate_messages(m)["numina-v1 signing transcript"]}
-        elif fmt not in MESSAGE_FORMATS:
-            return report(BAD, "policy messageFormat", f"unsupported: {fmt}")
-        elif root is None:
-            return report(BAD, "signatures", "root did not verify; not checking signatures over it")
-        else:
-            cands = {f"{fmt} of recomputed root": MESSAGE_FORMATS[fmt](root)}
+    if pol.get("messageFormat") == "numina-v1 signing transcript":
+        expected_message = candidate_messages(m)["numina-v1 signing transcript"]
+    elif pol.get("messageFormat") in MESSAGE_FORMATS and root is not None:
+        expected_message = MESSAGE_FORMATS[pol["messageFormat"]](root)
     else:
-        cands = candidate_messages(m)
+        return report(BAD, "signature message", "unsupported format or unverified root")
+    if message_file:
+        supplied_message = Path(message_file).read_bytes()
+        if supplied_message != expected_message:
+            return report(BAD, "signature message", "supplied message does not exactly bind the verified manifest")
+    cands = {pol["messageFormat"]: expected_message}
 
-    # With a policy the threshold decides, so one bad signature is a warning;
-    # without one, every listed signature must verify.
-    sig_fail = WARN if pol else BAD
-    valid = {}  # fingerprint -> role, for signers that verify (and are pinned if pinning is on)
-
-    for s in ms.get("signers", []):
-        kid = s["keyId"]
+    valid_roles, seen_kids, seen_fingerprints = {}, set(), set()
+    signers = ms.get("signers", [])
+    if not isinstance(signers, list) or len(signers) != 2:
+        report(BAD, "signer count", "exactly two signer entries are required")
+        return
+    for signer in signers:
+        if not isinstance(signer, dict):
+            report(BAD, "signer", "entry must be an object")
+            continue
+        kid, claimed_role = signer.get("keyId"), signer.get("role")
+        if not isinstance(kid, str) or kid in seen_kids:
+            report(BAD, "signer identity", "missing or duplicate keyId")
+            continue
+        seen_kids.add(kid)
+        pin = trusted["keys"].get(kid)
+        if (not isinstance(pin, dict) or pin.get("role") not in required_roles
+                or not isinstance(pin.get("sha256"), str)
+                or len(pin["sha256"]) != 64
+                or any(ch not in "0123456789abcdef" for ch in pin["sha256"])):
+            report(BAD, f"{kid} trust pin", "not independently pinned to a required role and SHA-256 fingerprint")
+            continue
+        if claimed_role != pin["role"]:
+            report(BAD, f"{kid} role", "manifest role differs from external trust-store role")
+            continue
         try:
-            pub = serialization.load_pem_public_key(s["publicKeyPem"].encode())
+            pub = serialization.load_pem_public_key(signer["publicKeyPem"].encode("ascii"))
             if not isinstance(pub, Ed25519PublicKey):
-                report(BAD, f"{kid} key type", "not Ed25519")
-                continue
-            sig = bytes.fromhex(s["signatureHex"])
-        except Exception as e:  # noqa: BLE001
+                raise ValueError("not Ed25519")
+            sig = bytes.fromhex(signer["signatureHex"])
+        except Exception as e:
             report(BAD, f"{kid} parse", str(e))
             continue
-
         fp = public_fingerprint(pub)
-        if trusted is None:
-            report(WARN, f"{kid} key pinning", f"no trusted-keys file; fingerprint {fp}")
-            pinned = True
-        elif trusted.get(kid) == fp:
-            report(OK, f"{kid} key pinned", fp)
-            pinned = True
-        else:
-            report(BAD, f"{kid} key pinning", f"fingerprint {fp} not in trusted set")
-            pinned = False
-
+        if fp != pin["sha256"]:
+            report(BAD, f"{kid} key pinning", f"fingerprint {fp} does not match external pin")
+            continue
+        if fp in seen_fingerprints or pin["role"] in valid_roles:
+            report(BAD, f"{kid} signer uniqueness", "duplicate key or role")
+            continue
+        seen_fingerprints.add(fp)
         matched = []
         for label, msg in cands.items():
             try:
@@ -391,37 +414,21 @@ def check_signatures(m, message_file, trusted, ossl=None, root=None, policy=None
                 matched.append(label)
             except InvalidSignature:
                 pass
-
         if ossl is not None:
-            o_matched = [label for label, msg in cands.items()
-                         if ossl.verify(s["publicKeyPem"], sig, msg)]
-            if o_matched == matched:
-                report(OK, f"{kid} openssl cross-check",
-                       f"agrees: {'valid over ' + str(matched) if matched else 'invalid'}")
-            else:
-                report(BAD, f"{kid} openssl cross-check",
-                       f"disagrees: cryptography {matched}, openssl {o_matched}")
-
+            o_matched = [label for label, msg in cands.items() if ossl.verify(signer["publicKeyPem"], sig, msg)]
+            if o_matched != matched:
+                report(BAD, f"{kid} openssl cross-check", f"cryptography={matched}, openssl={o_matched}")
+                continue
         if matched:
-            report(OK, f"{kid} signature", f"valid over: {matched}")
-            if pinned:
-                valid.setdefault(fp, s.get("role"))
+            valid_roles[pin["role"]] = fp
+            report(OK, f"{kid} signature", f"valid and pinned as {pin['role']}")
         else:
-            report(sig_fail, f"{kid} signature", "no candidate message verified")
-
-    if pol:
-        need_roles = set(pol.get("requiredRoles", []))
-        threshold = pol.get("threshold", max(1, len(need_roles)))
-        kind = "valid pinned" if trusted is not None else "valid (unpinned)"
-        report(OK if len(valid) >= threshold else BAD, "signature threshold",
-               f"{len(valid)} distinct {kind} signer(s), need {threshold}")
-        have = set(valid.values())
-        report(OK if need_roles <= have else BAD, "required roles",
-               f"need {sorted(need_roles)}, valid signers cover {sorted(have)}")
-    else:
-        roles = {s["role"] for s in ms.get("signers", [])}
-        report(OK if {"authority", "guardian"} <= roles else BAD,
-               "required roles", f"present: {sorted(roles)}")
+            report(BAD, f"{kid} signature", "no permitted message verified")
+    for role in required_roles:
+        report(OK if role in valid_roles else BAD, f"required role {role}",
+               "pinned signature verified" if role in valid_roles else "missing or invalid")
+    report(OK if len(valid_roles) == 2 else BAD, "signature threshold",
+           f"{len(valid_roles)} distinct pinned roles verified; need 2")
 
 
 # ----------------------------------------------------------- timestamps
@@ -441,8 +448,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("manifest")
     ap.add_argument("--repo-root", default=".")
-    ap.add_argument("--trusted-keys")
-    ap.add_argument("--policy")
+    ap.add_argument("--trusted-keys", required=True, help="out-of-band trust store outside --repo-root")
+    ap.add_argument("--policy", required=True, help="independently supplied policy")
     ap.add_argument("--confirm-canonical-root", action="store_true")
     ap.add_argument("--allow-pending-gate-evidence", action="store_true")
     ap.add_argument("--message-file")
@@ -452,8 +459,17 @@ def main():
     a = ap.parse_args()
 
     m = load_manifest(a.manifest)
-    trusted = json.loads(Path(a.trusted_keys).read_text()) if a.trusted_keys else None
-    policy = json.loads(Path(a.policy).read_text(encoding="utf-8")) if a.policy else None
+    repo_root = Path(a.repo_root).resolve()
+    trust_path = Path(a.trusted_keys).resolve()
+    if repo_root == trust_path or repo_root in trust_path.parents:
+        report(BAD, "key pinning", "trust store must be outside the repository tree")
+        sys.exit(1)
+    policy_path = Path(a.policy).resolve()
+    if repo_root == policy_path or repo_root in policy_path.parents:
+        report(BAD, "signature policy", "policy file must be supplied from outside the repository tree")
+        sys.exit(1)
+    trusted = json.loads(trust_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+    policy = json.loads(policy_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
 
     ossl = None
     if a.openssl:

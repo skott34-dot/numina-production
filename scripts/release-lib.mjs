@@ -30,7 +30,8 @@ export const DEFAULT_PQ_SCHEMES=['ML-DSA-65','ML-DSA-87','SLH-DSA-SHA2-128s','SL
 export const schemeByName=name=>SCHEMES.find(s=>s.scheme.toLowerCase()===String(name).toLowerCase());
 export const schemeByAlg=alg=>SCHEMES.find(s=>s.alg===alg);
 export const keyidFor=scheme=>KEY_OWNER+'-'+scheme;
-export const schemeFromKeyid=keyid=>String(keyid).startsWith(KEY_OWNER+'-')?schemeByName(String(keyid).slice(KEY_OWNER.length+1)):undefined;
+export const GUARDIAN_KEYID='numina-guardian-ed25519';
+export const schemeFromKeyid=keyid=>keyid===GUARDIAN_KEYID?schemeByName('Ed25519'):String(keyid).startsWith(KEY_OWNER+'-')?schemeByName(String(keyid).slice(KEY_OWNER.length+1)):undefined;
 
 let falconModule;
 export async function falcon(){
@@ -90,7 +91,8 @@ export async function loadPrivateKey(file,{passphrase=process.env.NUMINA_SIGNING
   return {scheme:s,signer:msg=>sign(null,msg,key),publicKey:createPublicKey(key).export({type:'spki',format:'pem'})};
 }
 export const falconPublicFile=(s,publicKey)=>JSON.stringify({scheme:s.scheme,format:'raw-base64',implementation:'@noble/post-quantum',preStandard:true,publicKey:Buffer.from(publicKey).toString('base64')},null,2)+'\n';
-export const publicKeyFileName=s=>keyidFor(s.scheme)+(s.impl==='noble'?'.pub.json':'.pub.pem');
+export const publicKeyFileName=(s,keyid=keyidFor(s.scheme))=>keyid+(s.impl==='noble'?'.pub.json':'.pub.pem');
+export const spkiSha256=pem=>sha256(createPublicKey(pem).export({type:'spki',format:'der'}));
 export const privateKeyFileName=s=>keyidFor(s.scheme)+(s.impl==='noble'?'.key.json':'.key.pem');
 
 export async function generateKeyPair(s){

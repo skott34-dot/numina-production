@@ -42,10 +42,14 @@ jobs:
         run: npm run build
 
       - name: Verify signed release attestation
-        # Fails the deploy unless release-evidence/numina-<version>-release.dsse.json and
-        # release-evidence/pubkeys/SKOTT34-Ed25519.pub.pem exist, every dist/client and
-        # dist/server digest matches the signed statement, and every committed key verifies.
-        run: node scripts/release-verify.mjs
+        # The external trust policy is injected as a protected environment secret. It contains
+        # public-key fingerprints only; no private key material is stored in GitHub.
+        env:
+          NUMINA_RELEASE_TRUST_POLICY_JSON: ${{ secrets.NUMINA_RELEASE_TRUST_POLICY_JSON }}
+        run: |
+          test -n "$NUMINA_RELEASE_TRUST_POLICY_JSON" || { echo '::error::NUMINA_RELEASE_TRUST_POLICY_JSON is required; release held'; exit 1; }
+          printf '%s' "$NUMINA_RELEASE_TRUST_POLICY_JSON" > "$RUNNER_TEMP/numina-release-trust-policy.json"
+          node scripts/release-verify.mjs --trust-policy "$RUNNER_TEMP/numina-release-trust-policy.json"
 
       - name: Verify release pins and tests
         run: |
