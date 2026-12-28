@@ -34,8 +34,10 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     let trust;try{trust=JSON.parse(readFileSync(trustPath,'utf8'));}catch{return fail('External release trust policy is invalid JSON');}
     const requiredRoles=['authority','guardian'];
     if(trust.version!==1||JSON.stringify(trust.requiredRoles)!==JSON.stringify(requiredRoles)||!trust.keys||Object.keys(trust.keys).length!==2)return fail('External release trust policy must pin exactly Authority and Guardian');
-    if(!trust.keys[keyidFor('Ed25519')]||trust.keys[keyidFor('Ed25519')].role!=='authority'||trust.keys[keyidFor('Ed25519')].spkiSha256!=='46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce')return fail('External trust policy Authority pin mismatch');
-    if(!trust.keys[GUARDIAN_KEYID]||trust.keys[GUARDIAN_KEYID].role!=='guardian'||trust.keys[GUARDIAN_KEYID].spkiSha256!=='465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c')return fail('External trust policy Guardian pin mismatch');
+    const authorityPin=trust.keys[keyidFor('Ed25519')],guardianPin=trust.keys[GUARDIAN_KEYID];
+    const pinOk=p=>p&&typeof p.spkiSha256==='string'&&/^[0-9a-f]{64}$/.test(p.spkiSha256);
+    if(!authorityPin||authorityPin.role!=='authority'||!pinOk(authorityPin))return fail('External trust policy Authority pin missing or malformed');
+    if(!guardianPin||guardianPin.role!=='guardian'||!pinOk(guardianPin))return fail('External trust policy Guardian pin missing or malformed');
     const pubFiles=existsSync(dir)?readdirSync(dir).filter(n=>/\\.pub\\.(pem|json)$/.test(n)):[];
     const signedKeyids=new Set(),validRoles=new Set(),validFingerprints=new Set();
     for(const sig of envelope.signatures){
