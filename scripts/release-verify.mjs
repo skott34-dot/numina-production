@@ -5,7 +5,7 @@
 // The verifier recomputes all dist/client and dist/server digests and the source-tree digest.
 // --signatures-only skips build digests but still enforces both roles and external key pins.
 // --digests-only is diagnostic only and is not a release-acceptance result.
-import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync,realpathSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ROOT,PAYLOAD_TYPE,STATEMENT_TYPE,PUBKEY_DIR,pae,sha256,collectSubjects,sourceTree,releasePaths,schemeFromKeyid,publicKeyFileName,keyidFor,verifySignature,parseArgs,GUARDIAN_KEYID,spkiSha256} from './release-lib.mjs';
@@ -28,7 +28,7 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     if(!readFileSync(committed).equals(payload))report.errors.push('Committed statement differs from the signed payload');
     const message=pae(PAYLOAD_TYPE,payload),dir=path.resolve(root,pubkeyDir||PUBKEY_DIR);
     if(!trustPolicyPath||!existsSync(path.resolve(trustPolicyPath)))return fail('External release trust policy missing');
-    const trustPath=path.resolve(trustPolicyPath),rootPath=path.resolve(root);
+    const trustPath=realpathSync(path.resolve(trustPolicyPath)),rootPath=realpathSync(path.resolve(root));
     if(trustPath===rootPath||trustPath.startsWith(rootPath+path.sep))return fail('Release trust policy must be outside the repository tree');
     let trust;try{trust=JSON.parse(readFileSync(trustPath,'utf8'));}catch{return fail('External release trust policy is invalid JSON');}
     const requiredRoles=['authority','guardian'];
