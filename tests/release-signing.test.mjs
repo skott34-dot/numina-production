@@ -70,6 +70,8 @@ test('every supported scheme signs, verifies and detects tampering (throwaway ke
     }
     const noEd=JSON.parse(original);noEd.signatures=noEd.signatures.filter(s=>s.keyid!=='SKOTT34-Ed25519');writeFileSync(envFile,JSON.stringify(noEd));
     assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/authority signature/i);
+    const noGuardian=JSON.parse(original);noGuardian.signatures=noGuardian.signatures.filter(s=>s.keyid!=='numina-guardian-ed25519');writeFileSync(envFile,JSON.stringify(noGuardian));
+    assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/guardian signature/i);
     const dropPq=JSON.parse(original);dropPq.signatures=dropPq.signatures.filter(s=>s.keyid!=='SKOTT34-ML-DSA-65');writeFileSync(envFile,JSON.stringify(dropPq));
     assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/SKOTT34-ML-DSA-65\.pub\.pem has no signature/);
     writeFileSync(envFile,original);
