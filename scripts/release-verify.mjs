@@ -38,7 +38,7 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     const pinOk=p=>p&&typeof p.spkiSha256==='string'&&/^[0-9a-f]{64}$/.test(p.spkiSha256);
     if(!authorityPin||authorityPin.role!=='authority'||!pinOk(authorityPin))return fail('External trust policy Authority pin missing or malformed');
     if(!guardianPin||guardianPin.role!=='guardian'||!pinOk(guardianPin))return fail('External trust policy Guardian pin missing or malformed');
-    const pubFiles=existsSync(dir)?readdirSync(dir).filter(n=>/\\.pub\\.(pem|json)$/.test(n)):[];
+    const pubFiles=existsSync(dir)?readdirSync(dir).filter(n=>n.endsWith('.pub.pem')||n.endsWith('.pub.json')):[];
     const signedKeyids=new Set(),validRoles=new Set(),validFingerprints=new Set();
     for(const sig of envelope.signatures){
       const s=schemeFromKeyid(sig.keyid),entry={keyid:sig.keyid,role:sig.role??null,scheme:s?.scheme??null,status:'fail'};report.signatures.push(entry);
@@ -67,7 +67,7 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
       if(s.preStandard)entry.note='pre-standard scheme (FIPS 206 not final); optional';
     }
     for(const role of requiredRoles)if(!validRoles.has(role))report.errors.push('Required '+role+' signature is missing or invalid');
-    for(const n of pubFiles){const keyid=n.replace(/\\.pub\\.(pem|json)$/,'');if(!signedKeyids.has(keyid))report.errors.push('Committed public key '+n+' has no signature in the envelope');}
+    for(const n of pubFiles){const keyid=n.slice(0,n.lastIndexOf('.pub.'));if(!signedKeyids.has(keyid))report.errors.push('Committed public key '+n+' has no signature in the envelope');}
   }
   if(signaturesOnly){report.statementSha256=sha256(payload);report.ok=report.errors.length===0;return report;}
   let statement;try{statement=JSON.parse(payload);}catch{return fail('Statement payload is not JSON');}
