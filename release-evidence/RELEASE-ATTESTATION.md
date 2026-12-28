@@ -30,10 +30,13 @@ quantum attack on Ed25519. FN-DSA (Falcon) is pre-standard (FIPS 206 not final) 
 - Post-deploy changes, rollbacks or edits made in the Cloudflare dashboard.
 
 ## How to verify
-1. Check out the commit, `npm ci`, `npm run build`.
-2. `node scripts/release-verify.mjs`. It recomputes every dist digest, checks the source tree
-   digest, and verifies every signature with a committed public key. It exits 0 only if the
-   Ed25519 signature verifies, every present signature verifies, and every committed public key
-   has a signature. CI runs this step before deploy (`.github/workflows/deploy-cloudflare.yml`).
-3. Signatures only (no build): `node scripts/release-verify.mjs --signatures-only`.
-4. Compare the public key fingerprints with the ones Sam recorded out of band.
+1. Check out the exact commit, `npm ci`, and `npm run build`.
+2. Obtain the release trust policy from the independently controlled key-custody record, outside
+   the checkout. Verify with `node scripts/release-verify.mjs --trust-policy /secure/path/policy.json`.
+3. The verifier requires both independently pinned Authority and Guardian Ed25519 signatures,
+   verifies every committed optional PQ signature, and recomputes every artifact and source-tree
+   digest. Missing policy, missing signer, pin mismatch, or digest drift fails closed.
+4. Signature-only verification uses the same external policy:
+   `node scripts/release-verify.mjs --signatures-only --trust-policy /secure/path/policy.json`.
+5. The CI deployment workflow obtains the protected `NUMINA_RELEASE_TRUST_POLICY_JSON` secret
+   and holds deployment if it is absent.
