@@ -2,7 +2,9 @@
 
 Files: `release-evidence/numina-<version>-release.statement.json` (in-toto Statement v1),
 `release-evidence/numina-<version>-release.dsse.json` (DSSE envelope, payloadType
-`application/vnd.in-toto+json`), `release-evidence/pubkeys/SKOTT34-<scheme>.pub.(pem|json)`.
+`application/vnd.in-toto+json`), and role-specific public keys under
+`release-evidence/pubkeys/` including `SKOTT34-Ed25519.pub.pem` and
+`numina-guardian-ed25519.pub.pem`.
 
 ## What every signature covers
 Each signature (Ed25519, ML-DSA, SLH-DSA, FN-DSA) signs the DSSE pre-authentication encoding of
