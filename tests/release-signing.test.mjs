@@ -26,7 +26,7 @@ function fixture(){
   writeFileSync(trustPolicyPath,JSON.stringify({version:1,requiredRoles:['authority','guardian'],keys:{
     'SKOTT34-Ed25519':{role:'authority',spkiSha256:fingerprint(path.join(keys,'ed25519.pem'))},
     'numina-guardian-ed25519':{role:'guardian',spkiSha256:fingerprint(path.join(keys,'guardian.pem'))}
-  }},null,2));
+  }}));
   return {root,keys,ed:path.join(keys,'ed25519.pem'),guardian:path.join(keys,'guardian.pem'),trustPolicyPath,cleanup(){rmSync(root,{recursive:true,force:true});rmSync(keys,{recursive:true,force:true});}};
 }
 const quiet=()=>{};
