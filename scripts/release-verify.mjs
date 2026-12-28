@@ -22,7 +22,9 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     let envelope;try{envelope=JSON.parse(readFileSync(envFile,'utf8'));}catch{return fail('DSSE envelope is not valid JSON');}
     if(envelope.payloadType!==PAYLOAD_TYPE)return fail('Unexpected payloadType');
     if(!Array.isArray(envelope.signatures)||!envelope.signatures.length)return fail('Envelope has no signatures');
-    payload=Buffer.from(envelope.payload||'','base64');
+    if(typeof envelope.payload!=='string')return fail('Envelope payload must be base64 text');
+    payload=Buffer.from(envelope.payload,'base64');
+    if(payload.toString('base64')!==envelope.payload)return fail('Envelope payload base64 is not canonical');
     const committed=path.resolve(root,statementPath||paths.statement);
     if(!existsSync(committed))return fail('Committed release statement missing: '+path.relative(root,committed));
     if(!readFileSync(committed).equals(payload))report.errors.push('Committed statement differs from the signed payload');
@@ -41,6 +43,11 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     const pubFiles=existsSync(dir)?readdirSync(dir).filter(n=>n.endsWith('.pub.pem')||n.endsWith('.pub.json')):[];
     const signedKeyids=new Set(),validRoles=new Set(),validFingerprints=new Set();
     for(const sig of envelope.signatures){
+      if(!sig||typeof sig!=='object'||typeof sig.keyid!=='string'||typeof sig.sig!=='string'){
+        report.errors.push('Malformed DSSE signature entry');continue;
+      }
+      const signatureBytes=Buffer.from(sig.sig,'base64');
+      if(signatureBytes.toString('base64')!==sig.sig){report.errors.push('Non-canonical signature base64 for '+sig.keyid);continue;}
       const s=schemeFromKeyid(sig.keyid),entry={keyid:sig.keyid,role:sig.role??null,scheme:s?.scheme??null,status:'fail'};report.signatures.push(entry);
       if(!s){entry.reason='Unknown keyid';report.errors.push('Unknown signature keyid '+sig.keyid);continue;}
       if(signedKeyids.has(sig.keyid)){entry.reason='Duplicate keyid';report.errors.push('Duplicate signature '+sig.keyid);continue;}
@@ -59,7 +66,7 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
           if(validFingerprints.has(fp)){entry.reason='Same key used for multiple roles';report.errors.push('Authority and Guardian keys are not distinct');continue;}
           validFingerprints.add(fp);
         }
-        if(await verifySignature(s,publicText,message,Buffer.from(sig.sig,'base64'))){
+        if(await verifySignature(s,publicText,message,signatureBytes)){
           entry.status='pass';
           if(requiredRole)validRoles.add(requiredRole);
         }else{entry.reason='Signature does not verify';report.errors.push(sig.keyid+' signature does not verify');}
