@@ -1,9 +1,10 @@
-// Signs the release statement into a DSSE envelope (one signature per key; Ed25519 required).
-// Run on the key holder's own machine. Private keys are read only from the paths given and are
-// never printed, copied or written. Only public keys are printed (and, with --write-pubkeys,
-// written to release-evidence/pubkeys/).
-//   node scripts/release-sign.mjs --key <ed25519.pem> --keyid SKOTT34-Ed25519 [--key <pq.pem> --keyid SKOTT34-ML-DSA-65 ...]
-//   node scripts/release-sign.mjs --key <ed25519.pem> --key-dir <dir with SKOTT34-*.key.pem|json> [--write-pubkeys]
+// Signs the exact release statement into a DSSE envelope. Authority and Guardian Ed25519
+// signatures are both mandatory; supplemental PQ keys may be supplied through --key-dir.
+// Run on the authorized key holders' machines. Private keys are read only from supplied paths,
+// never printed, copied, or written. Only public keys are printed/written.
+//   node scripts/release-sign.mjs --key <authority.pem> --keyid SKOTT34-Ed25519 --role authority
+//     --key <guardian.pem> --keyid numina-guardian-ed25519 --role guardian
+//     --key-dir <PQ-only-key-dir> --write-pubkeys
 // Optional: --statement <path> --out <path>; NUMINA_SIGNING_KEY_PASSPHRASE for encrypted PEM.
 import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
