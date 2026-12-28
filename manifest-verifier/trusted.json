@@ -1,4 +1,13 @@
 {
-  "skott34-ed25519": "46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce",
-  "numina-guardian-ed25519": "465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c"
+  "version": 1,
+  "keys": {
+    "skott34-ed25519": {
+      "role": "authority",
+      "sha256": "46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce"
+    },
+    "numina-guardian-ed25519": {
+      "role": "guardian",
+      "sha256": "465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c"
+    }
+  }
 }
