@@ -1,12 +1,10 @@
-// Verifies the release: recomputes every dist/client and dist/server digest against the signed
-// statement, checks the source tree digest, and verifies every DSSE signature whose public key is
-// committed under release-evidence/pubkeys/. Exit 0 only if everything matches:
-//  - Ed25519 signature and public key present and valid (required);
-//  - every present signature with a committed public key verifies (ML-DSA, SLH-DSA, FN-DSA);
-//  - every committed public key has a signature.
-//   node scripts/release-verify.mjs [--envelope <path>] [--statement <path>] [--pubkeys <dir>] [--digests-only | --signatures-only]
-// --signatures-only checks the envelope signatures and committed public keys without a dist build
-// (used by the Windows signing kit); CI runs the full check.
+// Verifies a release against an independently supplied trust policy:
+//   node scripts/release-verify.mjs --trust-policy <out-of-repo-policy.json>
+// Authority + Guardian Ed25519 signatures are mandatory, distinct and independently pinned.
+// Every present supplemental PQ signature and every committed public key must also verify.
+// The verifier recomputes all dist/client and dist/server digests and the source-tree digest.
+// --signatures-only skips build digests but still enforces both roles and external key pins.
+// --digests-only is diagnostic only and is not a release-acceptance result.
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -26,7 +24,8 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     if(!Array.isArray(envelope.signatures)||!envelope.signatures.length)return fail('Envelope has no signatures');
     payload=Buffer.from(envelope.payload||'','base64');
     const committed=path.resolve(root,statementPath||paths.statement);
-    if(existsSync(committed)&&!readFileSync(committed).equals(payload))report.errors.push('Committed statement differs from the signed payload');
+    if(!existsSync(committed))return fail('Committed release statement missing: '+path.relative(root,committed));
+    if(!readFileSync(committed).equals(payload))report.errors.push('Committed statement differs from the signed payload');
     const message=pae(PAYLOAD_TYPE,payload),dir=path.resolve(root,pubkeyDir||PUBKEY_DIR);
     if(!trustPolicyPath||!existsSync(path.resolve(trustPolicyPath)))return fail('External release trust policy missing');
     const trustPath=path.resolve(trustPolicyPath),rootPath=path.resolve(root);
