@@ -13,7 +13,8 @@ the exact statement bytes. The statement records:
   `dist/server` (the Worker bundle) produced by `npm run build`, sorted by path.
 - **Source tree**: sha256 over `git ls-tree -r --full-tree HEAD`, excluding the statement,
   envelope and `release-evidence/pubkeys/`, plus the commit and git tree ids for reference.
-- Version, builder label (`local`), timestamp and the key label `SKOTT34-Ed25519`.
+- Version, builder identity and invocation metadata (GitHub Actions run URL and workflow/source
+  identity when produced in Actions; otherwise explicitly `local`), timestamp and key label.
 
 All schemes cover the same bytes; the post-quantum signatures add resistance to a future
 quantum attack on Ed25519. FN-DSA (Falcon) is pre-standard (FIPS 206 not final) and optional.
