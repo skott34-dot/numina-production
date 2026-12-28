@@ -1,0 +1,8 @@
+{
+  "scanner": "src/sentinel-v3.mjs",
+  "version": "0.4.0-v3-provenance",
+  "sha256": "e252aeac670ac8443e7ae2a5ac54e4eb7faea0d34c3a130a4689104907828603",
+  "bytes": 4970,
+  "frozen_at": "2026-12-27",
+  "protocol": "Freeze before fresh external gate (AgentDojo agent loop + fresh indirect dataset). No tuning after freeze; any change is v4 with new freeze. Development results on seen datasets are not held-out."
+}

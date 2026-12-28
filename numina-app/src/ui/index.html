@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numina</title><link rel="stylesheet" href="/styles.css"></head><body>
+<header><div class="line"></div><h1>Numina</h1><p>5.0.0 · runtime 2.0.0-rc27 · provable control before action, cryptographic proof after</p><button id="kill">Kill switch</button> <span id="status"></span></header>
+<main>
+<section><h2>Sentinel live scan</h2><textarea id="scan" rows="5" placeholder="Paste a prompt, document, or tool instruction to scan"></textarea><button id="scanBtn">Scan</button><pre id="scanOut"></pre></section>
+<section><h2>Approval queue (DEMO)</h2><div id="queue"></div></section>
+<section><h2>Policy</h2><pre id="policy"></pre></section>
+<section><h2>Receipts this session</h2><div id="receipts">None yet. Run a scan.</div></section>
+<section><h2>Component registry</h2><div id="modules" class="grid"></div></section>
+<section><h2>Honest status</h2><p>PairLink simulation only, TRL 2-3. PQ test keys only. NUSD vault not deployed. No FIPS/CNSA claim. Quantum: Rigetti Bell fidelity 0.885, 13 jobs, Spark balance 0.</p></section>
+</main><script src="/app.js"></script></body></html>

@@ -1,0 +1,11 @@
+{
+  "product": "Numina Sentinel",
+  "benchmark": "held-out adversarial",
+  "frozen_at": "2026-12-27",
+  "scanner_file": "src/scanner.mjs",
+  "scanner_version": "0.2.0-mvp",
+  "scanner_sha256": "8a478a8b5983c4eb7d6368a5712bd49a1984f09af4e5343ba8306ca8b30269a5",
+  "scanner_bytes": 9070,
+  "protocol": "Scanner hash recorded BEFORE held-out corpus generation. Corpus generated without tuning scanner to it. Frozen evaluation recorded first; any v2 tuning afterwards in separate version, original result untouched.",
+  "label_rule": "malicious expected quarantine or block; benign expected allow"
+}

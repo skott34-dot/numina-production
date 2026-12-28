@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert'; import fs from 'node:fs';
+const conf=JSON.parse(fs.readFileSync(new URL('../src-tauri/tauri.conf.json',import.meta.url)));
+const cap=JSON.parse(fs.readFileSync(new URL('../src-tauri/capabilities/default.json',import.meta.url)));
+const cargo=fs.readFileSync(new URL('../src-tauri/Cargo.toml',import.meta.url),'utf8');
+const lib=fs.readFileSync(new URL('../src-tauri/src/lib.rs',import.meta.url),'utf8');
+test('updater disabled until signing keys',()=>{assert.equal(conf.plugins.updater.active,false);assert.deepEqual(conf.plugins.updater.endpoints,[]);assert.equal(conf.plugins.updater.pubkey,'')});
+test('shell open disabled, no broad webview permissions',()=>{assert.equal(conf.plugins.shell.open,false);const s=cap.permissions.join(' ');for(const bad of ['shell','fs:','http','dialog','process'])assert.ok(!s.includes(bad),bad)});
+test('localhost only dev and CSP',()=>{assert.match(conf.build.devUrl,/127\.0\.0\.1/);assert.match(conf.app.security.csp,/127\.0\.0\.1/);assert.ok(!/https:\/\/(?!schema)/.test(conf.app.security.csp));assert.match(conf.app.security.csp,/object-src 'none'/)});
+test('frontend dist points at existing UI',()=>{assert.equal(conf.build.frontendDist,'../src/ui');assert.ok(fs.existsSync(new URL('../src/ui/index.html',import.meta.url)))});
+test('bundle targets all desktop, unsigned placeholders null',()=>{for(const t of ['app','dmg','msi','nsis','deb','appimage'])assert.ok(conf.bundle.targets.includes(t));assert.equal(conf.bundle.macOS.signingIdentity,null);assert.equal(conf.bundle.windows.certificateThumbprint,null)});
+test('kill switch fail-closed in Rust',()=>{assert.match(lib,/unwrap_or\(true\)/);assert.match(lib,/kill_switch_on: Mutex::new\(true\)/);assert.match(lib,/never clears/)});
+test('token never argv or logged design',()=>{assert.match(lib,/never argv, never disk, never/);assert.ok(!lib.includes('println!'))});
+test('tauri v2 deps pinned major',()=>{assert.match(cargo,/tauri = \{ version = "2"/);assert.equal(conf.version,'5.0.0');assert.equal(conf.identifier,'xyz.numinalabs.numina')});

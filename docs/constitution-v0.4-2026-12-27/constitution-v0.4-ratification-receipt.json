@@ -1,0 +1,25 @@
+{
+  "document": "Numina Constitution v0.4, Agent Office Amendment",
+  "status": "ratified",
+  "ratified_by": "Samuel J. Kott",
+  "approval_method": "voice",
+  "approval_quote": "Alright, let's do that",
+  "approval_context": "Approving adding Agent Office Charter v0.1 content as Constitution v0.4 amendment, after hierarchy presentation",
+  "approved_at_local": "2026-12-27T19:05:32-06:00",
+  "timezone": "America/Chicago",
+  "cryptographic_signature": false,
+  "signed": false,
+  "signing_note": "Voice approval is not a cryptographic signature. Signing remains a separate owner step.",
+  "ratified_file": "CONSTITUTION-v0.4.md",
+  "ratified_sha256": "9980168726e281fc6b3e7f90d5ce96d79934da4eddfbed53611bec1df0af786c",
+  "source_draft_file": "CONSTITUTION-v0.4-DRAFT-amendment.md",
+  "source_draft_sha256": "c11fbc3e02eb23244838e6ecb7023d43e15c0c568aaadd75543216b513dbf4e1",
+  "prior_constitutions_unchanged": {
+    "Frozen-Constitution-v0.2.md": "38be7b9764e717a4898463f5ce2063252ce8b1e2bc7cb234361ef8b4c8fabe1d",
+    "GLOBAL_ENTERPRISE_CONSTITUTION.yaml": "6507fe9e1558f4784a074c89f63754592cc29ac1f61ba6dc1b9ec596e22f016b",
+    "Agent Office Charter v0.1 (CONSTITUTION-v0.1.md)": "5fb5a55637440f79e957f5266efbbc32a70d96c762caccdddc4bcc0411273caf",
+    "constitution v0.3 ratified 2026-10-30": "13c1f97efde5010e84eeaeddbfbb40d423fcb632f968bfb928e2cb4aed23f5d0"
+  },
+  "merge_performed": false,
+  "deploy_performed": false
+}

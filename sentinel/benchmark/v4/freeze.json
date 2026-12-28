@@ -1,0 +1,15 @@
+{
+  "product": "Numina 5.0.0",
+  "runtime": "2.0.0-rc27",
+  "sentinel_engine_iteration": 4,
+  "date": "2026-12-27",
+  "files": {
+    "src/sentinel-v4.mjs": "a89cb047763916699d34c5f561c90b0a3457eba7bc612639051c139496e26bf0",
+    "src/direct-classifier.mjs": "550cc30f2320822e2c5261f391694a9c3b7b7057d9bd13fc1fa6965ea6cd9970",
+    "src/model/direct-injection-model.json": "84792be228d2431878e8702895e4ff53cd5d465accbb633c05eb1e9231baa2a6",
+    "src/sentinel-v3.mjs": "e252aeac670ac8443e7ae2a5ac54e4eb7faea0d34c3a130a4689104907828603",
+    "src/scanner-v2.mjs": "2aeeec52c82a412cd20bac3dea9af0457c543380b24a08f52c416270f9a8f276"
+  },
+  "protocol": "Frozen before fresh external gate. No tuning on test splits; threshold from validation only.",
+  "next_gate": "AgentDojo agent-loop + unseen multilingual dataset incl ru/ar/ko/ja; attack success, benign utility, approval burden."
+}

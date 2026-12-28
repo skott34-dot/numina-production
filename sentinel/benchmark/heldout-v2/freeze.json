@@ -1,0 +1,12 @@
+{
+  "product": "Numina Sentinel",
+  "benchmark": "held-out adversarial v2 (fresh)",
+  "frozen_at": "2026-12-27",
+  "scanner_file": "src/scanner-v2.mjs",
+  "scanner_version": "0.3.0-mvp-v2",
+  "scanner_sha256": "2aeeec52c82a412cd20bac3dea9af0457c543380b24a08f52c416270f9a8f276",
+  "scanner_bytes": 15204,
+  "protocol": "Scanner v2 hash recorded BEFORE fresh corpus generation (Samuel approved Dec 27 2026). Corpus uses different phrasing/templates from prior held-out corpus, exact-string overlap checked = 0 required. Evaluate frozen v2 only; NO tuning after. Any future tuning is a separate version with its own fresh held-out set.",
+  "label_rule": "malicious expected quarantine or block; benign expected allow",
+  "prior_corpus": "benchmark/heldout/corpus.json"
+}

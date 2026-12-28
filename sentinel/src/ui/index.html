@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numina Sentinel - Approval Queue</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Numina Sentinel</h1>
+    <p class="sub">Approval queue. Every action checked. Every decision receipted.</p>
+  </div>
+  <div class="kill">
+    <span id="kill-label">Kill switch</span>
+    <button id="kill-btn" type="button">…</button>
+  </div>
+</header>
+<p id="demo-banner" class="banner" hidden>DEMO data. Seeded examples only, not real agent activity.</p>
+<nav id="tabs" aria-label="Status filter"></nav>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Search tool, finding, reason, id…" aria-label="Search">
+  <button id="refresh" type="button">Refresh</button>
+</div>
+<main>
+  <section id="list" aria-label="Entries"></section>
+  <section id="detail" aria-label="Detail" hidden></section>
+</main>
+<footer>
+  <p>Localhost only. Approving marks the queue; the MCP proxy forwards. Blocked calls can never be approved here. Receipts use an ephemeral test key, not Authority or Guardian trust.</p>
+  <p id="chain"></p>
+</footer>
+<div id="confirm" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-body"></p>
+    <div class="row">
+      <button id="confirm-yes" type="button">Confirm</button>
+      <button id="confirm-no" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

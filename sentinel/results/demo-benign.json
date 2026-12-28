@@ -1,0 +1,12 @@
+{
+  "product": "Numina AI Antivirus MVP",
+  "version": "0.1.0-mvp",
+  "source": "fixtures/benign.txt",
+  "input_sha256": "2afbdef9e1297224ce17bc5a8bd09da131d0a6ebc2ba4024e9106934fd142bcc",
+  "input_bytes": 83,
+  "risk_score": 0,
+  "verdict": "allow",
+  "action": "Allow, log receipt",
+  "findings": [],
+  "limits": "Pattern/policy MVP. Not traditional malware antivirus. No 100% protection claim."
+}

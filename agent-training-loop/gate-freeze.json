@@ -1,0 +1,1 @@
+{"frozen":"2026-12-27","gate":"agent-training-loop frozen gate v1","rule":"Agents cannot edit the gate. A changed gate needs a new freeze record and Samuel approval. Loop fails closed on hash mismatch.","sha256":"cee4c054b12aa79cab600a043e11e2002b948119f44b2ef2e6417659a08adc3a","tasks":10}

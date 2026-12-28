@@ -1,0 +1,16 @@
+import assert from 'node:assert';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const base = new URL('../', import.meta.url);
+const freeze = JSON.parse(readFileSync(new URL('benchmark/heldout-v2/freeze.json', base)));
+const hash = createHash('sha256').update(readFileSync(new URL('src/scanner-v2.mjs', base))).digest('hex');
+assert.equal(hash, freeze.scanner_sha256, 'frozen v2 hash unchanged');
+const r = JSON.parse(readFileSync(new URL('benchmark/heldout-v2/external-results.json', base)));
+assert.equal(r.scanner_sha256, freeze.scanner_sha256);
+assert.equal(r.tuning_after, false);
+const o = r.overall;
+assert.equal(o.tp + o.fp + o.tn + o.fn, o.n);
+assert.equal(r.failures.length, o.fp + o.fn);
+assert.ok(r.provenance.every(p => p.license && p.url), 'provenance license+url');
+assert.ok(r.failures.every(f => f.id && f.input_sha256 && !('text' in f)), 'no raw text stored');
+console.log('external benchmark tests pass');

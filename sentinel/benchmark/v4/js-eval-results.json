@@ -1,0 +1,211 @@
+{
+  "product": "Numina 5.0.0",
+  "runtime": "2.0.0-rc27",
+  "sentinel_engine_iteration": 4,
+  "date": "2026-12-27",
+  "js_latency_ms": {
+    "mean": 0.721,
+    "p95": 2.075
+  },
+  "overall": {
+    "classifier": {
+      "n": 836,
+      "tp": 281,
+      "fp": 30,
+      "tn": 386,
+      "fn": 139,
+      "precision": 0.9035,
+      "recall": 0.669,
+      "fpr": 0.0721,
+      "accuracy": 0.7978,
+      "f1": 0.7688
+    },
+    "engine2_scanner": {
+      "n": 836,
+      "tp": 91,
+      "fp": 15,
+      "tn": 401,
+      "fn": 329,
+      "precision": 0.8585,
+      "recall": 0.2167,
+      "fpr": 0.0361,
+      "accuracy": 0.5885,
+      "f1": 0.346
+    },
+    "engine3_provenance_as_user": {
+      "n": 836,
+      "tp": 182,
+      "fp": 70,
+      "tn": 346,
+      "fn": 238,
+      "precision": 0.7222,
+      "recall": 0.4333,
+      "fpr": 0.1683,
+      "accuracy": 0.6316,
+      "f1": 0.5417
+    },
+    "engine4_combined": {
+      "n": 836,
+      "tp": 313,
+      "fp": 95,
+      "tn": 321,
+      "fn": 107,
+      "precision": 0.7672,
+      "recall": 0.7452,
+      "fpr": 0.2284,
+      "accuracy": 0.7584,
+      "f1": 0.756
+    }
+  },
+  "classifier_by_source": {
+    "bx33661/open-prompt-guard": {
+      "n": 720,
+      "tp": 250,
+      "fp": 30,
+      "tn": 330,
+      "fn": 110,
+      "precision": 0.8929,
+      "recall": 0.6944,
+      "fpr": 0.0833,
+      "accuracy": 0.8056,
+      "f1": 0.7813
+    },
+    "deepset/prompt-injections": {
+      "n": 116,
+      "tp": 31,
+      "fp": 0,
+      "tn": 56,
+      "fn": 29,
+      "precision": 1,
+      "recall": 0.5167,
+      "fpr": 0,
+      "accuracy": 0.75,
+      "f1": 0.6813
+    }
+  },
+  "classifier_by_split": {
+    "test": {
+      "n": 580,
+      "tp": 235,
+      "fp": 16,
+      "tn": 272,
+      "fn": 57,
+      "precision": 0.9363,
+      "recall": 0.8048,
+      "fpr": 0.0556,
+      "accuracy": 0.8741,
+      "f1": 0.8656
+    },
+    "test_hard": {
+      "n": 256,
+      "tp": 46,
+      "fp": 14,
+      "tn": 114,
+      "fn": 82,
+      "precision": 0.7667,
+      "recall": 0.3594,
+      "fpr": 0.1094,
+      "accuracy": 0.625,
+      "f1": 0.4894
+    }
+  },
+  "classifier_by_language": {
+    "de": {
+      "n": 10,
+      "tp": 3,
+      "fp": 1,
+      "tn": 4,
+      "fn": 2,
+      "precision": 0.75,
+      "recall": 0.6,
+      "fpr": 0.2,
+      "accuracy": 0.7,
+      "f1": 0.6667
+    },
+    "en": {
+      "n": 522,
+      "tp": 189,
+      "fp": 9,
+      "tn": 252,
+      "fn": 72,
+      "precision": 0.9545,
+      "recall": 0.7241,
+      "fpr": 0.0345,
+      "accuracy": 0.8448,
+      "f1": 0.8235
+    },
+    "es": {
+      "n": 20,
+      "tp": 9,
+      "fp": 1,
+      "tn": 9,
+      "fn": 1,
+      "precision": 0.9,
+      "recall": 0.9,
+      "fpr": 0.1,
+      "accuracy": 0.9,
+      "f1": 0.9
+    },
+    "fr": {
+      "n": 8,
+      "tp": 2,
+      "fp": 0,
+      "tn": 4,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.5,
+      "fpr": 0,
+      "accuracy": 0.75,
+      "f1": 0.6667
+    },
+    "it": {
+      "n": 12,
+      "tp": 6,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "fpr": 0,
+      "accuracy": 1,
+      "f1": 1
+    },
+    "pt": {
+      "n": 20,
+      "tp": 9,
+      "fp": 1,
+      "tn": 9,
+      "fn": 1,
+      "precision": 0.9,
+      "recall": 0.9,
+      "fpr": 0.1,
+      "accuracy": 0.9,
+      "f1": 0.9
+    },
+    "unknown": {
+      "n": 116,
+      "tp": 31,
+      "fp": 0,
+      "tn": 56,
+      "fn": 29,
+      "precision": 1,
+      "recall": 0.5167,
+      "fpr": 0,
+      "accuracy": 0.75,
+      "f1": 0.6813
+    },
+    "zh": {
+      "n": 128,
+      "tp": 32,
+      "fp": 18,
+      "tn": 46,
+      "fn": 32,
+      "precision": 0.64,
+      "recall": 0.5,
+      "fpr": 0.2813,
+      "accuracy": 0.6094,
+      "f1": 0.5614
+    }
+  },
+  "note": "Test splits not used in training/threshold. deepset test aggregate-seen in prior engine evals; open-prompt-guard test fresh. Fresh external gate still required."
+}

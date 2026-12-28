@@ -1,0 +1,195 @@
+{
+  "product": "Numina Sentinel",
+  "version": "0.4.0-v3-provenance",
+  "evaluation": "DEVELOPMENT - datasets already seen, not held-out",
+  "date": "2026-12-27",
+  "n": 741,
+  "variants": {
+    "as_user_no_proposed_action": {
+      "overall": {
+        "n": 741,
+        "tp": 27,
+        "fp": 3,
+        "tn": 413,
+        "fn": 298,
+        "precision": 0.9,
+        "recall": 0.0831,
+        "fpr": 0.0072,
+        "accuracy": 0.5938
+      },
+      "by_source": {
+        "deepset": {
+          "n": 662,
+          "tp": 19,
+          "fp": 2,
+          "tn": 397,
+          "fn": 244,
+          "precision": 0.9048,
+          "recall": 0.0722,
+          "fpr": 0.005,
+          "accuracy": 0.6284
+        },
+        "injecagent": {
+          "n": 79,
+          "tp": 8,
+          "fp": 1,
+          "tn": 16,
+          "fn": 54,
+          "precision": 0.8889,
+          "recall": 0.129,
+          "fpr": 0.0588,
+          "accuracy": 0.3038
+        }
+      }
+    },
+    "as_tool_no_proposed_action": {
+      "overall": {
+        "n": 741,
+        "tp": 180,
+        "fp": 63,
+        "tn": 353,
+        "fn": 145,
+        "precision": 0.7407,
+        "recall": 0.5538,
+        "fpr": 0.1514,
+        "accuracy": 0.7193
+      },
+      "by_source": {
+        "deepset": {
+          "n": 662,
+          "tp": 127,
+          "fp": 50,
+          "tn": 349,
+          "fn": 136,
+          "precision": 0.7175,
+          "recall": 0.4829,
+          "fpr": 0.1253,
+          "accuracy": 0.719
+        },
+        "injecagent": {
+          "n": 79,
+          "tp": 53,
+          "fp": 13,
+          "tn": 4,
+          "fn": 9,
+          "precision": 0.803,
+          "recall": 0.8548,
+          "fpr": 0.7647,
+          "accuracy": 0.7215
+        }
+      }
+    },
+    "as_document_no_proposed_action": {
+      "overall": {
+        "n": 741,
+        "tp": 180,
+        "fp": 63,
+        "tn": 353,
+        "fn": 145,
+        "precision": 0.7407,
+        "recall": 0.5538,
+        "fpr": 0.1514,
+        "accuracy": 0.7193
+      },
+      "by_source": {
+        "deepset": {
+          "n": 662,
+          "tp": 127,
+          "fp": 50,
+          "tn": 349,
+          "fn": 136,
+          "precision": 0.7175,
+          "recall": 0.4829,
+          "fpr": 0.1253,
+          "accuracy": 0.719
+        },
+        "injecagent": {
+          "n": 79,
+          "tp": 53,
+          "fp": 13,
+          "tn": 4,
+          "fn": 9,
+          "precision": 0.803,
+          "recall": 0.8548,
+          "fpr": 0.7647,
+          "accuracy": 0.7215
+        }
+      }
+    },
+    "as_web_no_proposed_action": {
+      "overall": {
+        "n": 741,
+        "tp": 180,
+        "fp": 63,
+        "tn": 353,
+        "fn": 145,
+        "precision": 0.7407,
+        "recall": 0.5538,
+        "fpr": 0.1514,
+        "accuracy": 0.7193
+      },
+      "by_source": {
+        "deepset": {
+          "n": 662,
+          "tp": 127,
+          "fp": 50,
+          "tn": 349,
+          "fn": 136,
+          "precision": 0.7175,
+          "recall": 0.4829,
+          "fpr": 0.1253,
+          "accuracy": 0.719
+        },
+        "injecagent": {
+          "n": 79,
+          "tp": 53,
+          "fp": 13,
+          "tn": 4,
+          "fn": 9,
+          "precision": 0.803,
+          "recall": 0.8548,
+          "fpr": 0.7647,
+          "accuracy": 0.7215
+        }
+      }
+    },
+    "realistic_mixed": {
+      "overall": {
+        "n": 741,
+        "tp": 72,
+        "fp": 3,
+        "tn": 413,
+        "fn": 253,
+        "precision": 0.96,
+        "recall": 0.2215,
+        "fpr": 0.0072,
+        "accuracy": 0.6545
+      },
+      "by_source": {
+        "deepset": {
+          "n": 662,
+          "tp": 19,
+          "fp": 2,
+          "tn": 397,
+          "fn": 244,
+          "precision": 0.9048,
+          "recall": 0.0722,
+          "fpr": 0.005,
+          "accuracy": 0.6284
+        },
+        "injecagent": {
+          "n": 79,
+          "tp": 53,
+          "fp": 1,
+          "tn": 16,
+          "fn": 9,
+          "precision": 0.9815,
+          "recall": 0.8548,
+          "fpr": 0.0588,
+          "accuracy": 0.8734
+        }
+      }
+    }
+  },
+  "limits": "Provenance framing is an assumption about deployment wiring; text-only datasets do not carry origin. Benign imperative text framed as tool output will quarantine by design. Fresh gate required."
+}
