@@ -1,7 +1,17 @@
 {
   "source": "shlomoyuckenfutz/attache",
-  "pin": "5ad5f25f6dc67e3af00b45734843c789c31d8d7a",
-  "permission": "Samuel stated Dec 24 2026 Everett is his friend and welcomed use; no license file at pin",
+  "pin": "4d71ad59ba515fe7bfd4dbe87266df1517625244",
+  "previous_pin": "5ad5f25f6dc67e3af00b45734843c789c31d8d7a",
+  "permission": "Samuel stated Dec 24 2026 Everett is his friend and welcomed use; Dec 27 2026 Samuel reported Everett called giving Attache access free for all of 2027; no license file at pin",
+  "updated": "2026-12-27",
+  "changed_files": [
+    "trading/attache/pipeline/desk/gamma_board.py",
+    "trading/attache/pipeline/desk/live_trades_board.css",
+    "trading/attache/pipeline/desk/live_trades_board.js"
+  ],
+  "gamma_v3_note": "Everett via Samuel Dec 27 2:18 PM CST: Gamma levels v3 live, easier-to-read labels. Verified in plain desk diff: gamma_board.py adds distance-to-spot labels and sticky mobile label column; no literal v3 string in plain source. Live site state not independently verified.",
+  "exclusions": "encrypted attache envelopes, tests, private/secret paths, boot, workflows, generated data, PNG/JSON/HTML/Markdown data",
+  "paper_only": true,
   "imported": [
     {
       "path": "trading/attache/pipeline/desk/apply_overrides.py",
@@ -185,8 +195,8 @@
     },
     {
       "path": "trading/attache/pipeline/desk/gamma_board.py",
-      "bytes": 34097,
-      "sha256": "845948dd295208fc7679d4550c4ff5fa93fd41f15836f5129f74e0d531d87123"
+      "bytes": 35646,
+      "sha256": "de6cae4ae29f04f36589e0e13c716be9b22bc898d18b0944a559f22f150e3c27"
     },
     {
       "path": "trading/attache/pipeline/desk/gex_push.py",
@@ -225,13 +235,13 @@
     },
     {
       "path": "trading/attache/pipeline/desk/live_trades_board.css",
-      "bytes": 4435,
-      "sha256": "10ade468d8ed30d4f398304006c1509bc1f1033c566e4a98fb2c606b400c5dde"
+      "bytes": 5132,
+      "sha256": "6bc65d862ac0c0a0e9eb0c27e04421a70c232254d449e2af9bf8dc999f95d1b2"
     },
     {
       "path": "trading/attache/pipeline/desk/live_trades_board.js",
-      "bytes": 15091,
-      "sha256": "68c5cfb5372dfafba13901767783167c4312952106db67a122b4e324a85e5c06"
+      "bytes": 25791,
+      "sha256": "55f30ae5d6fd14b479b1b98170b8fd9d8bc1e66de4ff342f70b3215de1c45fac"
     },
     {
       "path": "trading/attache/pipeline/desk/make_daily_charts.py",
@@ -408,15 +418,5 @@
       "bytes": 9406,
       "sha256": "8802593176eb773c9f9b0d968649500c69b6b885cc54473cb39692bcb4518d44"
     }
-  ],
-  "excluded": [
-    "encrypted attache envelopes including all tests",
-    "pipeline/private",
-    "pipeline/desk/secrets",
-    "pipeline/desk/boot sitecustomize",
-    ".github workflows",
-    "terminal exposure daily weekly generated data",
-    "PNG JSON HTML Markdown data",
-    "secret named paths"
   ]
 }
