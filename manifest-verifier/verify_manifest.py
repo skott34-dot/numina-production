@@ -342,22 +342,28 @@ def check_signatures(m, message_file, trusted, ossl=None, root=None, policy=None
         return report(BAD, "signature policy", "external policy file is required")
     if m.get(POLICY_KEY) != pol:
         return report(BAD, "signature policy binding", "manifest policy differs from independently supplied policy")
-    if pol.get("algorithm", "ed25519") != "ed25519":
-        return report(BAD, "policy algorithm", str(pol.get("algorithm")))
+    if pol.get("algorithm", "ed25519") != "ed25519" or ms.get("algorithm") != "ed25519":
+        return report(BAD, "signature algorithm", "manifest and policy must both require Ed25519")
     required_roles = pol.get("requiredRoles")
     if required_roles != ["authority", "guardian"] or pol.get("threshold") != 2:
         return report(BAD, "signature policy", "must require authority + guardian with threshold 2")
     if pol.get("allowPendingGateEvidence") is True:
-        report(BAD, "signature policy", "allowPendingGateEvidence is prohibited")
+        return report(BAD, "signature policy", "allowPendingGateEvidence is prohibited")
+    pin_roles = [v.get("role") for v in trusted["keys"].values() if isinstance(v, dict)]
+    if sorted(pin_roles) != sorted(required_roles):
+        return report(BAD, "trust store roles", "trust store must contain exactly one Authority and one Guardian pin")
 
-    if message_file:
-        cands = {"--message-file": Path(message_file).read_bytes()}
-    elif pol.get("messageFormat") == "numina-v1 signing transcript":
-        cands = {"numina-v1 signing transcript": candidate_messages(m)["numina-v1 signing transcript"]}
+    if pol.get("messageFormat") == "numina-v1 signing transcript":
+        expected_message = candidate_messages(m)["numina-v1 signing transcript"]
     elif pol.get("messageFormat") in MESSAGE_FORMATS and root is not None:
-        cands = {pol["messageFormat"]: MESSAGE_FORMATS[pol["messageFormat"]](root)}
+        expected_message = MESSAGE_FORMATS[pol["messageFormat"]](root)
     else:
         return report(BAD, "signature message", "unsupported format or unverified root")
+    if message_file:
+        supplied_message = Path(message_file).read_bytes()
+        if supplied_message != expected_message:
+            return report(BAD, "signature message", "supplied message does not exactly bind the verified manifest")
+    cands = {pol["messageFormat"]: expected_message}
 
     valid_roles, seen_kids, seen_fingerprints = {}, set(), set()
     signers = ms.get("signers", [])
@@ -374,8 +380,11 @@ def check_signatures(m, message_file, trusted, ossl=None, root=None, policy=None
             continue
         seen_kids.add(kid)
         pin = trusted["keys"].get(kid)
-        if not isinstance(pin, dict) or pin.get("role") not in required_roles or not isinstance(pin.get("sha256"), str):
-            report(BAD, f"{kid} trust pin", "not independently pinned to a required role")
+        if (not isinstance(pin, dict) or pin.get("role") not in required_roles
+                or not isinstance(pin.get("sha256"), str)
+                or len(pin["sha256"]) != 64
+                or any(ch not in "0123456789abcdef" for ch in pin["sha256"])):
+            report(BAD, f"{kid} trust pin", "not independently pinned to a required role and SHA-256 fingerprint")
             continue
         if claimed_role != pin["role"]:
             report(BAD, f"{kid} role", "manifest role differs from external trust-store role")
