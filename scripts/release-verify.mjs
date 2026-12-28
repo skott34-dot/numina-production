@@ -10,9 +10,9 @@
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {ROOT,PAYLOAD_TYPE,STATEMENT_TYPE,PUBKEY_DIR,pae,sha256,collectSubjects,sourceTree,releasePaths,schemeFromKeyid,publicKeyFileName,keyidFor,verifySignature,parseArgs} from './release-lib.mjs';
+import {ROOT,PAYLOAD_TYPE,STATEMENT_TYPE,PUBKEY_DIR,pae,sha256,collectSubjects,sourceTree,releasePaths,schemeFromKeyid,publicKeyFileName,keyidFor,verifySignature,parseArgs,GUARDIAN_KEYID,spkiSha256} from './release-lib.mjs';
 
-export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkeyDir,digestsOnly=false,signaturesOnly=false}={}){
+export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkeyDir,trustPolicyPath=process.env.NUMINA_RELEASE_TRUST_POLICY_PATH,digestsOnly=false,signaturesOnly=false}={}){
   const report={ok:false,errors:[],digests:null,sourceTree:null,signatures:[]};
   const fail=m=>{report.errors.push(m);return report;};
   const version=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version,paths=releasePaths(version);
@@ -28,21 +28,44 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     const committed=path.resolve(root,statementPath||paths.statement);
     if(existsSync(committed)&&!readFileSync(committed).equals(payload))report.errors.push('Committed statement differs from the signed payload');
     const message=pae(PAYLOAD_TYPE,payload),dir=path.resolve(root,pubkeyDir||PUBKEY_DIR);
-    const pubFiles=existsSync(dir)?readdirSync(dir).filter(n=>/^SKOTT34-.+\.pub\.(pem|json)$/.test(n)):[];
-    const signedKeyids=new Set();
+    if(!trustPolicyPath||!existsSync(path.resolve(trustPolicyPath)))return fail('External release trust policy missing');
+    const trustPath=path.resolve(trustPolicyPath),rootPath=path.resolve(root);
+    if(trustPath===rootPath||trustPath.startsWith(rootPath+path.sep))return fail('Release trust policy must be outside the repository tree');
+    let trust;try{trust=JSON.parse(readFileSync(trustPath,'utf8'));}catch{return fail('External release trust policy is invalid JSON');}
+    const requiredRoles=['authority','guardian'];
+    if(trust.version!==1||JSON.stringify(trust.requiredRoles)!==JSON.stringify(requiredRoles)||!trust.keys||Object.keys(trust.keys).length!==2)return fail('External release trust policy must pin exactly Authority and Guardian');
+    if(!trust.keys[keyidFor('Ed25519')]||trust.keys[keyidFor('Ed25519')].role!=='authority'||trust.keys[keyidFor('Ed25519')].spkiSha256!=='46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce')return fail('External trust policy Authority pin mismatch');
+    if(!trust.keys[GUARDIAN_KEYID]||trust.keys[GUARDIAN_KEYID].role!=='guardian'||trust.keys[GUARDIAN_KEYID].spkiSha256!=='465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c')return fail('External trust policy Guardian pin mismatch');
+    const pubFiles=existsSync(dir)?readdirSync(dir).filter(n=>/\\.pub\\.(pem|json)$/.test(n)):[];
+    const signedKeyids=new Set(),validRoles=new Set(),validFingerprints=new Set();
     for(const sig of envelope.signatures){
-      const s=schemeFromKeyid(sig.keyid),entry={keyid:sig.keyid,scheme:s?.scheme??null,status:'fail'};report.signatures.push(entry);
+      const s=schemeFromKeyid(sig.keyid),entry={keyid:sig.keyid,role:sig.role??null,scheme:s?.scheme??null,status:'fail'};report.signatures.push(entry);
       if(!s){entry.reason='Unknown keyid';report.errors.push('Unknown signature keyid '+sig.keyid);continue;}
       if(signedKeyids.has(sig.keyid)){entry.reason='Duplicate keyid';report.errors.push('Duplicate signature '+sig.keyid);continue;}
       signedKeyids.add(sig.keyid);
-      const pub=path.join(dir,publicKeyFileName(s));
-      if(!existsSync(pub)){entry.status=s.required?'fail':'skipped';entry.reason='No committed public key';if(s.required)report.errors.push('Ed25519 public key missing: '+path.relative(root,pub));continue;}
-      try{if(await verifySignature(s,readFileSync(pub,'utf8'),message,Buffer.from(sig.sig,'base64'))){entry.status='pass';}else{entry.reason='Signature does not verify';report.errors.push(sig.keyid+' signature does not verify');}}
-      catch(error){entry.reason=error.message;report.errors.push(sig.keyid+': '+error.message);}
+      const pin=trust.keys[sig.keyid],requiredRole=pin?.role;
+      if(requiredRole){
+        if(sig.role!==requiredRole||validRoles.has(requiredRole)){entry.reason='Role mismatch or duplicate role';report.errors.push('Invalid or duplicate role for '+sig.keyid);continue;}
+      }else if(s.scheme==='Ed25519'){entry.reason='Unpinned Ed25519 signer';report.errors.push('Unpinned Ed25519 signer '+sig.keyid);continue;}
+      const pub=path.join(dir,publicKeyFileName(s,sig.keyid));
+      if(!existsSync(pub)){entry.reason='No committed public key';report.errors.push('Public key missing: '+path.relative(root,pub));continue;}
+      try{
+        const publicText=readFileSync(pub,'utf8');
+        if(requiredRole){
+          const fp=spkiSha256(publicText);
+          if(fp!==pin.spkiSha256){entry.reason='SPKI fingerprint mismatch';report.errors.push(sig.keyid+' SPKI fingerprint mismatch');continue;}
+          if(validFingerprints.has(fp)){entry.reason='Same key used for multiple roles';report.errors.push('Authority and Guardian keys are not distinct');continue;}
+          validFingerprints.add(fp);
+        }
+        if(await verifySignature(s,publicText,message,Buffer.from(sig.sig,'base64'))){
+          entry.status='pass';
+          if(requiredRole)validRoles.add(requiredRole);
+        }else{entry.reason='Signature does not verify';report.errors.push(sig.keyid+' signature does not verify');}
+      }catch(error){entry.reason=error.message;report.errors.push(sig.keyid+': '+error.message);}
       if(s.preStandard)entry.note='pre-standard scheme (FIPS 206 not final); optional';
     }
-    if(!signedKeyids.has(keyidFor('Ed25519')))report.errors.push('Required Ed25519 signature (SKOTT34-Ed25519) is missing');
-    for(const n of pubFiles){const keyid=n.replace(/\.pub\.(pem|json)$/,'');if(!signedKeyids.has(keyid))report.errors.push('Committed public key '+n+' has no signature in the envelope');}
+    for(const role of requiredRoles)if(!validRoles.has(role))report.errors.push('Required '+role+' signature is missing or invalid');
+    for(const n of pubFiles){const keyid=n.replace(/\\.pub\\.(pem|json)$/,'');if(!signedKeyids.has(keyid))report.errors.push('Committed public key '+n+' has no signature in the envelope');}
   }
   if(signaturesOnly){report.statementSha256=sha256(payload);report.ok=report.errors.length===0;return report;}
   let statement;try{statement=JSON.parse(payload);}catch{return fail('Statement payload is not JSON');}
