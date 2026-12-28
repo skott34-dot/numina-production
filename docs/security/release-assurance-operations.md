@@ -11,7 +11,7 @@ Configure the protected GitHub Actions environment secret `NUMINA_RELEASE_TRUST_
 {"version":1,"requiredRoles":["authority","guardian"],"keys":{"SKOTT34-Ed25519":{"role":"authority","spkiSha256":"46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce"},"numina-guardian-ed25519":{"role":"guardian","spkiSha256":"465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c"}}}
 ```
 
-This secret contains public fingerprints only, never private keys. The workflow writes it to the runner's temporary directory and passes the path to the verifier. Missing or malformed trust policy holds the deployment.
+This secret contains public fingerprints only, never private keys. It must be compact JSON (one line, no formatting whitespace); the verifier rejects non-canonical or duplicate-member representations. The workflow writes it to the runner's temporary directory and passes the path to the verifier. Missing or malformed trust policy holds the deployment.
 
 ## Signing a release
 
