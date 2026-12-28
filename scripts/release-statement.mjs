@@ -8,7 +8,10 @@ import {fileURLToPath} from 'node:url';
 
 export function buildStatement({root=ROOT,timestamp=new Date().toISOString(),env=process.env}={}){
   const version=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version;
-  const hosted=env.GITHUB_ACTIONS==='true'&&env.GITHUB_REPOSITORY&&env.GITHUB_RUN_ID;
+  const inActions=env.GITHUB_ACTIONS==='true';
+  if(inActions&&(!env.GITHUB_REPOSITORY||!env.GITHUB_RUN_ID||!env.GITHUB_WORKFLOW_REF||!env.GITHUB_SHA))
+    throw Error('GitHub Actions builder identity is incomplete; refusing to emit an ambiguous statement');
+  const hosted=inActions;
   const builderId=hosted?`https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`:'local';
   const invocation={
     environment:hosted?'github-actions':'local',
