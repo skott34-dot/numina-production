@@ -45,6 +45,13 @@ test('release statement records a verifiable GitHub Actions builder invocation',
   }finally{fx.cleanup();}
 });
 
+test('release statement refuses incomplete GitHub Actions builder identity',()=>{
+  const fx=fixture();
+  try{
+    assert.throws(()=>buildStatement({root:fx.root,env:{GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'skott34-dot/numina-production'}}),/builder identity is incomplete/);
+  }finally{fx.cleanup();}
+});
+
 test('DSSE PAE matches the specification example',()=>{
   assert.equal(pae('http://example.com/HelloWorld',Buffer.from('hello world')).toString(),'DSSEv1 29 http://example.com/HelloWorld 11 hello world');
 });
