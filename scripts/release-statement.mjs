@@ -6,10 +6,22 @@ import path from 'node:path';
 import {ROOT,STATEMENT_TYPE,PREDICATE_TYPE,KEY_OWNER,collectSubjects,sourceTree,releasePaths,sha256,parseArgs} from './release-lib.mjs';
 import {fileURLToPath} from 'node:url';
 
-export function buildStatement({root=ROOT,timestamp=new Date().toISOString()}={}){
+export function buildStatement({root=ROOT,timestamp=new Date().toISOString(),env=process.env}={}){
   const version=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version;
+  const hosted=env.GITHUB_ACTIONS==='true'&&env.GITHUB_REPOSITORY&&env.GITHUB_RUN_ID;
+  const builderId=hosted?`https://github.com/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`:'local';
+  const invocation={
+    environment:hosted?'github-actions':'local',
+    repository:env.GITHUB_REPOSITORY||null,
+    workflow:env.GITHUB_WORKFLOW||null,
+    workflowRef:env.GITHUB_WORKFLOW_REF||null,
+    workflowSha:env.GITHUB_SHA||null,
+    runId:env.GITHUB_RUN_ID||null,
+    runAttempt:env.GITHUB_RUN_ATTEMPT||null,
+    runtime:process.version
+  };
   return {_type:STATEMENT_TYPE,subject:collectSubjects(root),predicateType:PREDICATE_TYPE,predicate:{
-    product:'numina-production',version,release:'numina-v'+version,builder:{id:'local'},timestamp,
+    product:'numina-production',version,release:'numina-v'+version,builder:{id:builderId},invocation,timestamp,
     sourceTree:sourceTree(root,version),subjectRoots:['dist/client','dist/server'],
     keyLabel:KEY_OWNER+'-Ed25519',keyLabelNote:'A label only. A valid signature proves possession of the private key, not the identity of the holder.',
     excluded:['release-evidence/','dist/private-downloads/ (not published)'],
