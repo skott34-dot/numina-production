@@ -5,12 +5,14 @@ Verifier for the production acceptance manifest.
 Usage:
   pip install cryptography
   python verify_manifest.py manifest.json --repo-root /path/to/repo \
-      [--trusted-keys trusted.json] [--message-file signed_message.bin] \
+      --trusted-keys /secure/out-of-repo/trusted.json \
+      --policy /secure/out-of-repo/signature_policy.json \
       [--max-skew-ms 86400000] [--openssl [PATH]]
 
-trusted.json: {"skott34-ed25519": "<sha256 hex of DER public key>", ...}
-  Pin keys out of band. Keys embedded in the manifest only prove the
-  signer holds *that* key, not that it is the authority you expect.
+The external trust store is versioned and maps each keyId to exactly one role and
+  DER SPKI SHA-256 fingerprint. It must be obtained from independent key custody,
+  not copied blindly from the repository. The external policy must match the policy
+  embedded in the signed manifest.
 
 Checks:
   1. Gates: all present and VERIFIED (a status field is NOT evidence).
