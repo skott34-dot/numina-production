@@ -453,8 +453,12 @@ def main():
     if repo_root == trust_path or repo_root in trust_path.parents:
         report(BAD, "key pinning", "trust store must be outside the repository tree")
         sys.exit(1)
+    policy_path = Path(a.policy).resolve()
+    if repo_root == policy_path or repo_root in policy_path.parents:
+        report(BAD, "signature policy", "policy file must be supplied from outside the repository tree")
+        sys.exit(1)
     trusted = json.loads(trust_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
-    policy = json.loads(Path(a.policy).read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+    policy = json.loads(policy_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
 
     ossl = None
     if a.openssl:
