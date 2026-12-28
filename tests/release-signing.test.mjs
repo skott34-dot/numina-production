@@ -77,6 +77,14 @@ test('every supported scheme signs, verifies and detects tampering (throwaway ke
     const ok=await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath});
     assert.equal(ok.ok,true,JSON.stringify(ok.errors));assert.ok(ok.signatures.every(s=>s.status==='pass'));
     const envFile=signed.envelope,original=readFileSync(envFile,'utf8');
+    const wrongRole=JSON.parse(original);wrongRole.signatures.find(s=>s.keyid==='numina-guardian-ed25519').role='authority';writeFileSync(envFile,JSON.stringify(wrongRole));
+    assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/role/i);
+    writeFileSync(envFile,original);
+    const guardianPub=path.join(fx.root,'release-evidence/pubkeys/numina-guardian-ed25519.pub.pem');
+    const originalGuardianPub=readFileSync(guardianPub,'utf8');
+    writeFileSync(guardianPub,readFileSync(path.join(fx.root,'release-evidence/pubkeys/SKOTT34-Ed25519.pub.pem'),'utf8'));
+    assert.match((await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath})).errors.join('\n'),/SPKI fingerprint mismatch|same key/i);
+    writeFileSync(guardianPub,originalGuardianPub);
     for(const scheme of supported){
       const bad=JSON.parse(original),sig=bad.signatures.find(s=>s.keyid==='SKOTT34-'+scheme),bytes=Buffer.from(sig.sig,'base64');bytes[10]^=1;sig.sig=bytes.toString('base64');
       writeFileSync(envFile,JSON.stringify(bad));const r=await verifyRelease({root:fx.root,trustPolicyPath:fx.trustPolicyPath});
