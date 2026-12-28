@@ -44,8 +44,9 @@ generate (roughly 0.3–2.2 s per key on the box). The default set keeps one SHA
 ## What was implemented
 - `scripts/release-lib.mjs`: scheme registry, runtime probe, DSSE PAE, digest collection,
   source tree digest, key loading (PEM for node:crypto schemes, JSON for FN-DSA).
-- `scripts/release-statement.mjs`, `scripts/release-sign.mjs` (one signature per key, Ed25519
-  required, key id `SKOTT34-<scheme>`), `scripts/release-verify.mjs` (per-scheme PASS/FAIL),
+- `scripts/release-statement.mjs`, `scripts/release-sign.mjs` (mandatory Authority + Guardian
+  Ed25519 signatures, role-specific key IDs; optional PQ signatures remain supplemental),
+  `scripts/release-verify.mjs` (external pin verification and per-scheme PASS/FAIL),
   `scripts/release-pq-keygen.mjs` (defaults, `--all`, `--include-ed25519`, refuses overwrite).
 - CI step "Verify signed release attestation" before deploy.
 - Tests: `tests/release-signing.test.mjs` (throwaway keys for every supported scheme).
