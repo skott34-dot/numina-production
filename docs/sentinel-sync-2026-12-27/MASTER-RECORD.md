@@ -100,3 +100,12 @@ retainer $25,000. Payment route invoice and ACH/wire, no Stripe.
    receipt constitution-approval-receipt.json. Simulated office, 15 rooms,
    main meeting room, frozen gate, tests 13/13, manifest 19 files.
    Package: agent-training-loop/ in this sync.
+
+9. Constitution v0.4 ratified 2026-12-27: Samuel voice approval 19:05 CST
+   ("Alright, let's do that") adding Agent Office Charter v0.1 content as
+   Constitution v0.4 Agent Office Amendment under kernel v0.2 C1-C14,
+   v0.3 owner reservation, Global Enterprise Constitution. Unsigned,
+   cryptographic_signature false. CONSTITUTION-v0.4.md SHA-256
+   9980168726e281fc6b3e7f90d5ce96d79934da4eddfbed53611bec1df0af786c.
+   Prior hashes unchanged. Demo packet Dec 28 updated, verifier 33/33.
+   Private Dec 28 note excluded from sync.
