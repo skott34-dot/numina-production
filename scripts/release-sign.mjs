@@ -8,7 +8,7 @@
 import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {ROOT,PAYLOAD_TYPE,PUBKEY_DIR,pae,sha256,loadPrivateKey,keyidFor,publicKeyFileName,releasePaths,parseArgs} from './release-lib.mjs';
+import {ROOT,PAYLOAD_TYPE,PUBKEY_DIR,pae,sha256,loadPrivateKey,keyidFor,schemeFromKeyid,publicKeyFileName,releasePaths,parseArgs,GUARDIAN_KEYID} from './release-lib.mjs';
 
 export async function signRelease({root=ROOT,keys=[],keyDir,statementPath,outPath,writePubkeys=false,log=console.log}){
   const version=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version,paths=releasePaths(version);
@@ -17,14 +17,18 @@ export async function signRelease({root=ROOT,keys=[],keyDir,statementPath,outPat
   const entries=[...keys];
   if(keyDir)for(const n of readdirSync(keyDir).sort())if(/^SKOTT34-.+\.key\.(pem|json)$/.test(n))entries.push({file:path.join(keyDir,n)});
   const message=pae(PAYLOAD_TYPE,payload),signatures=[],publicKeys=[],seen=new Set();
-  for(const {file,keyid} of entries){
-    const loaded=await loadPrivateKey(file),expected=keyidFor(loaded.scheme.scheme);
-    if(keyid&&keyid!==expected)throw Error('Key id '+keyid+' does not match the key type in '+path.basename(file)+' (expected '+expected+')');
-    if(seen.has(expected))continue;seen.add(expected);
-    signatures.push({keyid:expected,sig:loaded.signer(message).toString('base64')});
-    publicKeys.push({keyid:expected,file:publicKeyFileName(loaded.scheme),text:loaded.publicKey});
+  for(const {file,keyid,role} of entries){
+    const loaded=await loadPrivateKey(file),resolved=keyid||keyidFor(loaded.scheme.scheme),expected=schemeFromKeyid(resolved);
+    if(!expected||expected.scheme!==loaded.scheme.scheme)throw Error('Key id '+resolved+' does not match the key type in '+path.basename(file));
+    const requiredRole=resolved===GUARDIAN_KEYID?'guardian':resolved===keyidFor('Ed25519')?'authority':null;
+    if(requiredRole&&role!==requiredRole)throw Error('Key '+resolved+' must be explicitly assigned role '+requiredRole);
+    if(seen.has(resolved))throw Error('Duplicate signer key id '+resolved);
+    seen.add(resolved);
+    signatures.push({keyid:resolved,...(requiredRole?{role:requiredRole}:{}),sig:loaded.signer(message).toString('base64')});
+    publicKeys.push({keyid:resolved,file:publicKeyFileName(loaded.scheme,resolved),text:loaded.publicKey});
   }
-  if(!seen.has(keyidFor('Ed25519')))throw Error('An Ed25519 key (SKOTT34-Ed25519) is required');
+  if(!seen.has(keyidFor('Ed25519')))throw Error('Authority Ed25519 key (SKOTT34-Ed25519) is required');
+  if(!seen.has(GUARDIAN_KEYID))throw Error('Guardian Ed25519 key (numina-guardian-ed25519) is required for 2-of-2 release approval');
   const envelope={payloadType:PAYLOAD_TYPE,payload:payload.toString('base64'),signatures};
   const out=path.resolve(root,outPath||paths.envelope);mkdirSync(path.dirname(out),{recursive:true});
   writeFileSync(out,JSON.stringify(envelope,null,2)+'\n');
