@@ -30,8 +30,8 @@ export function buildStatement({root=ROOT,timestamp=new Date().toISOString(),env
     excluded:['release-evidence/','dist/private-downloads/ (not published)'],
     attestation:'release-evidence/RELEASE-ATTESTATION.md'}};
 }
-export function writeStatement({root=ROOT,timestamp,out}={}){
-  const statement=buildStatement({root,timestamp});
+export function writeStatement({root=ROOT,timestamp,out,env=process.env}={}){
+  const statement=buildStatement({root,timestamp,env});
   const file=path.join(root,out||releasePaths(statement.predicate.version).statement);
   const bytes=Buffer.from(JSON.stringify(statement,null,2)+'\n');
   mkdirSync(path.dirname(file),{recursive:true});writeFileSync(file,bytes);
