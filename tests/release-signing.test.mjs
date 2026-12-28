@@ -65,7 +65,7 @@ test('every supported scheme signs, verifies and detects tampering (throwaway ke
     const pq=supported.filter(s=>s!=='Ed25519');
     const gen=await pqKeygen({out:path.join(fx.keys,'pq'),pubOut:path.join(fx.root,'release-evidence/pubkeys'),schemes:pq,log:quiet});
     assert.equal(gen.made.length,pq.length);
-    const st=writeStatement({root:fx.root,timestamp:'2026-11-09T15:40:00.000Z'});
+    const st=writeStatement({root:fx.root,timestamp:'2026-11-09T15:40:00.000Z',env:{}});
     assert.equal(st.subjects,3);
     const statement=JSON.parse(readFileSync(st.file,'utf8'));
     assert.equal(statement._type,'https://in-toto.io/Statement/v1');assert.deepEqual(statement.subject.map(s=>s.name),['dist/client/a/b.css','dist/client/index.html','dist/server/index.js']);
