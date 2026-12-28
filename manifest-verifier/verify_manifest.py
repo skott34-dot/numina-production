@@ -91,7 +91,7 @@ def _unique_object(pairs):
 
 def load_manifest(path):
     raw = Path(path).read_bytes()
-    if raw.startswith(b"\\xef\\xbb\\xbf"):
+    if raw.startswith(b"\xef\xbb\xbf"):
         raise ValueError("UTF-8 BOM is not permitted in signed JSON")
     return json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=_unique_object)
 
@@ -315,7 +315,7 @@ def candidate_messages(m):
     can_body = canonical(body)
     # Numina Provenance V1 signing transcript format
     numina_transcript = (
-        f"NUMINA-PROVENANCE-MANIFEST-V1\n{m.get('clusterStateRootSha256', ms)}\n".encode("utf-8")
+            f"NUMINA-PROVENANCE-MANIFEST-V1\n{root}\n".encode("utf-8")
         + can_body
     )
     msgs = {
