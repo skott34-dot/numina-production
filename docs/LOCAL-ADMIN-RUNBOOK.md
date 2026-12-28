@@ -48,7 +48,7 @@ Keys: separate Authority and Guardian Ed25519 keys are both mandatory for releas
   notes. Removing SKOTT34-Ed25519 blocks every deploy until a replacement is committed.
 - **Compromise response**: (1) stop: do not merge or deploy; (2) revoke the public key as above
   and commit the replacement; (3) re-sign the current release with the new key; (4) review
-  recent deploys against their signed statements (`node scripts/release-verify.mjs` on the
+  recent deploys against their signed statements (`node scripts/release-verify.mjs --trust-policy <out-of-repo-policy>` on the
   matching commit); (5) rotate the admin token and any credentials stored on the same machine.
 
 ## 5. Recovery
