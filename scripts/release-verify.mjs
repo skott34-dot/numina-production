@@ -30,7 +30,8 @@ export async function verifyRelease({root=ROOT,envelopePath,statementPath,pubkey
     if(!trustPolicyPath||!existsSync(path.resolve(trustPolicyPath)))return fail('External release trust policy missing');
     const trustPath=realpathSync(path.resolve(trustPolicyPath)),rootPath=realpathSync(path.resolve(root));
     if(trustPath===rootPath||trustPath.startsWith(rootPath+path.sep))return fail('Release trust policy must be outside the repository tree');
-    let trust;try{trust=JSON.parse(readFileSync(trustPath,'utf8'));}catch{return fail('External release trust policy is invalid JSON');}
+    let trust,trustText;try{trustText=readFileSync(trustPath,'utf8').trim();trust=JSON.parse(trustText);}catch{return fail('External release trust policy is invalid JSON');}
+    if(JSON.stringify(trust)!==trustText)return fail('External release trust policy must be compact JSON without duplicate or non-canonical members');
     const requiredRoles=['authority','guardian'];
     if(trust.version!==1||JSON.stringify(trust.requiredRoles)!==JSON.stringify(requiredRoles)||!trust.keys||Object.keys(trust.keys).length!==2)return fail('External release trust policy must pin exactly Authority and Guardian');
     const authorityPin=trust.keys[keyidFor('Ed25519')],guardianPin=trust.keys[GUARDIAN_KEYID];
