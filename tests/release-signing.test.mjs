@@ -6,7 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {generateKeyPairSync,createPrivateKey,createPublicKey,createHash} from 'node:crypto';
 import {pae,probeSchemes,PAYLOAD_TYPE,SCHEMES} from '../scripts/release-lib.mjs';
-import {writeStatement} from '../scripts/release-statement.mjs';
+import {writeStatement,buildStatement} from '../scripts/release-statement.mjs';
 import {signRelease} from '../scripts/release-sign.mjs';
 import {verifyRelease} from '../scripts/release-verify.mjs';
 import {pqKeygen} from '../scripts/release-pq-keygen.mjs';
@@ -30,6 +30,20 @@ function fixture(){
   return {root,keys,ed:path.join(keys,'ed25519.pem'),guardian:path.join(keys,'guardian.pem'),trustPolicyPath,cleanup(){rmSync(root,{recursive:true,force:true});rmSync(keys,{recursive:true,force:true});}};
 }
 const quiet=()=>{};
+
+test('release statement records a verifiable GitHub Actions builder invocation',()=>{
+  const fx=fixture();
+  try{
+    const statement=buildStatement({root:fx.root,env:{
+      GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'skott34-dot/numina-production',
+      GITHUB_RUN_ID:'12345',GITHUB_WORKFLOW:'Release',GITHUB_WORKFLOW_REF:'refs/heads/main',
+      GITHUB_SHA:'abcdef1234567890',GITHUB_RUN_ATTEMPT:'2'
+    }});
+    assert.equal(statement.predicate.builder.id,'https://github.com/skott34-dot/numina-production/actions/runs/12345');
+    assert.equal(statement.predicate.invocation.workflow,'Release');
+    assert.equal(statement.predicate.invocation.workflowSha,'abcdef1234567890');
+  }finally{fx.cleanup();}
+});
 
 test('DSSE PAE matches the specification example',()=>{
   assert.equal(pae('http://example.com/HelloWorld',Buffer.from('hello world')).toString(),'DSSEv1 29 http://example.com/HelloWorld 11 hello world');
