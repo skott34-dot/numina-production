@@ -1,0 +1,19 @@
+{
+  "rules": [
+    {"id": "NUM-ARCH-001", "description": "No new circular dependencies", "enforcement": "dependency-cruiser"},
+    {"id": "NUM-ARCH-002", "description": "No unauthorized cross-layer imports", "enforcement": "import-linter"},
+    {"id": "NUM-ARCH-003", "description": "Public module interfaces only", "enforcement": "dependency-cruiser"},
+    {"id": "NUM-ARCH-004", "description": "Canonical configuration access", "enforcement": "semgrep"},
+    {"id": "NUM-ARCH-005", "description": "Canonical schema ownership", "enforcement": "custom"},
+    {"id": "NUM-ARCH-006", "description": "Provider SDKs isolated behind adapters", "enforcement": "import-linter"},
+    {"id": "NUM-ARCH-007", "description": "Centralized authorization policies", "enforcement": "custom"},
+    {"id": "NUM-ARCH-008", "description": "Canonical cryptographic implementation", "enforcement": "custom"},
+    {"id": "NUM-ARCH-009", "description": "Preserve release verification gates", "enforcement": "custom"},
+    {"id": "NUM-ARCH-010", "description": "Treasury isolated from ordinary application execution", "enforcement": "custom"},
+    {"id": "NUM-ARCH-011", "description": "No embedded credentials", "enforcement": "semgrep"},
+    {"id": "NUM-ARCH-012", "description": "No unapproved architecture exceptions", "enforcement": "exceptions.json"},
+    {"id": "NUM-ARCH-013", "description": "No baseline manipulation", "enforcement": "ratchet"},
+    {"id": "NUM-ARCH-014", "description": "External contract compatibility", "enforcement": "openapi-diff"},
+    {"id": "NUM-ARCH-015", "description": "Explicit state ownership", "enforcement": "custom"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "manifest_verifier",
+  "version": "1.0.0",
+  "description": "`verify_manifest.py` is a standalone cryptographic manifest, hybrid post-quantum digital signature (Ed25519 + ML-DSA-65 + SLH-DSA), and End-to-End Encryption (E2EE) tool aligned with skott34-dot/Numina-Private and numinalabs.xyz, leveraging the Python 3.14 virtual environment configured for Google Cloud SDK (`cryptography 50.0.1`) and OpenSSL 3.5+ / 4.x.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skott34-dot/Numina-Private.git"
+  },
+  "keywords": [
+    "numina",
+    "post-quantum",
+    "ml-dsa-65",
+    "slh-dsa",
+    "ed25519",
+    "manifest-verifier"
+  ],
+  "author": "SK Consulting LLC dba Numina Labs",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/skott34-dot/Numina-Private/issues"
+  },
+  "homepage": "https://github.com/skott34-dot/Numina-Private#readme",
+  "devDependencies": {
+    "dependency-cruiser": "^18.9.0"
+  }
+}

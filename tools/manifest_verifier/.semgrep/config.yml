@@ -1,0 +1,38 @@
+# Semgrep rules for Numina architectural enforcement
+rules:
+  - id: no-direct-env-access
+    patterns:
+      - pattern: process.env.$VARNAME
+    message: "Read configuration only through the canonical config module."
+    languages: [javascript, typescript]
+    severity: ERROR
+
+  - id: no-direct-os-env-access-py
+    pattern: os.getenv($VARNAME)
+    message: "Read environment variables only via the central config package."
+    languages: [python]
+    severity: ERROR
+
+  - id: no-raw-db-access-py
+    pattern: sqlalchemy.create_engine($ARGS)
+    message: "Database connections must go through the repository layer."
+    languages: [python]
+    severity: ERROR
+
+  - id: no-raw-http-fetch-js
+    pattern: fetch($URL)
+    message: "HTTP calls must use the central API client."
+    languages: [javascript, typescript]
+    severity: ERROR
+
+  - id: no-raw-http-axios-js
+    pattern: axios.$METHOD($ARGS)
+    message: "HTTP calls must use the central API client."
+    languages: [javascript, typescript]
+    severity: ERROR
+
+  - id: no-logging-outside-logger
+    pattern: console.log($ARGS)
+    message: "Logging must go through the logger module."
+    languages: [javascript, typescript, python]
+    severity: ERROR
