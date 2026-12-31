@@ -1,0 +1,56 @@
+# Cloud Build Pipeline: Automated Cryptographic Manifest Verification
+# Repository: https://github.com/skott34-dot/numina-production.git
+# Canonical Origin: https://numinalabs.xyz
+# Project: project-0317d6c9-e943-409e-83f
+# Source Bucket: gs://project-0317d6c9-e943-409e-83f_cloudbuild
+
+steps:
+  # Step 1: Verify all file checksums against MANIFEST.txt
+  - name: 'python:3.12-slim'
+    id: 'verify-manifest-checksums'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        pip install --no-cache-dir cryptography
+        python verify_manifest.py check MANIFEST.txt
+
+  # Step 2: Validate Ed25519 signature if signature file is present
+  - name: 'python:3.12-slim'
+    id: 'verify-manifest-signature'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        pip install --no-cache-dir cryptography
+        if [ -f "MANIFEST.txt.sig" ]; then
+          echo "Verifying detached Ed25519 signature against public key..."
+          python verify_manifest.py verify MANIFEST.txt \
+            -k "$${_ED25519_PUBKEY}" \
+            -s MANIFEST.txt.sig
+        else
+          echo "No detached signature file found; file integrity verified."
+        fi
+    env:
+      - '_ED25519_PUBKEY=${_ED25519_PUBKEY}'
+
+  # Step 3: Validate Hybrid Post-Quantum envelope (Ed25519 + ML-DSA-65 + SLH-DSA) when present
+  - name: 'python:3.12-slim'
+    id: 'verify-hybrid-pqc-signature'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        if [ -f "MANIFEST.txt.pqsig.json" ] && [ -d "release-evidence/pubkeys" ]; then
+          echo "Verifying hybrid post-quantum signature envelope..."
+          python verify_manifest.py pq-verify MANIFEST.txt --pubkey-dir release-evidence/pubkeys
+        else
+          echo "No hybrid PQC envelope/pubkeys directory packaged in build context."
+        fi
+
+substitutions:
+  # Default public key (matching your OS Login Ed25519 key)
+  _ED25519_PUBKEY: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICUroxhV3wRBM9kZ8sRhIN/yJRTC8zEGeRTFrnvhBsPo samuelkott@Mac.attlocal.net'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
