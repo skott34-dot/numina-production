@@ -29,7 +29,7 @@ jobs:
             echo '::error::NUMINA_CONTROL_API_KEY is not configured.'
             exit 1
           fi
-      - name: Synchronize pin and bounded rotation semantics
+      - name: Synchronize single active credential pin
         shell: bash
         run: |
           set -euo pipefail
@@ -52,7 +52,7 @@ jobs:
               raise SystemExit('control pin declaration not found exactly once')
 
           old = "function controlApiKeyPin(env){const configured=typeof env.NUMINA_CONTROL_API_KEY_SHA256==='string'?env.NUMINA_CONTROL_API_KEY_SHA256.trim():'';if(configured&&!/^[a-f0-9]{64}$/.test(configured))controlError('AUTHORITY_CONFIGURATION_INVALID',503);return configured||CONTROL_API_KEY_SHA256_PIN;}"
-          new = "function controlApiKeyPins(env){const configured=typeof env.NUMINA_CONTROL_API_KEY_SHA256==='string'?env.NUMINA_CONTROL_API_KEY_SHA256.trim():'';if(configured&&!/^[a-f0-9]{64}$/.test(configured))controlError('AUTHORITY_CONFIGURATION_INVALID',503);return configured&&configured!==CONTROL_API_KEY_SHA256_PIN?[CONTROL_API_KEY_SHA256_PIN,configured]:[CONTROL_API_KEY_SHA256_PIN];}"
+          new = "function controlApiKeyPins(env){const configured=typeof env.NUMINA_CONTROL_API_KEY_SHA256==='string'?env.NUMINA_CONTROL_API_KEY_SHA256.trim():'';if(configured&&!/^[a-f0-9]{64}$/.test(configured))controlError('AUTHORITY_CONFIGURATION_INVALID',503);return [configured||CONTROL_API_KEY_SHA256_PIN];}"
           if old not in text:
               if new not in text:
                   raise SystemExit('control pin resolver not found')
