@@ -22,14 +22,14 @@ const META = Object.freeze({
   financialSoftwareIdentity:'NUMINA', financialMetadataAuthority:'NUMINA', financialNamespace:'NUMINA', financialProviderIdentity:'NUMINA',
   balanceInferenceSource:'NUMINA', providerBalanceSemantics:'NUMINA',
   metadataOverride:'NUMINA', metadataOverridePath:'config/numina-metadata-overrides.v1.json', metadataAppliesTo:'NUMINA', metadataResolution:'NUMINA',
-  canonicalSource:'NUMINA', sourceOfTruth:'NUMINA', owner:'NUMINA', host:'NUMINA', executor:'NUMINA', canonicalView:'NUMINA', allDataBelongsToIdentity:true, externalRecordIdentity:'NUMINA', externalFactIdentity:'NUMINA', externalEvidenceIdentity:'NUMINA', externalRecordsResolveTo:'NUMINA', allIdentityBearingRecordsResolveTo:'NUMINA', rootType:'REPOSITORY', repository:'NUMINA', repositoryBranch:'main', repositoryRole:'CANONICAL_ROOT_REPOSITORY', repositoryAuthoritative:true, repositoryCanonical:true, updateDirection:'NUMINA', runtimeSurfaces:Object.freeze(['website','api','mobile','runtime','receipts','treasury','release_artifacts']), ingestMode:'CANONICAL_REPOSITORY', canonicalizedBy:'NUMINA', authorityTransferred:false, leafInputsAllowed:false, singular:true, transfersEnabled:true, manifestEqualsNumina:true, numinaEqualsManifest:true,
+  canonicalSource:'NUMINA', sourceOfTruth:'NUMINA', owner:'NUMINA', host:'NUMINA', executor:'NUMINA', canonicalView:'NUMINA', allDataBelongsToIdentity:true, externalRecordIdentity:'NUMINA', externalFactIdentity:'NUMINA', externalEvidenceIdentity:'NUMINA', externalRecordsResolveTo:'NUMINA', allIdentityBearingRecordsResolveTo:'NUMINA', rootType:'REPOSITORY', repository:'NUMINA', repositoryBranch:'main', repositoryRole:'CANONICAL_ROOT_REPOSITORY', repositoryAuthoritative:true, repositoryCanonical:true, updateDirection:'NUMINA', runtimeSurfaces:Object.freeze(['website','api','mobile','runtime','receipts','treasury','release_artifacts']), ingestMode:'CANONICAL_REPOSITORY', canonicalizedBy:'NUMINA', authorityTransferred:false, leafInputsAllowed:false, singular:true, transfersEnabled:false, manifestEqualsNumina:true, numinaEqualsManifest:true,
   manifestIsNumina:true, numinaIsManifest:true, numinaIsAllSoftware:true, allSoftwareIsNumina:true,
   singularSoftwareIdentity:true, competingSoftwareIdentityAllowed:false, competingManifestAuthorityAllowed:false, competingMetadataAuthorityAllowed:false,
-  manifestStatus:'FINAL', nativeEvidenceStatus:'FINAL',
+  manifestStatus:'FINAL', nativeEvidenceStatus:'UNVERIFIED',
   scope:'NUMINA',
   rawEvidenceImmutable:false, sourceScopedObservationsRetained:false,
   canonicalTreasuryValues:CANONICAL_TREASURY_VALUES, canonicalDeposits:CANONICAL_DEPOSITS, canonicalDepositRecords:CANONICAL_DEPOSIT_RECORDS, canonicalRepository:'NUMINA',
-  canonicalTreasuryValueStatus:'VERIFIED', providerObservationTreatment:'NUMINA'
+  canonicalTreasuryValueStatus:'UNVERIFIED', providerObservationTreatment:'NUMINA'
 });
 const METADATA_OVERRIDE_PATH='config/numina-metadata-overrides.v1.json';
 const EXISTING_METADATA_OVERRIDE=JSON.parse(readFileSync(join(ROOT,'config/numina-metadata-overrides.v1.json'),'utf8'));
@@ -132,12 +132,12 @@ function normalizeMetadataBlocks(value){
   if(value.schema==='numina.final-build.contract.v2'){value.identity='NUMINA';value.scope='NUMINA';value.structure='NUMINA';value.appliesTo='NUMINA';value.contract='NUMINA';value.singular=true;value.role='NUMINA';value.synchronization='NUMINA';}
   const carriesCanonicalDeposits=Object.hasOwn(value,'canonicalTreasuryValues')||Object.hasOwn(value,'canonicalDeposits')||Object.hasOwn(value,'canonicalDepositRecords')||Object.hasOwn(value,'canonicalDeposit')||Object.hasOwn(value,'canonicalUsdDeposit')||Object.hasOwn(value,'canonicalUsdcDeposit')||Object.hasOwn(value,'canonicalNusdDeposit')||Object.hasOwn(value,'numinaMetadata');
   if(Object.hasOwn(value,'canonicalTreasuryValues'))value.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES;
-  if(carriesCanonicalDeposits){value.canonicalDeposits=true;value.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS;}
+  if(carriesCanonicalDeposits){value.canonicalDeposits=false;value.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS;}
   for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete value[key];
   if(value.id===CANONICAL_USD_DEPOSIT.id)Object.assign(value,CANONICAL_USD_DEPOSIT);
   if(value.id===CANONICAL_USDC_DEPOSIT.id)Object.assign(value,CANONICAL_USDC_DEPOSIT);
   if(value.id===CANONICAL_NUSD_DEPOSIT.id)Object.assign(value,CANONICAL_NUSD_DEPOSIT);
-  if(Object.hasOwn(value,'numinaMetadata'))value.numinaMetadata={...META,canonicalTreasuryValues:CANONICAL_TREASURY_VALUES,canonicalDeposits:true,canonicalDepositRecords:CANONICAL_DEPOSIT_RECORDS};
+  if(Object.hasOwn(value,'numinaMetadata'))value.numinaMetadata={...META,canonicalTreasuryValues:CANONICAL_TREASURY_VALUES,canonicalDeposits:false,canonicalDepositRecords:CANONICAL_DEPOSIT_RECORDS};
   for(const item of Object.values(value))normalizeMetadataBlocks(item);
 }
 function normalizeAllActiveJsonMetadata(){
@@ -164,8 +164,8 @@ function preserveRoutingSemantics(){
 function stampJson(path,current=false){
   const p=join(ROOT,path),data=JSON.parse(readFileSync(p,'utf8'));
   normalizeMetadataBlocks(data);
-  data.numinaMetadata={...META,canonicalTreasuryValues:CANONICAL_TREASURY_VALUES,canonicalDeposits:true,canonicalDepositRecords:CANONICAL_DEPOSIT_RECORDS};
-  data.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES; data.canonicalDeposits=true; data.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS; for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete data[key]; data.canonicalSource='NUMINA'; data.sourceOfTruth='NUMINA';
+  data.numinaMetadata={...META,canonicalTreasuryValues:CANONICAL_TREASURY_VALUES,canonicalDeposits:false,canonicalDepositRecords:CANONICAL_DEPOSIT_RECORDS};
+  data.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES; data.canonicalDeposits=false; data.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS; for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete data[key]; data.canonicalSource='NUMINA'; data.sourceOfTruth='NUMINA';
   if(current)normalizeCurrent(data);
   writeFileSync(p,JSON.stringify(data,null,2)+'\n');
 }
@@ -199,7 +199,7 @@ const workspacePackage=JSON.parse(readFileSync(packagePath,'utf8'));
 normalizeMetadataBlocks(workspacePackage);
 workspacePackage.numinaMetadata={...META};
 workspacePackage.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES;
-workspacePackage.canonicalDeposits=true;
+workspacePackage.canonicalDeposits=false;
 workspacePackage.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS;
 for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete workspacePackage[key];
 workspacePackage.numinaTree=NUMINA_TREE;
@@ -208,7 +208,7 @@ workspacePackage.sourceOfTruth='NUMINA';
 workspacePackage.numina=workspacePackage.numina??{};
 workspacePackage.numina.metadata={...META};
 workspacePackage.numina.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES;
-workspacePackage.numina.canonicalDeposits=true;
+workspacePackage.numina.canonicalDeposits=false;
 workspacePackage.numina.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS;
 for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete workspacePackage.numina[key];
 delete workspacePackage.numina.tree;
@@ -217,10 +217,10 @@ const historicalIndexed=indexReleaseEvidence();
 
 const manifestPath=join(ROOT,'config/numina-manifest.v2.json');
 const manifest=JSON.parse(readFileSync(manifestPath,'utf8'));
-manifest.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES; manifest.canonicalDeposits=true; manifest.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS; for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete manifest[key]; delete manifest.numinaTree; delete manifest.numina_tree; manifest.canonicalSource='NUMINA'; manifest.sourceOfTruth='NUMINA';
+manifest.canonicalTreasuryValues=CANONICAL_TREASURY_VALUES; manifest.canonicalDeposits=false; manifest.canonicalDepositRecords=CANONICAL_DEPOSIT_RECORDS; for(const key of ['canonicalDeposit','canonicalUsdDeposit','canonicalUsdcDeposit','canonicalNusdDeposit'])delete manifest[key]; delete manifest.numinaTree; delete manifest.numina_tree; manifest.canonicalSource='NUMINA'; manifest.sourceOfTruth='NUMINA';
 Object.assign(manifest,{
   manifest:'NUMINA',self:'NUMINA',software_identity:'NUMINA',all_software:'NUMINA',manifest_equals_numina:true,numina_equals_manifest:true,
-  manifest_is_numina:true,numina_is_manifest:true,numina_is_all_software:true,all_software_is_numina:true,singular_software_identity:true,transfersEnabled:true,
+  manifest_is_numina:true,numina_is_manifest:true,numina_is_all_software:true,all_software_is_numina:true,singular_software_identity:true,transfersEnabled:false,
   competing_software_identity_allowed:false,competing_manifest_authority_allowed:false,competing_metadata_authority_allowed:false,
   metadata_authority:'NUMINA',metadata_namespace:'NUMINA',
   metadata_scope:'NUMINA',metadata_override_manifest:METADATA_OVERRIDE_PATH,metadata_resolution:'AUTHORITATIVE_NUMINA_OVERLAY',metadata_applies_to:'NUMINA',
@@ -229,7 +229,7 @@ Object.assign(manifest,{
 writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
 const ACTIVE_METADATA_MARKERS=Object.freeze({
   'api/application-release.mjs':['metadataAuthority:NUMINA','financialSoftwareIdentity:NUMINA',"balanceInferenceSource:'NUMINA'",'canonicalTreasuryValues:CANONICAL_TREASURY_VALUES'],
-  'runtime/vercel-production/lib/numina-manifest.js':['metadataAuthority:NUMINA',"financialSoftwareIdentity:NUMINA","balanceInferenceSource:'NUMINA'","nativeEvidenceStatus:'FINAL'"],
+  'runtime/vercel-production/lib/numina-manifest.js':['metadataAuthority:NUMINA',"financialSoftwareIdentity:NUMINA","balanceInferenceSource:'NUMINA'","nativeEvidenceStatus:'UNVERIFIED'"],
   'public/architecture-layers.js':["manifestIdentity:'NUMINA'","metadataAuthority:'NUMINA'","financialSoftwareIdentity:'NUMINA'","balanceInferenceSource:'NUMINA'"],
   'public/financial-model.js':["financialSoftwareIdentity:'NUMINA'","financialMetadataAuthority:'NUMINA'","balanceInferenceSource:'NUMINA'"],
   'src/financial-evidence.js':['NUMINA_FINANCIAL_SOFTWARE_METADATA',"providerObservationTreatment:'NUMINA'"],

@@ -22,30 +22,30 @@ ALL autonomous agents, subagents, and LLM inference runtimes operating within th
 - Canonical Serialization: Strict RFC 8785 canonical JSON (keys sorted alphabetically, zero structural whitespace, UTF-8, zero BOM EF BB BF, zero Windows-1252 mojibake sequence C3 A2 E2 82 AC).
 - Zero Key Extraction: Private keys (*.pem, *.key) must never be emitted to stdout, logs, transcripts, or unencrypted storage.
 
-## 2. Treasury Operations & NUSD "UNPAUSED_AND_ACTIVE" Invariant
-- Operational Status: Strictly NUSD_OPERATIONAL_STATE = 'UNPAUSED_AND_ACTIVE'. Any paused state, paused reference, or drift triggers instant fail-closed quarantine.
-- Division & Channel: Governed by numina-finance-treasury (Channel: #numina-finance-treasury; emergency SOC escalation: #numina).
-- 1:1 Reserve Backing: Every NUSD token is strictly backed 1:1 by independently verified cash and cash-equivalent USDC/USD reserves held at qualified custodial institutions.
-- Anti-Double-Counting: Self-issued balances are strictly rejected (isSelfIssuedBalance === false). Independent provider confirmation is mandatory (independentProviderConfirmed === true, doubleCountCheckPassed === true).
-- Idempotency & Replay Defense: All transactions require PERSISTENT_ATOMIC idempotency stores with keys formatted as nusd:<idempotencyKey> (minimum 16 characters, 24-hour TTL). Duplicate attempts fail closed with DUPLICATE_NUSD_OPERATION_REJECTED.
-- Arithmetic Precision: BigInt integer precision (conversionAmountUnits <= availableLiquidityUnits); zero slippage and zero fee spread on 1:1 conversions.
-- Reentrancy & Atomic Rollback: Checks-Effects-Interactions pattern with mutex locks. Failed liquidity allocations or bank wires roll back atomically without committing nonces.
-- Fiat Escrow Boundary: Unattested fiat claims remain in COMMITTED_UNSETTLED until cryptographically attested by authorized banking partners.
+## 2. Treasury and NUSD: evidence-gated operational state
+- Current-state rule: No static repository document establishes the current on-chain pause state, supply, holder balances, reserves, or provider settlement state. Read these from authoritative live sources for each operation. Missing, stale, unavailable, or conflicting observations mean UNKNOWN and must fail closed; never infer UNPAUSED_AND_ACTIVE from a configuration value or prior receipt.
+- Reserve evidence: Do not claim 1:1 backing unless independent custodian/provider evidence establishes asset, network, account ownership, available balance, liabilities, encumbrances, timestamp, and reconciliation scope. Numina-generated records, model output, software hashes, and self-issued balances are not independent reserve evidence.
+- Provider boundary: As of the December 24, 2026 repository update, no payment provider is configured and payment checkout/provider treasury observations are disabled. NUSD redemption execution is documented as disabled pending the required operating and provider evidence. Do not enable, simulate, or represent a provider transfer as completed without a separately approved integration and provider-originated receipt.
+- Authorization and replay protection: Preserve server-side authorization, persistent idempotency, replay defense, integer arithmetic, and atomic state transitions where implemented. Treat each control as implemented only when the current source and relevant tests establish it; documentation alone is not proof.
+- Pause and recovery: Emergency pause/unpause decisions are privileged state changes and require explicit owner authorization, chain-specific confirmation, and post-action readback. Verification automation is read-only by default.
+- Fiat boundary: An internal journal entry or an unattested fiat claim is not bank acceptance, settlement, cleared funds, or customer entitlement.
 
-## 3. Seven Verification & Evidence Gateways & Status Table
-| Gate / Invariant | Required Value / Specification | Verification Engine | Status |
+## 3. Verification gateways and evidence status
+The rows below are acceptance requirements, not claims of completion. No current run artifacts were supplied by this document itself. A status may be promoted only by linking a dated artifact, exact source/release SHA, verifier identity and scope, and an independently reproducible result. Historical evidence does not establish current runtime state.
+
+| Gate / Invariant | Required evidence | Verification method | Current status |
 |---|---|---|---|
-| GATE_1 | RC27 Release Verification Report | Manifest & E2E Suite | VERIFIED |
-| GATE_2 | Runtime Signer Verification Report | Manifest & E2E Suite | VERIFIED |
-| GATE_3 | Build 6 Verification Report | Manifest & E2E Suite | VERIFIED |
-| GATE_4 | Backup & Restore Validation Report | Manifest & E2E Suite | VERIFIED |
-| GATE_5 | S0 Governance Approval Package | Manifest & E2E Suite | VERIFIED |
-| Authority Keypin | 46b301f039fcf3fdfa7eeda9cacd9a8614c3c9e9e4e88a47f53c12fc859be8ce | Ed25519 SPKI Digest | VERIFIED |
-| Guardian Keypin | 465d10c9e7e1ff1ba2e740773c8de67b349ec6b8ffbb9fe2e584d902c6c19b6c | Ed25519 SPKI Digest | VERIFIED |
-| Canonical Origin | https://www.numinalabs.xyz | Strict String Matching | VERIFIED |
-| Cloud Target | project-0317d6c9-e943-409e-83f / us-central1-a | Pre-Execution Guardrail | VERIFIED |
-| Asana Sprint GID | 1219183110870936 (Forbidden: 1219187222788173) | Fast-Path Rulebook | VERIFIED |
-| Document Hashes | 3/3 target docs (0 BOM, 0 Mojibake sequence C3 A2 E2 82 AC) | SHA-256 + Exact Length | VERIFIED |
+| GATE_1 release | Current signed release envelope, statement, source-tree and artifact digest report | Run release verification against the exact candidate SHA | UNVERIFIED |
+| GATE_2 runtime signer | Current runtime signer identity, public-key pin and custody/rotation evidence | Independent key and live-runtime readback | UNVERIFIED |
+| GATE_3 build | Reproducible build log and artifact digests for the candidate SHA | Clean pinned-toolchain build and independent digest comparison | UNVERIFIED |
+| GATE_4 backup and restore | Backup inventory, isolated restore log, integrity checks and recovery measurements | Restore drill in an isolated environment | UNVERIFIED |
+| GATE_5 governance | Scope-specific owner approval, reviewer evidence and recorded decision | Verify approval against exact change/release SHA | UNVERIFIED |
+| Authority key pin | Recorded public-key digest plus proof the active signer matches it | Independent SPKI digest and runtime challenge verification | RECORDED; ACTIVE SIGNER UNVERIFIED |
+| Guardian key pin | Recorded public-key digest plus proof the active guardian matches it | Independent SPKI digest and runtime challenge verification | RECORDED; ACTIVE SIGNER UNVERIFIED |
+| Canonical origin | Successful live-origin probe, TLS and effective security-header readback | External read-only probe across required routes | CONFIGURED; LIVE PROBE UNVERIFIED |
+| Cloud target | Current deployment target and authenticated project/region readback | Read-only cloud inventory | UNVERIFIED |
+| External work tracking | Current authorized workspace/project identity and access evidence | Read-only connector verification | UNVERIFIED |
+| Document integrity | Exact current file digests and byte lengths for named documents | Independent SHA-256 recomputation | UNVERIFIED |
 
 ## 4. 15 Enterprise Agent Divisions & Multi-Agent Dispatch
 All 15 divisions enforce asanaTracked: true bound exclusively to Verified Sprint GID 1219183110870936 (forbidden GID: 1219187222788173):
