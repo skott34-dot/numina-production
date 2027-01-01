@@ -124,14 +124,39 @@ def bar(page, root):
     home = f"{root}command/"
     if page == "desk":
         home = "./command/"
-    return (f'{MARK}{CSS}<header id="ub"><a class="ub-w" href="{home}">ATTACHÉ</a><nav>{nav}</nav></header>{JS}{MARK}')
+    nav_js = ""  # Control Room stripped for Numina paper-only import.
+    return (f'{MARK}{CSS}<header id="ub"><a class="ub-w" href="{home}">ATTACHÉ</a><nav>{nav}</nav></header>{JS}{nav_js}{MARK}')
+
+RT_A = "<!--ATTACHE-RT-->"
+RT_B = "<!--/ATTACHE-RT-->"
+
+def rt_block(has_client=False, has_site=False):
+    desk = Path(__file__).resolve().parent
+    names = () if (has_client and has_site) else (("rt_site.js",) if has_client else (("futures_rt.js",) if has_site else ("futures_rt.js", "rt_site.js")))
+    parts = []
+    for name in names:
+        f = desk / name
+        if f.exists():
+            parts.append("<script>\n" + f.read_text(encoding="utf-8").strip() + "\n</script>")
+    if not parts:
+        return ""
+    return RT_A + "\n".join(parts) + RT_B
 
 def inject(page, f):
     s = Path(f).read_text(); s = re.sub(re.escape(MARK) + ".*?" + re.escape(MARK), "", s, flags=re.S)
+    s = re.sub(re.escape(RT_A) + ".*?" + re.escape(RT_B), "", s, flags=re.S)
     # desk alias = root-level file; everything else is one level down
     root = "./" if page == "desk" else "../"
     m = re.search(r"<body[^>]*>", s)
     s = s[:m.end()] + bar(page, root) + s[m.end():] if m else bar(page, root) + s
+    has_client = "window.AttacheFuturesRT = {" in s
+    has_site = "window.__attacheRtSite" in s
+    block = rt_block(has_client=has_client, has_site=has_site)
+    if block and page not in ("study", "studylock", "hub", "hublock"):
+        if "</body>" in s:
+            s = s.replace("</body>", block + "</body>", 1)
+        else:
+            s += block
     Path(f).write_text(s); print("ui shell ->", page, f)
 
 if __name__ == "__main__":
