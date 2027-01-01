@@ -283,7 +283,9 @@
     const rSt = REG.relay.status();
     const iSt = REG.indicativePerps.status();
     let ledCls = "led";
-    let rateTxt = "SNAPSHOT · DELAYED";
+    const snapQuotes = Object.values(REG.snapshotJson.snapshot().quotes || {});
+    const snapTimes = snapQuotes.map(q => num(q.ts) ? (q.ts > 1e12 ? q.ts : q.ts * 1000) : 0);
+    let rateTxt = "SNAPSHOT · " + asOfPT(snapTimes.length ? Math.max(...snapTimes) : 0);
     if (rSt.fresh) {
       ledCls = "led live";
       rateTxt = rSt.ratePerSec > 0 ? ("LIVE · " + rSt.ratePerSec.toFixed(1) + "/s") : "LIVE · PARTIAL SLICE";
@@ -317,6 +319,29 @@
     return '<svg class="q-spark" viewBox="0 0 72 18" aria-hidden="true"><polyline fill="none" stroke="' + col + '" stroke-width="1.4" points="' + pts + '"/></svg>';
   }
 
+  const asOfFormat = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "2-digit", hour12: true
+  });
+  function asOfPT(ts) {
+    if (typeof ts === "string" && /^\d{4}-\d{2}-\d{2}$/.test(ts)) return "as of " + fmtMd(ts) + " daily close";
+    const n = typeof ts === "string" ? Date.parse(ts) : ts;
+    if (!num(n) || n <= 0) return "awaiting data";
+    try {
+      const p = {};
+      asOfFormat.formatToParts(new Date(n > 1e12 ? n : n * 1000)).forEach(x => { p[x.type] = x.value; });
+      return "as of " + p.month + "/" + p.day + " " + p.hour + ":" + p.minute + " " + p.dayPeriod + " PT";
+    } catch (e) { return "awaiting data"; }
+  }
+  function quoteFeed(sym, q, fallback) {
+    if (!q) return fallback || { badge: "awaiting data", cls: "fc-asof", dot: "asof" };
+    const fc = FEED_META[q.feedClass] || FEED_META.delayed;
+    if (!q.feedClass || q.feedClass === "delayed" || !FEED_META[q.feedClass]) {
+      return { badge: asOfPT(q.ts), cls: "fc-asof", dot: "asof" };
+    }
+    return fc;
+  }
+
   // ---- Quote Headers (Left & Right) ----
   function renderQuoteHeaders() {
     const sym = state.sym;
@@ -325,7 +350,7 @@
     const dec = decFor(sym);
     const series = state.seriesCache[sym];
     const missing = !q && !sym.startsWith("IND:") && !snapHas(sym);
-    const fc = q ? (FEED_META[q.feedClass] || FEED_META.delayed) : FEED_META.delayed;
+    const fc = quoteFeed(sym, q);
     const up = q && num(q.d1) ? q.d1 >= 0 : true;
     const cls = q && num(q.d1) ? (q.d1 > 0 ? "up" : q.d1 < 0 ? "dn" : "mut") : "mut";
     const arrow = q && num(q.d1) ? (q.d1 > 0 ? "▲" : q.d1 < 0 ? "▼" : "•") : "•";
@@ -418,7 +443,7 @@
       const q = getQuote(sym);
       const dec = decFor(sym);
       const cls = q && num(q.d1) ? (q.d1 > 0 ? "up" : q.d1 < 0 ? "dn" : "mut") : "mut";
-      const fc = q ? (FEED_META[q.feedClass] || FEED_META.delayed) : (isOvernight ? FEED_META.indicative : FEED_META.delayed);
+      const fc = quoteFeed(syms[idx], q, isOvernight ? FEED_META.indicative : null);
       tr.classList.toggle("on", sym === state.sym);
       const dot = tr.querySelector(".fc-dot");
       dot.className = "fc-dot " + (fc.dot || "delayed");
@@ -1327,9 +1352,9 @@
     }
 
     // Real RTH equities/indices (SPY, SPX, etc.): honest L2 depth unavailable notice
-    obHdr.textContent = "L2 depth unavailable";
+    obHdr.textContent = "L2 depth not provided";
     obEl.dataset.mode = "rth:" + sym;
-    obEl.innerHTML = '<div class="empty-state"><strong>Order Book · ' + esc(sym) + '</strong>L2 depth unavailable on current feed</div>';
+    obEl.innerHTML = '<div class="empty-state"><strong>Order Book · ' + esc(sym) + '</strong>L2 depth is not provided by the current feed</div>';
   }
 
   const LIVE_ROWS = 12;
@@ -1778,8 +1803,22 @@
     const src = rpBars(sym, cfg.src);
     const cards = $("repCards"), log = $("rpLog"), canvas = $("repChart");
     const feed = $("rpFeed");
-    feed.textContent = src.kind === "5m" ? (src.partial ? "PARTIAL VENUE" : "DELAYED") : "DELAYED";
-    feed.className = "fc " + (src.kind === "5m" && src.partial ? "fc-partial" : "fc-delayed");
+    const lastReplayBar = src.bars[src.bars.length - 1];
+    let replayAsOf = lastReplayBar ? asOfPT(lastReplayBar.t) : "awaiting data";
+    if (lastReplayBar && typeof lastReplayBar.t === "string") {
+      // Daily bars have dates only; use a recorded intraday timestamp from that same day when present.
+      const series = state.seriesCache[sym] || {};
+      const intra = Array.isArray(series.i) ? series.i : [];
+      for (let j = intra.length - 1; j >= 0; j--) {
+        const t = intra[j][0];
+        const ms = t > 1e12 ? t : t * 1000;
+        const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+        if (day === lastReplayBar.t) { replayAsOf = asOfPT(t); break; }
+        if (day < lastReplayBar.t) break;
+      }
+    }
+    feed.textContent = lastReplayBar && src.kind === "5m" && src.partial ? "PARTIAL VENUE · " + replayAsOf : replayAsOf;
+    feed.className = "fc fc-asof";
     const clear = msg => {
       cards.innerHTML = '<div class="rep-card rp-empty" style="grid-column:1/-1"><small>Status</small><b>' + esc(msg) + "</b></div>";
       log.innerHTML = "";
@@ -1852,7 +1891,7 @@
     ctx.font = "10.5px Verdana, sans-serif";
     ctx.fillStyle = "#ffa028"; ctx.fillText("— Strategy", padL, 12);
     ctx.fillStyle = "#8f9aa6"; ctx.fillText("— Buy & Hold", padL + 70, 12);
-    ctx.fillStyle = "#c5ced6"; ctx.fillText(sym + " · simulated, fees " + cfg.feeBps + " bps + slippage " + cfg.slipBps + " bps per side", padL + 150, 12);
+    ctx.fillStyle = "#c5ced6"; ctx.fillText(sym + " · historical replay, fees " + cfg.feeBps + " bps + slippage " + cfg.slipBps + " bps per side", padL + 150, 12);
     ctx.fillStyle = "#b8c4d8"; ctx.font = "10px IBM Plex Mono, monospace";
     ctx.textAlign = "left"; ctx.fillText(res.startLbl, padL, h - 6);
     ctx.textAlign = "right"; ctx.fillText(res.endLbl, padL + pw, h - 6);
@@ -1882,14 +1921,80 @@
   }
 
   // ---- Right Tab 5: News & Filings ----
+  const PT_DAY_FMT = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const PT_TIME_FMT = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  const PT_DATE_FMT = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "short",
+    day: "numeric",
+  });
+
+  function fmtNewsTimePT(iso) {
+    const ms = Date.parse(iso || "");
+    if (!Number.isFinite(ms)) return "—";
+    const d = new Date(ms);
+    const tStr = PT_TIME_FMT.format(d).toLowerCase();
+    const todayKey = PT_DAY_FMT.format(new Date());
+    const itemKey = PT_DAY_FMT.format(d);
+    if (itemKey === todayKey) return tStr;
+    return PT_DATE_FMT.format(d) + " " + tStr;
+  }
+
+  function orderNewsItems(rawItems) {
+    const list = Array.isArray(rawItems) ? rawItems : [];
+    const pinned = [];
+    const regular = [];
+    for (const it of list) {
+      if (it && it.pinned) pinned.push(it);
+      else if (it) regular.push(it);
+    }
+    return pinned.concat(regular);
+  }
+
   function renderNewsTab() {
     const nSt = REG.newsroom.status();
+    const snap = REG.newsroom.snapshot();
     const sSt = REG.secFilings.status();
+    const ordered = orderNewsItems(snap && snap.items);
+    const syncText = nSt.updatedAt ? ("Sync " + fmtNewsTimePT(nSt.updatedAt) + " PT") : nSt.label;
+
+    let listHtml = "";
+    if (!ordered.length) {
+      listHtml = '<p class="news-empty">' + esc(nSt.label) + '.</p>';
+    } else {
+      listHtml = '<div class="news-list">' + ordered.map(it => {
+        const tsLabel = fmtNewsTimePT(it.ts);
+        const pinHtml = it.pinned ? '<span class="news-pin" title="Pinned macro headline">&#9650; PIN</span>' : '';
+        const tagsHtml = (it.tags && it.tags.length)
+          ? '<span class="news-tags">' + it.tags.map(t => '<span class="news-tag nt-' + esc(t.toLowerCase()) + '">' + esc(t) + '</span>').join('') + '</span>'
+          : '';
+        return '<div class="news-row' + (it.pinned ? ' is-pinned' : '') + '">' +
+          '<span class="news-ts">' + esc(tsLabel) + '</span>' +
+          '<div class="news-body">' + pinHtml + '<span class="news-txt">' + esc(it.text) + '</span>' + tagsHtml + '</div>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
     $("newsSlots").innerHTML =
-      '<div class="news-slot"><h3><span>Wire 1</span><span class="fc fc-delayed">' + esc(REG.newsroom.badgeLabel) + '</span></h3>' +
-      '<p>' + esc(nSt.label) + '. Headlines render under Wire 1 with no publisher names or outbound links.</p></div>' +
-      '<div class="news-slot"><h3><span>Corporate Filings &amp; Insider Reports</span><span class="fc fc-official">' + esc(REG.secFilings.badgeLabel) + '</span></h3>' +
-      '<p>' + esc(sSt.label) + '. Scheduled sync will populate Form 4, 13F, and 8-K items with direct public-record links.</p></div>';
+      '<div class="news-slot news-wire">' +
+        '<h3>' +
+          '<span class="nw-title">Wire 1 <small class="nw-meta">' + esc(ordered.length ? (ordered.length + " items · " + syncText) : syncText) + '</small></span>' +
+          '<span class="fc ' + esc(nSt.badgeCls || "fc-delayed") + '">' + esc(nSt.badge || "awaiting live feed") + '</span>' +
+        '</h3>' +
+        listHtml +
+      '</div>' +
+      '<div class="news-slot news-filings"><h3><span>Corporate Filings &amp; Insider Reports</span><span class="fc fc-official">' + esc(REG.secFilings.badgeLabel) + '</span></h3>' +
+      '<p>' + esc(sSt.label) + '.</p></div>';
   }
 
   // ---- Right Tab 6: Market Check ----
@@ -1965,7 +2070,8 @@
     const syms = [...new Set([...GROUPS.stocks, ...GROUPS.indices, ...GROUPS.crypto])];
     let adv = 0, decn = 0;
     syms.forEach(s => { const x = getQuote(s); if (x && num(x.d1)) { if (x.d1 > 0) adv++; else if (x.d1 < 0) decn++; } });
-    const fc = q ? (FEED_META[q.feedClass] || FEED_META.delayed) : null;
+    const fc = quoteFeed(state.sym, q);
+    const hasFeed = !!q;
     return {
       sym: sym.replace(/^IND:/, ""), dec,
       last: q && num(q.last) ? q.last : null,
@@ -1987,7 +2093,8 @@
       vixD1: vix && num(vix.d1) ? vix.d1 : null,
       adv, dec_: decn,
       breadthPct: adv + decn > 0 ? (adv / (adv + decn)) * 100 : null,
-      feedBadge: fc ? fc.badge : (snap.loaded ? "NO SNAPSHOT" : "OFFLINE"),
+      feedBadge: hasFeed ? fc.badge : (snap.loaded ? "NO SNAPSHOT" : "OFFLINE"),
+      feedCls: hasFeed ? fc.cls : "fc-asof",
       asOf: q ? fmtTime(q.ts) + " PT" : "",
       partialVol: !!prof,
     };
@@ -2002,6 +2109,7 @@
     if ($("anSym")) {
       $("anSym").textContent = ctx.sym;
       $("anFeed").textContent = ctx.feedBadge;
+      $("anFeed").className = "fc " + ctx.feedCls;
       $("anAsOf").textContent = ctx.asOf ? "as of " + ctx.asOf : "";
       $("anTilt").textContent = res.tilt;
       $("anCards").innerHTML = analystCardsHtml(res);
@@ -2023,8 +2131,8 @@
       const q = getQuote(sym);
       if (!q) return "";
       const c = num(q.d1) ? (q.d1 > 0 ? "up" : q.d1 < 0 ? "dn" : "mut") : "mut";
-      const rthTag = sym === "VIX" ? '<span class="tape-rth" title="Delayed RTH cash snapshot">RTH</span>' : '';
-      return '<button data-sym="' + esc(sym) + '"' + (sym === "VIX" ? ' title="VIX — delayed RTH cash snapshot (not streamed live)"' : '') + '>' + esc(sym) + ' ' + fmtPx(q.last, decFor(sym)) +
+      const rthTag = sym === "VIX" ? '<span class="tape-rth" title="' + esc("RTH cash snapshot · " + asOfPT(q.ts)) + '">RTH</span>' : '';
+      return '<button data-sym="' + esc(sym) + '"' + (sym === "VIX" ? ' title="' + esc("VIX — RTH cash snapshot · " + asOfPT(q.ts) + " (not streamed live)") + '"' : '') + '>' + esc(sym) + ' ' + fmtPx(q.last, decFor(sym)) +
         '<span class="' + c + '">' + fmtSigned(q.d1, 2, "%") + '</span>' + rthTag + '</button>';
     }).filter(Boolean).join("");
     $("tapeInner").innerHTML = items + items;
@@ -2056,9 +2164,26 @@
 
   function renderHeadlinesStrip() {
     const st = REG.newsroom.status();
-    $("newsBar").innerHTML =
-      '<div class="nb-row"><span>WIRE 1</span><span>—</span><span>HEADLINES</span><span>' + esc(st.label) + '</span></div>' +
-      '<div class="nb-row"><span>SEC</span><span>—</span><span>FILINGS</span><span>' + esc(REG.secFilings.status().label) + '</span></div>';
+    const snap = REG.newsroom.snapshot();
+    const ordered = orderNewsItems(snap && snap.items);
+    const bar = $("newsBar");
+    if (!bar) return;
+    if (ordered.length) {
+      const top = ordered.slice(0, 2);
+      bar.innerHTML = top.map(it => {
+        const tag = it.pinned ? "MACRO" : ((it.tags && it.tags[0]) || (st.delayed ? st.badge : "WIRE 1"));
+        return '<div class="nb-row' + (it.pinned ? ' is-pinned' : '') + '">' +
+          '<span>' + esc(fmtNewsTimePT(it.ts)) + '</span>' +
+          '<span>' + esc(st.delayed ? st.badge : "WIRE 1") + '</span>' +
+          '<span>' + esc(tag) + '</span>' +
+          '<span>' + esc(it.text) + '</span>' +
+          '</div>';
+      }).join("");
+    } else {
+      bar.innerHTML =
+        '<div class="nb-row"><span>WIRE 1</span><span>—</span><span>' + esc(st.badge || "awaiting live feed") + '</span><span>' + esc(st.label) + '</span></div>' +
+        '<div class="nb-row"><span>SEC</span><span>—</span><span>FILINGS</span><span>' + esc(REG.secFilings.status().label) + '</span></div>';
+    }
   }
 
   // ---- Navigation & Selection ----
@@ -2469,6 +2594,22 @@
     renderTape();
     renderAlertStrip();
     await selectSymbol("SPY", false);
+
+    // Live Wire 1 news feed (Hibernatable WS push + 10s HTTP fallback)
+    REG.newsroom.subscribe(() => {
+      renderHeadlinesStrip();
+      if (state.rightTab === "news") renderNewsTab();
+    });
+    const nb = $("newsBar");
+    if (nb) {
+      nb.style.cursor = "pointer";
+      nb.addEventListener("click", () => switchRightTab("news"));
+    }
+    setInterval(() => {
+      renderHeadlinesStrip();
+      if (state.rightTab === "news") renderNewsTab();
+    }, 15000);
+    REG.newsroom.connect();
 
     // Single shared WebSocket + piggybacked indicative proxy (zero extra WS)
     REG.indicativePerps.connect();

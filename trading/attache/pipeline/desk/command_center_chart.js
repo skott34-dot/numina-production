@@ -251,17 +251,28 @@
       }
       return g;
     }
+    const _utcDayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "UTC" });
+    const _etDayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });
+    const _dayCacheUtc = new Map(), _dayCacheEt = new Map();
     function dayKeyOf(ms, symOrH24) {
-      // Exact Pine timeframe.change("D") daily roll per asset class:
+      // Daily roll per asset class (memoized by hour bucket for fast load):
       // - BTC (24/7 crypto): 00:00 UTC
-      // - CME futures (ES, NQ): 18:00 ET (start of next trading day)
+      // - Index futures (ES, NQ): 18:00 ET (start of next trading day)
       // - US equities (SPY, QQQ): 00:00 ET calendar day
       try {
         const s = typeof symOrH24 === "string" ? symOrH24.toUpperCase() : "";
-        if (s === "BTC") return new Date(ms).toLocaleDateString("en-CA", { timeZone: "UTC" });
-        const isFut = s === "ES" || s === "NQ" || symOrH24 === true;
-        const d = new Date(ms + (isFut ? 6 * 3600000 : 0));
-        return d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+        if (s === "BTC") {
+          const bk = Math.floor(ms / 3600000);
+          let v = _dayCacheUtc.get(bk);
+          if (v === undefined) { v = _utcDayFmt.format(new Date(bk * 3600000)); _dayCacheUtc.set(bk, v); }
+          return v;
+        }
+        const isFut = s === "ES" || s === "NQ" || s === "MES" || s === "MNQ" || symOrH24 === true;
+        const adj = ms + (isFut ? 6 * 3600000 : 0);
+        const bk = Math.floor(adj / 3600000);
+        let v = _dayCacheEt.get(bk);
+        if (v === undefined) { v = _etDayFmt.format(new Date(bk * 3600000)); _dayCacheEt.set(bk, v); }
+        return v;
       } catch (e) { return ""; }
     }
     function perchesOf(sym) {
@@ -354,9 +365,17 @@
     // SMT = the chart swept a session level while the paired symbol did not pierce its own level within 3 bars
     // (leader), or the pair swept while the chart did not pierce its own (laggard). Trading day starts 18:00 ET.
     const SQ = { pierceT: 1, confirmN: 1, smtTol: 3 };
+    const _etMinFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour12: false, hour: "2-digit", minute: "2-digit" });
+    const _etMinCache = new Map();
     function etMin(ms) {
-      const s = new Date(ms).toLocaleString("en-US", { timeZone: "America/New_York", hour12: false, hour: "2-digit", minute: "2-digit" });
-      const p = s.split(":"); return (parseInt(p[0], 10) % 24) * 60 + parseInt(p[1], 10);
+      const mk = Math.floor(ms / 60000);
+      let v = _etMinCache.get(mk);
+      if (v !== undefined) return v;
+      const s = _etMinFmt.format(new Date(mk * 60000));
+      const p = s.split(":");
+      v = (parseInt(p[0], 10) % 24) * 60 + parseInt(p[1], 10);
+      _etMinCache.set(mk, v);
+      return v;
     }
     function sessTrack(bars, a, z) {
       // returns per bar frozen high/low (available once the session has ended)
@@ -1324,11 +1343,52 @@
       return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
     }
 
+    function futuresStatusApplies() {
+      return !!window.AttacheFuturesRT && ["ES", "NQ", "MES", "MNQ", "SPX", "SPY", "QQQ", "GC", "CL", "BTC"].indexOf(active) >= 0;
+    }
+    function futuresChartLive() {
+      const v = futuresStatusApplies() ? window.AttacheFuturesRT.get(active) : null;
+      return !!(v && v.fresh && !state[active].isInd && state[active].last === v.p);
+    }
+    function futuresAsOf(ms) {
+      if (!num(ms) || !isFinite(ms)) return "";
+      const opt = { timeZone: "America/Los_Angeles" };
+      const d = new Date(ms);
+      const day = x => x.toLocaleDateString("en-CA", opt);
+      const prefix = day(d) === day(new Date()) ? "" : d.toLocaleDateString("en-US", { ...opt, month: "numeric", day: "numeric" }) + " ";
+      return "as of " + prefix + d.toLocaleTimeString("en-US", { ...opt, hour: "numeric", minute: "2-digit" }) + " PT";
+    }
     function updateCountdown() {
       if (!elLive || !elCd) return;
       const st = state[active], b = st.base;
-      const showLive = !!((liveSig || b.h24) && !st.isLast && st.livePx);
-      elLive.hidden = !showLive;
+      let showLive = !!((liveSig || b.h24) && !st.isLast && st.livePx);
+      const liveTxt = elLive.querySelector("[data-lc='livetxt']"), dot = elLive.querySelector("i");
+      let muted = false, label = "LIVE";
+      if (futuresStatusApplies()) {
+        showLive = futuresChartLive();
+        if (!showLive) {
+          const rt = window.AttacheFuturesRT.get(active);
+          const last = st.candles && st.candles[st.candles.length - 1];
+          let ts = num(st.lastTickT) ? st.lastTickT : (last ? last.t : null);
+          if (st.isInd && last && last.ind && !num(st.lastTickT)) ts = last.t;
+          if (!st.isInd && rt && rt.p === st.last) ts = rt.t;
+          label = futuresAsOf(ts);
+          muted = !!label;
+        }
+      }
+      if (liveTxt && liveTxt.textContent !== label) liveTxt.textContent = label;
+      if (dot) dot.style.display = muted ? "none" : "";
+      elLive.style.color = muted ? "#8a93a6" : "";
+      elLive.style.fontWeight = muted ? "400" : "";
+      elLive.style.letterSpacing = muted ? "normal" : "";
+      if (futuresStatusApplies()) {
+        const key = active + ":" + (showLive ? "live" : "asof");
+        if (root.getAttribute("data-fut-status") !== key) {
+          root.setAttribute("data-fut-status", key);
+          if (typeof scheduleDraw === "function") scheduleDraw();
+        }
+      }
+      elLive.hidden = !(showLive || muted);
       if (showLive && v17State.barClose) {
         const now = Date.now();
         const timeClose = (Math.floor(now / BAR_MS) + 1) * BAR_MS;
@@ -1351,7 +1411,7 @@
       const px = st.last;
       if (elPx) {
         elPx.textContent = num(px) ? fmt(px, b.dec) : "—";
-        if (pxDir && !st.isLast) pulseEl(elPx, pxDir);
+        if (pxDir && !st.isLast && (!futuresStatusApplies() || futuresChartLive())) pulseEl(elPx, pxDir);
         else elPx.classList.remove("lc-fu", "lc-fd");
       }
       if (elLast) {
@@ -1462,6 +1522,54 @@
       return C.pivot;
     }
 
+    /* AB-58 session zoom: default view = current session (most recent 3:00 PM PT futures open -> now; SPY/QQQ from
+       6:30 AM PT), at least the last 40 bars, last full session while closed. Wheel / drag zoom and pan; double-click resets. */
+    const VIEW = {};   /* sym -> {n, end} user zoom/pan; absent = session default */
+    const PTF2 = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+    function ptP(ms) {
+      const o = {}; PTF2.formatToParts(new Date(ms)).forEach(p => o[p.type] = p.value);
+      let hr = +o.hour; if (hr === 24) hr = 0;
+      return { y: +o.year, mo: +o.month, d: +o.day, wd: { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday], mins: hr * 60 + (+o.minute) };
+    }
+    function ptMs(y, mo, d, mins) { /* PT wall clock -> epoch ms, DST-safe */
+      const want = Date.UTC(y, mo - 1, d, Math.floor(mins / 60), mins % 60); let t = want + 8 * 3600000;
+      for (let k = 0; k < 3; k++) { const p = ptP(t), got = Date.UTC(p.y, p.mo - 1, p.d, Math.floor(p.mins / 60), p.mins % 60); if (got === want) return t; t += want - got; }
+      return t;
+    }
+    const HOLZ = { "2026-01-01": 1, "2026-01-19": 1, "2026-02-16": 1, "2026-04-03": 1, "2026-05-25": 1, "2026-06-19": 1, "2026-07-03": 1, "2026-09-07": 1, "2026-11-26": 1, "2026-12-25": 1, "2027-01-01": 1 };
+    const isoP = p => p.y + "-" + String(p.mo).padStart(2, "0") + "-" + String(p.d).padStart(2, "0");
+    function sessionWindow(sym, now) {
+      const cash = sym === "SPY" || sym === "QQQ";
+      const openM = cash ? 390 : 900, closeM = cash ? 780 : 840; /* 6:30-13:00 PT cash; 15:00 -> 14:00 PT next day futures/BTC */
+      const always = sym === "BTC";
+      for (let back = 0; back < 8; back++) {
+        const day = ptP(now - back * 86400000);
+        const start = ptMs(day.y, day.mo, day.d, openM);
+        if (start > now) continue;
+        if (cash) { if (day.wd === 0 || day.wd === 6 || HOLZ[isoP(day)]) continue; }
+        else if (!always) { if (day.wd === 5 || day.wd === 6) continue; } /* futures open Sun-Thu 15:00 PT */
+        const nd = ptP(start + (cash ? 0 : 86400000) + 3600000 * (cash ? 0 : 2));
+        const end = cash ? ptMs(day.y, day.mo, day.d, closeM) : ptMs(nd.y, nd.mo, nd.d, closeM);
+        const hol = !always && HOLZ[isoP(day)];
+        if (now < end && !hol) return { start, end: now, live: true };
+        return { start, end, live: false };
+      }
+      return null;
+    }
+    function defaultView(sym, cs, barMs) {
+      const n = cs.length; if (!n) return { a: 0, b: 0 };
+      const w = sessionWindow(sym, Date.now());
+      let a = 0, b = n - 1;
+      if (w) {
+        let i = n - 1; while (i >= 0 && cs[i].t > w.end) i--;
+        b = Math.max(0, i);
+        let j = 0; while (j < n && cs[j].t + barMs <= w.start) j++;
+        a = Math.min(j, b);
+      }
+      if (b - a + 1 < 40) a = Math.max(0, b - 39);
+      return { a, b };
+    }
+
     function draw() {
       if (!cv) return;
       const parent = cv.parentElement;
@@ -1520,19 +1628,29 @@
       const pw = right - left;
       const futureBars = compact ? 10 : 14;
       const minFuturePx = compact ? 98 : 138;
-      const baseSlot = pw / (cs.length + futureBars);
-      const futurePadPx = Math.max(baseSlot * futureBars, Math.min(pw * 0.34, minFuturePx));
-      const slot = Math.max(0.35, (pw - futurePadPx) / Math.max(cs.length, 1));
-      const xOf = i => left + slot * (i + 0.5);
-      const lastCandleRight = left + cs.length * slot;
+      const barMsZ = cs.length > 1 ? Math.max(60000, cs[1].t - cs[0].t) : 300000;
+      let vz0, vz1;
+      const ov = VIEW[active];
+      if (ov) {
+        const cnt = Math.max(10, Math.min(cs.length, ov.n));
+        vz1 = Math.max(cnt - 1, Math.min(cs.length - 1, ov.end));
+        vz0 = Math.max(0, vz1 - cnt + 1);
+      } else { const dv = defaultView(active, cs, barMsZ); vz0 = dv.a; vz1 = dv.b; }
+      const visN = Math.max(1, vz1 - vz0 + 1);
+      const atLiveEdge = vz1 >= cs.length - 1;
+      const rightBars = atLiveEdge ? (compact ? 3 : 4) : 0;
+      const slot = Math.max(0.35, pw / (visN + rightBars));
+      const xOf = i => left + slot * (i - vz0 + 0.5);
+      const lastCandleRight = left + (cs.length - vz0) * slot;
+      root.__ab58View = { sym: active, a: vz0, b: vz1, n: cs.length, user: !!ov };
 
       // Smart Y-axis auto-zoom: fit visible candles cleanly by default; Fit levels expands for distant targets
       let lo = Infinity, hi = -Infinity;
-      for (let i = 0; i < cs.length; i++) {
+      for (let i = vz0; i <= vz1; i++) {
         lo = Math.min(lo, cs[i].l);
         hi = Math.max(hi, cs[i].h);
       }
-      if (num(st.last)) { lo = Math.min(lo, st.last); hi = Math.max(hi, st.last); }
+      if (atLiveEdge && num(st.last)) { lo = Math.min(lo, st.last); hi = Math.max(hi, st.last); }
       const candleSpan = (hi - lo) || 1;
       if (toggles.fitLevels) {
         if (toggles.levels || toggles.zones) {
@@ -1559,6 +1677,7 @@
       const pad = (hi - lo) * 0.085 || 1;
       lo -= pad; hi += pad;
       const yOf = p => top + ((hi - p) / (hi - lo)) * (priceB - top);
+      g.save(); g.beginPath(); g.rect(left, 0, right - left, H); g.clip();
 
       // Subtle dark price grid (5 calm divisions) + muted axis ticks
       g.font = "10px " + FONT;
@@ -1587,8 +1706,8 @@
       const lastBarT = cs.length ? cs[cs.length - 1].t : 0;
       const maxSlots = Math.max(cs.length, Math.floor((right - left) / Math.max(slot, 1)));
       let lastLblX = -999;
-      for (let i = 0; i < maxSlots; i++) {
-        if (i % labelEvery !== 0) continue;
+      for (let i = vz0; i < Math.max(maxSlots, vz1 + 1); i++) {
+        if ((i - vz0) % labelEvery !== 0) continue;
         const x = Math.round(xOf(i)) + 0.5;
         if (x < left + 14 || x > right - 14 || (x - lastLblX) < (narrow ? 44 : 52)) continue;
         const ts = i < cs.length ? cs[i].t : (lastBarT ? lastBarT + (i - (cs.length - 1)) * 300000 : 0);
@@ -2218,7 +2337,7 @@
         g.lineWidth = 1;
         g.beginPath(); g.moveTo(left, ly); g.lineTo(right, ly); g.stroke();
         g.setLineDash([]);
-        tags.push({ y: ly, tag: st.isInd ? "INDICATIVE" : (st.isLast ? "LAST" : "LIVE"), price: fmt(st.last, b.dec), color: pillBg, kind: "price", prio: 100 });
+        tags.push({ y: ly, tag: st.isInd ? "INDICATIVE" : (st.isLast || (futuresStatusApplies() && !futuresChartLive()) ? "LAST" : "LIVE"), price: fmt(st.last, b.dec), color: pillBg, kind: "price", prio: 100 });
       }
 
       // Collision-free right-axis HUD pills (clean spacing; folds dim MINOR/1m200 pills when tight in Key levels mode)
@@ -2272,6 +2391,7 @@
         const t = drawOrder[i];
         const yy = Math.round(t.y);
         const pyTop = Math.round(yy - PILL_H / 2);
+      g.restore(); /* end plot clip */
         const pxX = right + 3;
         const pxW = axisW - 6;
         renderedPills.push({ kind: t.kind, tag: t.tag, price: t.price, y: yy, top: pyTop, bottom: pyTop + PILL_H });
@@ -2343,7 +2463,7 @@
 
       // Hover crosshair + CURSOR pill + enhanced OHLC readout (vs Live + PT timestamp)
       if (hover && hover.x >= left && hover.x <= right && hover.y >= top && hover.y <= volB) {
-        const idx = clamp(Math.floor((hover.x - left) / slot), 0, cs.length - 1);
+        const idx = clamp(vz0 + Math.floor((hover.x - left) / slot), 0, cs.length - 1);
         const c = cs[idx];
         const x = Math.round(xOf(idx)) + 0.5;
         const hy = Math.round(hover.y) + 0.5;
@@ -2523,9 +2643,44 @@
       scheduleDraw();
     }
 
+    function syncFreshFutures() {
+      /* Fresh real-time ticks take priority over initial backfill and indicative data. */
+      const RT = window.AttacheFuturesRT;
+      if (!RT) return false;
+      let changed = false;
+      ["ES", "NQ", "MES", "MNQ", "SPX", "SPY", "QQQ", "GC", "CL", "BTC"].forEach(sym => {
+        const st = state[sym];
+        let v = null;
+        try { v = RT.get(sym); } catch (e) { return; }
+        if (!st || !v || !num(v.p)) return;
+        const last = st.candles && st.candles[st.candles.length - 1];
+        if (st.isInd || st.isLast || st.last !== v.p || (last && last.c !== v.p)) {
+          const ts = Math.max(Date.now(), num(st.lastTickT) ? st.lastTickT : 0);
+          applyLiveTick(sym, v.p, ts, false, false);
+          changed = true;
+        }
+      });
+      return changed;
+    }
+
+    function refreshFreshFutures() {
+      if (syncFreshFutures()) {
+        updateHeader(0, 0);
+        scheduleDraw();
+      } else updateCountdown();
+    }
+
     function onSignal(ev) {
       const d = ev && ev.detail;
       if (!d) return;
+      handleSignal(d);
+      if (syncFreshFutures()) {
+        updateHeader(0, 0);
+        scheduleDraw();
+      }
+    }
+
+    function handleSignal(d) {
       if (d.type === "clear") { resetSignalOnly(); return; }
       let activePxDir = 0;
       let scoreDir = 0;
@@ -2703,9 +2858,45 @@
       cv.addEventListener("pointermove", onPtr);
       cv.addEventListener("pointerdown", onPtr);
       cv.addEventListener("pointerleave", () => { hover = null; scheduleDraw(); });
+      const curView = () => { const v = root.__ab58View; return v && v.sym === active ? v : null; };
+      const setView = (n, end) => {
+        const cs = state[active].candles, v = curView(); if (!v || !cs.length) return;
+        n = Math.max(10, Math.min(cs.length, Math.round(n)));
+        end = Math.max(n - 1, Math.min(cs.length - 1, Math.round(end)));
+        if (end >= cs.length - 1 && v && !VIEW[active]) { /* keep */ }
+        VIEW[active] = { n, end };
+        scheduleDraw();
+      };
+      cv.addEventListener("wheel", e => {
+        const v = curView(); if (!v) return;
+        e.preventDefault();
+        const r = cv.getBoundingClientRect(), fx = Math.max(0, Math.min(1, (e.clientX - r.left - 10) / Math.max(1, r.width - 10)));
+        const n0 = v.b - v.a + 1, n1 = n0 * (e.deltaY > 0 ? 1.18 : 1 / 1.18);
+        const anchor = v.a + fx * n0;
+        setView(n1, anchor + (1 - fx) * n1);
+      }, { passive: false });
+      let drag = null;
+      cv.addEventListener("pointerdown", e => { const v = curView(); if (v) { drag = { x: e.clientX, a: v.a, b: v.b, moved: false }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} } });
+      cv.addEventListener("pointermove", e => {
+        if (!drag) return;
+        const v = curView(); if (!v) return;
+        const r = cv.getBoundingClientRect(), n = drag.b - drag.a + 1;
+        const plotW = Math.max(1, r.width - 10 - (r.width < 520 ? 84 : r.width < 580 ? 102 : 136));
+        const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true;
+        if (!drag.moved) return;
+        const shift = Math.round(-dx / (plotW / (n + 3)));
+        const end = drag.b + shift;
+        if (end >= state[active].candles.length - 1 && shift >= 0 && !VIEW[active]) return;
+        VIEW[active] = { n, end: Math.max(n - 1, Math.min(state[active].candles.length - 1, end)) };
+        scheduleDraw();
+      });
+      const endDrag = () => { drag = null; };
+      cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
+      cv.addEventListener("dblclick", () => { delete VIEW[active]; scheduleDraw(); });
     }
 
     window.addEventListener("attache:sig", onSignal);
+    window.addEventListener("attache:futrt", refreshFreshFutures);
     window.addEventListener("resize", scheduleDraw);
     setInterval(updateCountdown, 1000);
 
@@ -2800,6 +2991,7 @@
         const src = LINK[sym];
         if (src && Array.isArray(map[src])) mergeIndBars(sym, map[src]);
       });
+      syncFreshFutures();
       updateHeader(0, 0);
       scheduleDraw();
     };
@@ -3013,6 +3205,7 @@
           touched = true;
         });
         if (touched) {
+          syncFreshFutures();
           updateHeader(0, 0);
           scheduleDraw();
         }
@@ -3027,6 +3220,7 @@
     // Initial render
     renderAlerts();
     renderV17Drawer();
+    syncFreshFutures();
     updateHeader(0, 0);
     if (window.__attacheSig) onSignal({ detail: { type: "snap", sig: window.__attacheSig } });
     else scheduleDraw();
